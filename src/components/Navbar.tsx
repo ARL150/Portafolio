@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Menu, X, Moon, Sun } from "lucide-react";
+import { useCallback, useState, useEffect } from "react";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
+import MobileMenu from "@/components/MobileMenu";
 import Wordmark from "@/components/ui/Wordmark";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +26,7 @@ export default function Navbar() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [active, setActive] = useState("#inicio");
+  const closeMenu = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     setMounted(true);
@@ -64,8 +66,9 @@ export default function Navbar() {
       <header
         role="banner"
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-          scrolled
+          "fixed inset-x-0 top-0 transition-all duration-300",
+          open ? "z-[80] !bg-white dark:!bg-gray-950" : "z-50",
+          scrolled && !open
             ? "border-b border-gray-200 bg-white/90 backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/90"
             : "bg-transparent"
         )}
@@ -77,6 +80,7 @@ export default function Navbar() {
           {/* Logo */}
           <motion.a
             href="#inicio"
+            onClick={closeMenu}
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
@@ -157,44 +161,25 @@ export default function Navbar() {
 
             <button
               onClick={() => setOpen(!open)}
-              className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-gray-400 dark:hover:bg-gray-800 lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white dark:hover:bg-gray-800 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Cerrar menú" : "Abrir menú"}
             >
-              {open ? <X size={20} /> : <Menu size={20} />}
+              {/* Las dos líneas se cruzan para formar la X */}
+              <span aria-hidden="true" className="relative block h-3 w-6">
+                <span className={cn("absolute left-0 h-0.5 w-6 rounded-full bg-current transition-all duration-300", open ? "top-[5px] rotate-45" : "top-0")} />
+                <span className={cn("absolute right-0 h-0.5 rounded-full bg-current transition-all duration-300", open ? "top-[5px] w-6 -rotate-45" : "top-2.5 w-4")} />
+              </span>
             </button>
           </motion.div>
         </nav>
 
-        {/* Menú móvil */}
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              id="mobile-menu"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25 }}
-              className="overflow-hidden border-t border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950 lg:hidden"
-            >
-              <ul className="max-h-[calc(100dvh-5rem)] overflow-y-auto px-6 py-3" role="list">
-                {links.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      onClick={() => setOpen(false)}
-                      className="flex items-center text-base font-medium text-gray-700 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded dark:text-gray-300 dark:hover:text-indigo-400"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </header>
+
+      <AnimatePresence>
+        {open && <MobileMenu links={links} active={active} onClose={closeMenu} />}
+      </AnimatePresence>
     </>
   );
 }
