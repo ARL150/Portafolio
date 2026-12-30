@@ -211,7 +211,7 @@ export default function AccessibilityWidget() {
         onClick={() => setOpen(!open)}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.93 }}
-        className="relative flex h-12 w-12 items-center justify-center rounded-full bg-indigo-600 text-white shadow-lg transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+        className="relative mr-1.5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-gray-700 shadow-lg transition-colors hover:text-indigo-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:text-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={open ? "Cerrar panel de accesibilidad" : "Abrir panel de accesibilidad"}

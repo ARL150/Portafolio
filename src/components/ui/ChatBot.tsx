@@ -14,6 +14,7 @@ export default function ChatBot() {
   const [messages, setMessages] = useState<Message[]>([{ id: 0, from: "bot", ...greeting }]);
   const [typing, setTyping] = useState(false);
   const [value, setValue] = useState("");
+  const [atTop, setAtTop] = useState(true);
   const nextId = useRef(1);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -21,6 +22,13 @@ export default function ChatBot() {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Al bajar, el botón se reduce al ícono para no tapar el contenido
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 300);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const el = bodyRef.current;
@@ -186,7 +194,7 @@ export default function ChatBot() {
         className="fixed bottom-5 right-4 z-[60] flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 px-4 font-semibold text-white shadow-lg shadow-indigo-600/40 transition-transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-400 sm:right-6"
       >
         {open ? <X size={24} /> : <MessageCircle size={24} />}
-        <span className="hidden pr-1 text-sm sm:inline">{open ? "Cerrar" : "Pregúntame"}</span>
+        {atTop && !open && <span className="hidden pr-1 text-sm sm:inline">Pregúntame</span>}
       </button>
     </>
   );

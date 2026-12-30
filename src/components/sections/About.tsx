@@ -56,14 +56,14 @@ export default function About() {
             <motion.div
               whileHover={{ scale: 1.04, rotate: 1 }}
               transition={{ type: "spring", stiffness: 280 }}
-              className="relative h-64 w-64 overflow-hidden rounded-2xl shadow-2xl ring-4 ring-indigo-100 dark:ring-indigo-900/40 sm:h-72 sm:w-72"
+              className="relative aspect-[4/5] w-full max-w-72 overflow-hidden rounded-3xl bg-gradient-to-b from-indigo-100 to-purple-200 shadow-2xl shadow-indigo-950/15 ring-1 ring-gray-200 dark:ring-white/10 md:max-w-sm"
             >
               <Image
                 src="/images/profile.jpg"
                 alt="Abraham Robledo — Foto de perfil"
                 fill
                 className="object-cover object-top"
-                sizes="(max-width: 640px) 256px, 288px"
+                sizes="(min-width: 768px) 384px, 288px"
               />
               {/* Degradado sutil en la base */}
               <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/20 to-transparent" />

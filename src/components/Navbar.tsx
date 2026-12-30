@@ -16,7 +16,7 @@ const links = [
   { label: "Proyectos",   href: "#proyectos" },
   { label: "Experiencia", href: "#experiencia" },
   { label: "Educación",        href: "#educacion" },
-  { label: "Certificaciones", href: "#certificaciones", mobileOnly: true },
+  { label: "Certificaciones", href: "#certificaciones", wideOnly: true },
   { label: "Contacto",        href: "#contacto" },
 ];
 
@@ -103,6 +103,7 @@ export default function Navbar() {
             {links.filter((l) => !l.mobileOnly).map((link, i) => (
               <motion.li
                 key={link.href}
+                className={link.wideOnly ? "hidden xl:block" : undefined}
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1 + i * 0.06 }}

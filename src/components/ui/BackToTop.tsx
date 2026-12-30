@@ -27,7 +27,7 @@ export default function BackToTop() {
           exit={{ opacity: 0, scale: 0.6, y: 20 }}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.92 }}
-          className="fixed bottom-[9.5rem] right-4 z-40 sm:right-6 flex h-12 w-12 items-center justify-center rounded-full bg-white text-indigo-600 shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-800 dark:text-indigo-400"
+          className="fixed bottom-[9rem] right-[1.375rem] z-40 flex h-11 w-11 sm:right-[1.875rem] items-center justify-center rounded-full bg-white text-indigo-600 shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-800 dark:text-indigo-400"
         >
           <svg aria-hidden="true" viewBox="0 0 48 48" className="absolute inset-0 -rotate-90">
             <circle cx="24" cy="24" r="21" fill="none" strokeWidth="3" className="stroke-gray-200 dark:stroke-gray-700" />
