@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-/** Monograma "A" de la marca. Mismo trazo que src/app/icon.svg. */
+/** Logo "ARL" en su cuadro. Mismo trazo que src/app/icon.svg. */
 export default function Logo({ size = 32, className }: { size?: number; className?: string }) {
   // ids únicos: si se repiten y la primera copia está oculta, los degradados desaparecen en todas
   const id = useId();
@@ -17,24 +17,13 @@ export default function Logo({ size = 32, className }: { size?: number; classNam
       <stop offset=".5" stopColor="#4338ca"/>
       <stop offset="1" stopColor="#a855f7"/>
       </linearGradient>
-      <linearGradient id={`${id}w`} x1="0" y1="0" x2="0" y2="1">
-      <stop stopColor="#fff"/>
-      <stop offset="1" stopColor="#c7d2fe"/>
-      </linearGradient>
-      <linearGradient id={`${id}v`} x1="0" y1="0" x2="0" y2="1">
-      <stop stopColor="#a78bfa"/>
-      <stop offset="1" stopColor="#5b21ff"/>
-      </linearGradient>
-      <radialGradient id={`${id}h`} cx=".52" cy=".74" r=".42">
-      <stop stopColor="#7c3aed" stopOpacity=".75"/>
-      <stop offset="1" stopColor="#7c3aed" stopOpacity="0"/>
-      </radialGradient>
       </defs>
-      <rect width="64" height="64" rx="15" fill={`url(#${id}t)`}/>
-      <rect width="64" height="64" rx="15" fill={`url(#${id}h)`}/>
-      <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" fill="none" stroke={`url(#${id}r)`} strokeWidth="2.5"/>
-      <path d="M6.5 51.5 28 12.5h8.5L57.5 51.5H46L32 25.5 18 51.5Z" fill={`url(#${id}w)`}/>
-      <path d="m32 33.5 9.700 18H30.300l-4.700-7Z" fill={`url(#${id}v)`}/>
+      <rect width="64" height="64" rx="14" fill={`url(#${id}t)`}/>
+      <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke={`url(#${id}r)`} strokeWidth="2"/>
+      <g transform="translate(3.281 19.101) scale(0.05078)">
+      <path d="M302 38 527 470H438L294 196 119 470H24ZM366 38H618A126 126 0 0 1 618 290H595L703 470H602L449 211H618A45 45 0 0 0 618 121H416ZM774 38H868V384H943L996 470H774Z" fill="#fff"/>
+      <path d="M271 290 370 470H271L218 371ZM943 384H1050L1107 470H996Z" fill="#7c5cff"/>
+      </g>
     </svg>
   );
 }
