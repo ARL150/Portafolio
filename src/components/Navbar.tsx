@@ -1,11 +1,13 @@
 "use client";
 
 import { useCallback, useState, useEffect } from "react";
-import { Download, Moon, Sun } from "lucide-react";
+import { Download, MessageCircle, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
 import MobileMenu from "@/components/MobileMenu";
 import Wordmark from "@/components/ui/Wordmark";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
+import { githubUrl, linkedinUrl, whatsappUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -18,6 +20,12 @@ const links = [
   { label: "Educación",        href: "#educacion" },
   { label: "Certificaciones", href: "#certificaciones", wideOnly: true },
   { label: "Contacto",        href: "#contacto" },
+];
+
+const socials = [
+  { label: "GitHub", href: githubUrl, icon: <GitHubIcon size={17} />, hover: "hover:bg-gray-900 dark:hover:bg-white dark:hover:text-gray-900" },
+  { label: "LinkedIn", href: linkedinUrl, icon: <LinkedInIcon size={17} />, hover: "hover:bg-[#0a66c2]" },
+  { label: "WhatsApp", href: whatsappUrl, icon: <MessageCircle size={17} aria-hidden="true" />, hover: "hover:bg-[#128c4a]" },
 ];
 
 export default function Navbar() {
@@ -73,12 +81,21 @@ export default function Navbar() {
         <nav
           aria-label="Navegación principal"
           className={cn(
-            "mx-auto flex items-center justify-between rounded-2xl border py-2 pl-4 pr-2 transition-all duration-500 ease-out",
+            "relative mx-auto flex items-center justify-between rounded-2xl border py-2 pl-4 pr-2 transition-all duration-500 ease-out",
             scrolled && !open
-              ? "max-w-5xl border-gray-200 bg-white/75 shadow-lg shadow-indigo-950/10 backdrop-blur-xl dark:border-white/10 dark:bg-gray-900/70 dark:shadow-black/40"
+              ? "max-w-6xl border-gray-200 bg-white/85 shadow-lg shadow-indigo-950/10 backdrop-blur-xl dark:border-white/10 dark:bg-gray-900/85 dark:shadow-black/40"
               : "max-w-7xl border-transparent"
           )}
         >
+          {/* Filo de luz en la base de la cápsula */}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-x-8 -bottom-px h-px bg-gradient-to-r from-transparent via-indigo-500 to-transparent transition-opacity duration-500",
+              scrolled && !open ? "opacity-100" : "opacity-0"
+            )}
+          />
+
           {/* Logo */}
           <motion.a
             href="#inicio"
@@ -103,7 +120,7 @@ export default function Navbar() {
             {links.filter((l) => !l.mobileOnly).map((link, i) => (
               <motion.li
                 key={link.href}
-                className={link.wideOnly ? "hidden xl:block" : undefined}
+                className={link.wideOnly ? "hidden min-[1160px]:block" : undefined}
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1 + i * 0.06 }}
@@ -112,7 +129,7 @@ export default function Navbar() {
                   href={link.href}
                   aria-current={active === link.href ? "true" : undefined}
                   className={cn(
-                    "group relative block rounded-full px-3 py-2 text-sm font-medium transition-colors hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:hover:text-white",
+                    "group relative block rounded-full px-2.5 py-2 text-sm font-medium transition-colors hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:hover:text-white",
                     active === link.href
                       ? "text-white hover:text-white"
                       : "text-gray-600 dark:text-gray-300"
@@ -139,6 +156,26 @@ export default function Navbar() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="flex items-center gap-1.5"
           >
+            <ul role="list" aria-label="Redes sociales" className="mr-1 hidden items-center gap-0.5 border-r border-gray-200 pr-2 dark:border-white/15 min-[1160px]:flex">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    title={s.label}
+                    className={cn(
+                      "flex h-9 w-9 items-center justify-center rounded-xl text-gray-600 transition-all duration-200 hover:-translate-y-0.5 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-gray-300",
+                      s.hover
+                    )}
+                  >
+                    {s.icon}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
             {mounted && (
               <button
                 onClick={() => {

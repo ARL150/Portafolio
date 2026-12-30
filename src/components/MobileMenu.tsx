@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Download, MessageCircle } from "lucide-react";
-import { whatsappUrl } from "@/lib/site";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
+import { githubUrl, linkedinUrl, whatsappUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -68,7 +69,7 @@ export default function MobileMenu({ links, active, onClose }: Props) {
                   onClick={onClose}
                   aria-current={current ? "true" : undefined}
                   className={cn(
-                    "flex items-center justify-between rounded-xl px-4 py-2.5 text-2xl font-bold tracking-tight transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
+                    "flex items-center justify-between rounded-xl px-4 py-1.5 text-2xl font-bold tracking-tight transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
                     current
                       ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"
                       : "text-gray-900 active:bg-gray-100 dark:text-white dark:active:bg-gray-900"
@@ -105,6 +106,24 @@ export default function MobileMenu({ links, active, onClose }: Props) {
         >
           <MessageCircle size={17} aria-hidden="true" />
           WhatsApp
+        </a>
+        <a
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-12 items-center justify-center gap-2 rounded-xl bg-gray-100 font-semibold text-gray-900 dark:bg-gray-800 dark:text-white"
+        >
+          <GitHubIcon size={17} />
+          GitHub
+        </a>
+        <a
+          href={linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-12 items-center justify-center gap-2 rounded-xl bg-gray-100 font-semibold text-gray-900 dark:bg-gray-800 dark:text-white"
+        >
+          <LinkedInIcon size={17} />
+          LinkedIn
         </a>
       </motion.div>
     </motion.div>
