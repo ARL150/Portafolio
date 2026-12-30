@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   twitter: { card: "summary_large_image" },
   description:
-    "Abraham Robledo, egresado de Ingeniería en Sistemas (UAA, promedio 9.65). Desarrollador de software con sistemas web en producción, disponible para home office.",
+    "Abraham Robledo, egresado de Ingeniería en Sistemas (UAA, promedio 9.65). Desarrollador de software con sistemas web en producción.",
   keywords: [
     "Abraham Robledo",
     "desarrollador",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Abraham Robledo — Desarrollador de Software",
     description:
-      "Egresado de Ingeniería en Sistemas (UAA). Desarrollador de software con sistemas web en producción, disponible para home office.",
+      "Egresado de Ingeniería en Sistemas (UAA). Desarrollador de software con sistemas web en producción.",
     type: "website",
     locale: "es_MX",
     url: "/",
