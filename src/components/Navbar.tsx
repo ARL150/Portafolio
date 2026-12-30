@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState, useEffect } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Download, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
 import MobileMenu from "@/components/MobileMenu";
@@ -66,22 +66,24 @@ export default function Navbar() {
       <header
         role="banner"
         className={cn(
-          "fixed inset-x-0 top-0 transition-all duration-300",
-          open ? "z-[80] !bg-white dark:!bg-gray-950" : "z-50",
-          scrolled && !open
-            ? "border-b border-gray-200 bg-white/90 backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/90"
-            : "bg-transparent"
+          "fixed inset-x-0 top-0 px-3 pt-3 sm:px-6",
+          open ? "z-[80] bg-white dark:bg-gray-950" : "z-50"
         )}
       >
         <nav
           aria-label="Navegación principal"
-          className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3"
+          className={cn(
+            "mx-auto flex items-center justify-between rounded-2xl border py-2 pl-4 pr-2 transition-all duration-500 ease-out",
+            scrolled && !open
+              ? "max-w-5xl border-gray-200 bg-white/75 shadow-lg shadow-indigo-950/10 backdrop-blur-xl dark:border-white/10 dark:bg-gray-900/70 dark:shadow-black/40"
+              : "max-w-7xl border-transparent"
+          )}
         >
           {/* Logo */}
           <motion.a
             href="#inicio"
             onClick={closeMenu}
-            initial={{ opacity: 0, x: -20 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             className="flex items-center text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded"
@@ -92,16 +94,16 @@ export default function Navbar() {
 
           {/* Links desktop */}
           <motion.ul
-            initial={{ opacity: 0, y: -10 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="hidden items-center gap-5 lg:flex"
+            className="hidden items-center gap-0.5 lg:flex"
             role="list"
           >
             {links.filter((l) => !l.mobileOnly).map((link, i) => (
               <motion.li
                 key={link.href}
-                initial={{ opacity: 0, y: -10 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1 + i * 0.06 }}
               >
@@ -109,19 +111,19 @@ export default function Navbar() {
                   href={link.href}
                   aria-current={active === link.href ? "true" : undefined}
                   className={cn(
-                    "relative block py-1 text-sm font-medium transition-colors hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded dark:hover:text-indigo-400",
+                    "group relative block rounded-full px-3 py-2 text-sm font-medium transition-colors hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:hover:text-white",
                     active === link.href
-                      ? "text-indigo-600 dark:text-indigo-400"
+                      ? "text-white hover:text-white"
                       : "text-gray-600 dark:text-gray-300"
                   )}
                 >
-                  {link.label}
+                  <span className="relative z-10">{link.label}</span>
                   {active === link.href && (
                     <motion.span
-                      layoutId="nav-underline"
+                      layoutId="nav-active"
                       aria-hidden="true"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-indigo-600 dark:bg-indigo-400"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 shadow-md shadow-indigo-600/30"
                     />
                   )}
                 </a>
@@ -131,10 +133,10 @@ export default function Navbar() {
 
           {/* Controles derecha */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex items-center gap-3"
+            className="flex items-center gap-1.5"
           >
             {mounted && (
               <button
@@ -144,7 +146,7 @@ export default function Navbar() {
                   setTheme(resolvedTheme === "dark" ? "light" : "dark");
                   setTimeout(() => root.classList.remove("theme-transition"), 600);
                 }}
-                className="rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-xl text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
                 aria-label={resolvedTheme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
               >
                 {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
@@ -153,9 +155,10 @@ export default function Navbar() {
 
             <a
               href="/cv.pdf"
-              className="hidden rounded-lg border border-indigo-600 px-4 py-1.5 text-sm font-medium text-indigo-600 transition-colors hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-indigo-400 dark:text-indigo-400 dark:hover:bg-indigo-950 md:inline-flex"
+              className="hidden h-10 items-center gap-2 rounded-xl bg-gray-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-white dark:text-gray-900 dark:hover:bg-indigo-400 lg:inline-flex"
               aria-label="Descargar CV en PDF"
             >
+              <Download size={15} aria-hidden="true" />
               CV
             </a>
 

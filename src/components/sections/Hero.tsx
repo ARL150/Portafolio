@@ -9,13 +9,14 @@ import StatusBadge from "@/components/ui/StatusBadge";
 import Magnetic from "@/components/ui/Magnetic";
 
 const container = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.13, delayChildren: 0.3 } },
+  hidden: {},
+  show: { transition: { staggerChildren: 0.05 } },
 };
 
+// Sin opacity: 0, para que el texto se vea desde el primer pintado
 const item = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
+  hidden: { y: 20 },
+  show: { y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
 };
 
 const socialLinks = [
@@ -55,7 +56,7 @@ export default function Hero() {
         mx.set(e.clientX - r.left);
         my.set(e.clientY - r.top);
       }}
-      className="relative flex min-h-screen flex-col items-center px-4 pt-20 text-center sm:px-6"
+      className="relative flex min-h-screen flex-col items-center px-4 pt-24 text-center sm:px-6"
     >
       {/* Fondo: manchas + partículas */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">

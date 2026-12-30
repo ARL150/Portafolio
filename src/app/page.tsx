@@ -15,7 +15,6 @@ import TechMarquee from "@/components/sections/TechMarquee";
 import InteractiveCV from "@/components/sections/InteractiveCV";
 import PageRunner from "@/components/ui/PageRunner";
 import Services from "@/components/sections/Services";
-import Loader from "@/components/ui/Loader";
 import ChatBot from "@/components/ui/ChatBot";
 import MotionProvider from "@/components/ui/MotionProvider";
 
@@ -23,7 +22,6 @@ export default function Home() {
   return (
     <MotionProvider>
     <div className="relative min-h-screen overflow-x-clip bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
-      <Loader />
       <ScrollProgress />
       <Navbar />
       <main id="main-content" tabIndex={-1}>

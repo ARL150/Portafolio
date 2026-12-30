@@ -19,9 +19,6 @@ const jsonLd = {
   sameAs: ["https://github.com/ARL150", "https://linkedin.com/in/abraham-robledo-82a750271"],
 };
 
-// Corre antes del primer pintado: la pantalla de carga solo sale una vez por sesión.
-const skipLoader = `try{if(sessionStorage.getItem("loader"))document.documentElement.classList.add("skip-loader")}catch(e){}`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Abraham Robledo — Desarrollador de Software",
@@ -65,7 +62,6 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning className="bg-white dark:bg-gray-950">
       <body className={`${inter.className} antialiased`} suppressHydrationWarning>
-        <script dangerouslySetInnerHTML={{ __html: skipLoader }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

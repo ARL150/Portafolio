@@ -12,11 +12,6 @@ html {
   scroll-padding-top: 4rem;
 }
 
-/* La pantalla de carga solo aparece una vez por sesión */
-html.skip-loader .app-loader {
-  display: none;
-}
-
 /* ── Rejilla de fondo del hero ── */
 .hero-grid {
   background-image:
@@ -127,26 +122,10 @@ html.theme-transition *::after {
   transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease !important;
 }
 
-/* ── Brillo que recorre la barra del loader ── */
-@keyframes loader-shine {
-  from { transform: translateX(-100%); }
-  to   { transform: translateX(100%); }
-}
-
-.loader-shine {
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
-  animation: loader-shine 1s linear infinite;
-}
-
-/* ── Monito corredor del loader ── */
+/* ── Monito corredor ── */
 @keyframes runner-swing {
   from { transform: rotate(-38deg); }
   to   { transform: rotate(38deg); }
-}
-
-@keyframes runner-hop {
-  0%, 100% { transform: translateY(0); }
-  40%      { transform: translateY(-14px); }
 }
 
 .runner-leg-a, .runner-leg-b, .runner-arm-a, .runner-arm-b {
@@ -157,20 +136,3 @@ html.theme-transition *::after {
 .runner-arm-a, .runner-arm-b { transform-origin: 16px 15px; }
 .runner-leg-b { animation-direction: alternate-reverse; }
 .runner-arm-a { animation-direction: alternate-reverse; }
-
-.runner-done {
-  animation: runner-hop 0.5s ease-out infinite;
-}
-
-/* ── Puntos suspensivos animados del loader ── */
-@keyframes loader-dots {
-  0%   { content: ""; }
-  25%  { content: "."; }
-  50%  { content: ".."; }
-  75%  { content: "..."; }
-}
-
-.loader-dots::after {
-  content: "";
-  animation: loader-dots 1.2s steps(1) infinite;
-}
