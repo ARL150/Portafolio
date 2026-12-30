@@ -65,7 +65,7 @@ export default async function Image() {
         >
           <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#4ade80" }} />
           <span style={{ color: "#86efac", fontSize: 22, fontWeight: 600 }}>
-            Disponible para oportunidades
+            Disponible para oportunidades en 2027
           </span>
         </div>
 

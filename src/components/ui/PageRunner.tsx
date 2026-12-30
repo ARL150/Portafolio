@@ -150,7 +150,7 @@ export default function PageRunner() {
         animate={hop ? { y: [0, -20, 0] } : undefined}
         transition={{ duration: 0.45, ease: "easeOut" }}
         className="pointer-events-auto absolute bottom-0 left-0.5 cursor-pointer rounded-lg bg-gray-900 px-0.5 pt-0.5 shadow-lg shadow-black/30 ring-1 ring-indigo-400/60"
-        style={{ scaleX: facing }}
+        style={{ scaleX: facing, minHeight: 0 }}
       >
         <Runner running={running} scale={0.6} />
       </motion.button>

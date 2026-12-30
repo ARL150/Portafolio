@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
-import Logo from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -83,8 +82,12 @@ export default function Navbar() {
             className="flex items-center gap-2.5 font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded"
             aria-label="Abraham Robledo — Inicio"
           >
-            <Logo size={34} />
-            <span className="font-display hidden sm:inline">Abraham Robledo</span>
+            <span className="font-display text-lg font-extrabold tracking-tight">
+              Abraham{" "}
+              <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent dark:from-indigo-400 dark:to-purple-400">
+                Robledo
+              </span>
+            </span>
           </motion.a>
 
           {/* Links desktop */}
