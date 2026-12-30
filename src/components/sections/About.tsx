@@ -4,11 +4,13 @@ import { useRef, useEffect, useState } from "react";
 import { motion, useInView, animate } from "framer-motion";
 import Image from "next/image";
 import SectionTitle from "@/components/ui/SectionTitle";
+import { clientCount, liveCount } from "@/data/projects";
 
 const stats = [
-  { end: 2,    suffix: "+", label: "Proyectos",    decimals: 0 },
-  { end: 2,    suffix: "+", label: "Años exp.",    decimals: 0 },
-  { end: 9.65, suffix: "",  label: "Promedio UAA", decimals: 2 },
+  { end: liveCount,   suffix: "",  label: "Sitios en producción", decimals: 0 },
+  { end: clientCount, suffix: "",  label: "Clientes",             decimals: 0 },
+  { end: 2,           suffix: "+", label: "Años como freelance",  decimals: 0 },
+  { end: 9.65,        suffix: "",  label: "Promedio UAA",         decimals: 2 },
 ];
 
 function CountUp({ end, suffix, decimals }: { end: number; suffix: string; decimals: number }) {
@@ -61,7 +63,6 @@ export default function About() {
                 alt="Abraham Robledo — Foto de perfil"
                 fill
                 className="object-cover object-top"
-                priority
                 sizes="(max-width: 640px) 256px, 288px"
               />
               {/* Degradado sutil en la base */}
@@ -78,9 +79,9 @@ export default function About() {
             className="space-y-5"
           >
             <p className="text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg">
-              Soy estudiante de 9.º semestre de Ingeniería en Sistemas Computacionales en la
-              Universidad Autónoma de Aguascalientes, con promedio de 9.65. Cuento con dos años
-              desarrollando software a medida para clientes del sector comercial en México,
+              En diciembre de 2026 terminé Ingeniería en Sistemas Computacionales en la
+              Universidad Autónoma de Aguascalientes, con promedio de 9.65 y Desempeño
+              Sobresaliente en el EGEL-CENEVAL. Llevo más de dos años desarrollando software a medida para clientes del sector comercial en México,
               cubriendo el ciclo completo: requerimientos, desarrollo, despliegue y mantenimiento.
             </p>
             <p className="text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg">
@@ -90,7 +91,7 @@ export default function About() {
             </p>
 
             {/* Stats con count-up */}
-            <div className="grid grid-cols-3 gap-3 pt-4 sm:gap-4" role="list" aria-label="Estadísticas">
+            <div className="grid grid-cols-2 gap-3 pt-4 sm:gap-4" role="list" aria-label="Estadísticas">
               {stats.map((stat, i) => (
                 <motion.div
                   key={stat.label}
@@ -102,7 +103,7 @@ export default function About() {
                   whileHover={{ scale: 1.06 }}
                   className="text-center rounded-xl bg-gray-50 p-3 dark:bg-gray-800/60 sm:p-4"
                 >
-                  <p className="text-xl font-bold text-indigo-600 dark:text-indigo-400 sm:text-2xl">
+                  <p className="font-display text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">
                     <CountUp end={stat.end} suffix={stat.suffix} decimals={stat.decimals} />
                   </p>
                   <p className="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">{stat.label}</p>

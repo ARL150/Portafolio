@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ExternalLink, Briefcase } from "lucide-react";
@@ -7,7 +8,7 @@ import { GitHubIcon } from "@/components/ui/Icons";
 import SectionTitle from "@/components/ui/SectionTitle";
 import Badge from "@/components/ui/Badge";
 import SpotlightCard from "@/components/ui/SpotlightCard";
-import { projects } from "@/data/projects";
+import { projects, type ProjectCategory } from "@/data/projects";
 
 const container = {
   hidden: {},
@@ -19,7 +20,17 @@ const cardVariant = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
 };
 
+const filters: { id: ProjectCategory | "todos"; label: string }[] = [
+  { id: "todos", label: "Todos" },
+  { id: "tienda", label: "Tiendas en línea" },
+  { id: "web", label: "Sitios y sistemas" },
+  { id: "propio", label: "Propios y académicos" },
+];
+
 export default function Projects() {
+  const [filter, setFilter] = useState<ProjectCategory | "todos">("todos");
+  const shown = projects.filter((p) => filter === "todos" || p.category === filter);
+
   return (
     <section id="proyectos" aria-label="Proyectos" className="px-6 py-24">
       <div className="mx-auto max-w-6xl">
@@ -28,14 +39,33 @@ export default function Projects() {
           subtitle="Sistemas y tiendas en línea en producción para clientes reales, más proyectos académicos"
         />
 
+        <div className="mb-10 flex flex-wrap justify-center gap-2" role="group" aria-label="Filtrar proyectos">
+          {filters.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={filter === f.id}
+              onClick={() => setFilter(f.id)}
+              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-950 ${
+                filter === f.id
+                  ? "bg-indigo-600 text-white"
+                  : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+
         <motion.div
+          key={filter}
           variants={container}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
           className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {projects.map((project) => (
+          {shown.map((project) => (
             <SpotlightCard
               key={project.title}
               variants={cardVariant}
@@ -67,6 +97,11 @@ export default function Projects() {
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
+                  {project.isNew && (
+                    <span className="absolute left-3 top-11 rounded-full bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">
+                      Nuevo
+                    </span>
+                  )}
                   {project.status && (
                     <span
                       className={`absolute right-3 top-11 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold shadow-sm backdrop-blur ${
@@ -90,18 +125,12 @@ export default function Projects() {
                   )}
                 </div>
               ) : (
-                <div className="h-44 overflow-hidden bg-gradient-to-br from-indigo-500 to-purple-600 relative">
-                  <motion.div
-                    initial={{ scale: 1 }}
-                    whileHover={{ scale: 1.08 }}
-                    transition={{ duration: 0.4 }}
-                    className="h-full w-full flex items-center justify-center text-5xl font-bold text-white/25 select-none"
-                    aria-hidden="true"
-                  >
-                    {project.title.charAt(0)}
-                  </motion.div>
-                  {/* Overlay en hover */}
-                  <div className="absolute inset-0 bg-indigo-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="relative flex aspect-[16/11] items-end overflow-hidden bg-gray-950 p-6" aria-hidden="true">
+                  <div className="hero-grid absolute inset-0" />
+                  <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-indigo-600/50 blur-3xl transition-transform duration-500 group-hover:scale-125" />
+                  <p className="font-display relative text-3xl font-extrabold leading-tight text-white">
+                    {project.stack.slice(0, 3).join(" + ")}
+                  </p>
                 </div>
               )}
 

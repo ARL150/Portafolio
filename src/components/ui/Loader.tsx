@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Logo from "@/components/ui/Logo";
 import Runner from "@/components/ui/Runner";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 const lines = [
-  { at: 6,  cmd: "whoami",                 out: "abraham_robledo · Ing. en Sistemas" },
+  { at: 6,  cmd: "whoami",                 out: "abraham_robledo · Egresado de Ing. en Sistemas" },
   { at: 34, cmd: "load --stack",           out: "react · next.js · typescript · node · sql" },
   { at: 62, cmd: "check --cloud",          out: "aws · oracle cloud · vercel  [OK]" },
   { at: 86, cmd: "run portfolio.exe",      out: "compilando experiencias..." },
@@ -18,8 +19,12 @@ export default function Loader() {
   const [pct, setPct] = useState(0);
 
   useEffect(() => {
+    if (document.documentElement.classList.contains("skip-loader")) return;
+    try {
+      sessionStorage.setItem("loader", "1");
+    } catch {}
     document.body.style.overflow = "hidden";
-    const total = reduce ? 500 : 3600;
+    const total = reduce ? 300 : 1900;
     const start = performance.now();
     let closer: ReturnType<typeof setTimeout>;
     const tick = setInterval(() => {
@@ -28,7 +33,7 @@ export default function Loader() {
       setPct(Math.round(100 * (1 - Math.pow(1 - p / 100, 1.8))));
       if (p >= 100) {
         clearInterval(tick);
-        closer = setTimeout(() => setShow(false), 550);
+        closer = setTimeout(() => setShow(false), 350);
       }
     }, 30);
     return () => {
@@ -53,7 +58,7 @@ export default function Loader() {
           onClick={() => setShow(false)}
           exit={{ y: "-100%" }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[200] flex cursor-pointer items-center justify-center overflow-hidden bg-gray-950 px-4"
+          className="app-loader fixed inset-0 z-[200] flex cursor-pointer items-center justify-center overflow-hidden bg-gray-950 px-4"
         >
           {/* Fondo: rejilla + resplandor */}
           <div
@@ -81,11 +86,7 @@ export default function Loader() {
               transition={{ duration: 0.6, ease: "easeOut" }}
               className="mb-8 flex flex-col items-center gap-3"
             >
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-indigo-400/40 bg-gray-900 shadow-[0_0_30px_rgba(99,102,241,0.45)]">
-                <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-2xl font-extrabold tracking-tight text-transparent">
-                  ARL
-                </span>
-              </div>
+              <Logo size={68} className="rounded-2xl shadow-[0_0_40px_rgba(124,58,237,0.6)]" />
               <p className="font-mono text-sm tracking-[0.3em] text-indigo-200 uppercase">
                 Cargando portafolio
                 <span className="loader-dots" aria-hidden="true" />

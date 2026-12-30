@@ -20,8 +20,8 @@ function slugify(title: string) {
 }
 
 // Un solo degradado para todos los títulos del sitio.
-const C1 = "#4f46e5"; // índigo
-const C2 = "#06b6d4"; // cian
+const C1 = "#6366f1"; // índigo
+const C2 = "#0891b2"; // cian
 const GRADIENT = `linear-gradient(90deg, ${C1}, ${C2})`;
 const RGB1 = "79, 70, 229";
 
@@ -40,8 +40,7 @@ export default function SectionTitle({ title, subtitle }: SectionTitleProps) {
         className="mb-3 flex justify-center"
       >
         <span
-          style={{ borderColor: `rgba(${RGB1},0.35)`, backgroundColor: `rgba(${RGB1},0.1)`, color: C1 }}
-          className="inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] tracking-widest"
+          className="border-indigo-500/35 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] tracking-widest"
         >
           <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
             <span style={{ backgroundColor: C1 }} className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
@@ -54,7 +53,7 @@ export default function SectionTitle({ title, subtitle }: SectionTitleProps) {
       <motion.h2
         variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }}
         style={{ backgroundImage: GRADIENT }}
-        className="bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl"
+        className="font-display bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl"
       >
         {title}
       </motion.h2>

@@ -12,10 +12,11 @@ const itemVariant = {
 
 const institutionMeta: Record<
   string,
-  { url?: string; badge?: string; badgeColor?: string; extraBadge?: string }
+  { url?: string; completed?: string; badge?: string; badgeColor?: string; extraBadge?: string }
 > = {
   "Universidad Autónoma de Aguascalientes": {
     url: "https://www.uaa.mx/portal/",
+    completed: "Carrera concluida",
     badge: "Promedio: 9.65 / 10",
     extraBadge: "EGEL-CENEVAL: Desempeño Sobresaliente",
   },
@@ -36,7 +37,7 @@ export default function Education() {
       <div className="mx-auto max-w-3xl">
         <SectionTitle
           title="Educación"
-          subtitle="Mi formación académica"
+          subtitle="Carrera terminada en diciembre de 2026"
         />
 
         <div className="relative" role="list" aria-label="Historial académico">
@@ -144,6 +145,24 @@ export default function Education() {
                           {meta.extraBadge}
                         </div>
                       )}
+                      </div>
+                    )}
+
+                    {meta?.completed && (
+                      <div className="mt-4">
+                        <div className="mb-1.5 flex justify-between text-xs font-semibold text-gray-700 dark:text-gray-200">
+                          <span>{meta.completed}</span>
+                          <span>100%</span>
+                        </div>
+                        <div className="h-2 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true">
+                          <motion.div
+                            initial={{ scaleX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 1.4, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                            className="h-full origin-left rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"
+                          />
+                        </div>
                       </div>
                     )}
 

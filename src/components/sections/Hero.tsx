@@ -5,6 +5,8 @@ import { ArrowDown, Mail, ArrowRight, Download } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import Button from "@/components/ui/Button";
 import Typewriter from "@/components/ui/Typewriter";
+import ProjectDeck from "@/components/ui/ProjectDeck";
+import { clientCount, liveCount } from "@/data/projects";
 import Magnetic from "@/components/ui/Magnetic";
 
 const container = {
@@ -54,10 +56,11 @@ export default function Hero() {
         mx.set(e.clientX - r.left);
         my.set(e.clientY - r.top);
       }}
-      className="relative flex min-h-screen flex-col items-center px-4 pt-20 text-center sm:px-6"
+      className="relative flex min-h-screen flex-col items-center px-4 pt-20 text-center sm:px-6 lg:text-left"
     >
       {/* Fondo: manchas + partículas */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
+        <div className="hero-grid absolute inset-0" />
         <motion.div className="absolute inset-0 hidden md:block" style={{ background: glow }} />
         <motion.div
           animate={{ scale: [1, 1.1, 1], opacity: [0.4, 0.65, 0.4] }}
@@ -83,36 +86,36 @@ export default function Hero() {
       </div>
 
       {/* Contenido */}
-      <motion.div className="flex flex-1 items-center justify-center pb-16" style={{ y: contentY, opacity: contentOpacity }}>
+      <motion.div className="grid w-full max-w-7xl flex-1 items-center gap-12 pb-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14" style={{ y: contentY, opacity: contentOpacity }}>
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="max-w-3xl w-full"
+          className="mx-auto w-full min-w-0 max-w-2xl lg:mx-0"
         >
           {/* Badge disponibilidad */}
-          <motion.div variants={item} className="mb-6 flex justify-center">
+          <motion.div variants={item} className="mb-6 flex justify-center lg:justify-start">
             <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-4 py-1.5 text-sm font-medium text-green-700 dark:border-green-800 dark:bg-green-900/30 dark:text-green-400">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
               </span>
-              Disponible para proyectos y oportunidades
+              Recién egresado y disponible para trabajar
             </span>
           </motion.div>
 
-          <motion.p variants={item} className="mb-3 text-sm font-medium tracking-widest text-indigo-500 uppercase dark:text-indigo-400">
+          <motion.p variants={item} className="mb-2 text-sm font-medium tracking-widest text-indigo-500 uppercase dark:text-indigo-400">
             Hola, soy
           </motion.p>
 
           {/* Nombre con gradiente animado */}
           <motion.h1
             variants={item}
-            className="mb-4 text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-6xl lg:text-7xl"
+            className="font-display mb-5 text-5xl font-extrabold leading-[0.98] tracking-tight text-gray-900 dark:text-white sm:text-6xl xl:text-7xl"
           >
             Abraham{" "}
             <span className="relative inline-block">
-              <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent bg-[length:200%] animate-gradient">
+              <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent bg-[length:200%] animate-gradient">
                 Robledo
               </span>
             </span>
@@ -120,27 +123,27 @@ export default function Hero() {
 
           <motion.h2
             variants={item}
-            className="mb-5 text-base font-semibold text-gray-500 dark:text-gray-400 sm:text-lg"
+            className="mb-5 text-base font-semibold text-gray-600 dark:text-gray-300 sm:text-lg"
           >
-            Desarrollador de Software · Ingeniería en Sistemas Computacionales
+            Desarrollador de Software · Egresado de Ingeniería en Sistemas
           </motion.h2>
 
           <motion.p variants={item} className="mb-5 min-h-8 text-lg font-semibold text-indigo-600 dark:text-indigo-400 sm:text-xl">
             Construyo{" "}
-            <Typewriter words={["sistemas web", "automatización de procesos", "integraciones de pago", "software a medida"]} />
+            <Typewriter words={["sistemas web", "tiendas en línea", "automatización de procesos", "integraciones de pago", "software a medida"]} />
           </motion.p>
 
           <motion.p
             variants={item}
-            className="mb-10 text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg"
+            className="mb-8 text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg"
           >
-            Estudiante de 9.º semestre en la UAA con dos años desarrollando software a medida
-            para clientes en México. Sistemas web, automatización de procesos e integración de pagos.{" "}
-            <span className="font-semibold text-indigo-600 dark:text-indigo-400">Promedio: 9.65.</span>
+            Terminé la carrera en la UAA en diciembre de 2026 con promedio de 9.65. Hoy tengo{" "}
+            <span className="font-semibold text-gray-900 dark:text-white">{liveCount} sitios y sistemas en producción</span>{" "}
+            y {clientCount} negocios en México que ya trabajan con ellos.
           </motion.p>
 
           {/* CTAs */}
-          <motion.div variants={item} className="flex flex-col items-center gap-3">
+          <motion.div variants={item} className="flex flex-col items-center gap-3 lg:items-start">
             {/* Fila principal */}
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Magnetic>
@@ -166,7 +169,7 @@ export default function Hero() {
             {/* Contacto sutil debajo */}
             <a
               href="#contacto"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-gray-400 transition-colors hover:text-indigo-600 dark:text-gray-500 dark:hover:text-indigo-400"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 transition-colors hover:text-indigo-600 dark:text-gray-400 dark:hover:text-indigo-400"
             >
               o escríbeme directamente
               <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -176,7 +179,7 @@ export default function Hero() {
           {/* Redes sociales */}
           <motion.div
             variants={item}
-            className="mt-10 flex items-center justify-center gap-6"
+            className="mt-8 flex items-center justify-center gap-4 lg:justify-start"
             role="list"
             aria-label="Redes sociales"
           >
@@ -196,6 +199,15 @@ export default function Hero() {
               </motion.a>
             ))}
           </motion.div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="min-w-0"
+        >
+          <ProjectDeck />
         </motion.div>
       </motion.div>
 

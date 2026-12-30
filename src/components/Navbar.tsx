@@ -4,23 +4,25 @@ import { useState, useEffect } from "react";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
+import Logo from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "Inicio",      href: "#inicio" },
+  { label: "Inicio",      href: "#inicio", mobileOnly: true },
   { label: "Sobre mí",    href: "#sobre-mi" },
+  { label: "Servicios",   href: "#servicios" },
   { label: "Habilidades", href: "#habilidades" },
   { label: "Proyectos",   href: "#proyectos" },
   { label: "Experiencia", href: "#experiencia" },
   { label: "Educación",        href: "#educacion" },
-  { label: "Certificaciones", href: "#certificaciones" },
+  { label: "Certificaciones", href: "#certificaciones", mobileOnly: true },
   { label: "Contacto",        href: "#contacto" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [active, setActive] = useState("#inicio");
 
@@ -70,7 +72,7 @@ export default function Navbar() {
       >
         <nav
           aria-label="Navegación principal"
-          className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
+          className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3"
         >
           {/* Logo */}
           <motion.a
@@ -78,10 +80,11 @@ export default function Navbar() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-lg font-bold text-indigo-600 dark:text-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded"
+            className="flex items-center gap-2.5 font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded"
             aria-label="Abraham Robledo — Inicio"
           >
-            ARL
+            <Logo size={34} />
+            <span className="font-display hidden sm:inline">Abraham Robledo</span>
           </motion.a>
 
           {/* Links desktop */}
@@ -89,10 +92,10 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="hidden items-center gap-6 md:flex"
+            className="hidden items-center gap-5 lg:flex"
             role="list"
           >
-            {links.map((link, i) => (
+            {links.filter((l) => !l.mobileOnly).map((link, i) => (
               <motion.li
                 key={link.href}
                 initial={{ opacity: 0, y: -10 }}
@@ -135,13 +138,13 @@ export default function Navbar() {
                 onClick={() => {
                   const root = document.documentElement;
                   root.classList.add("theme-transition");
-                  setTheme(theme === "dark" ? "light" : "dark");
+                  setTheme(resolvedTheme === "dark" ? "light" : "dark");
                   setTimeout(() => root.classList.remove("theme-transition"), 600);
                 }}
                 className="rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
-                aria-label={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+                aria-label={resolvedTheme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
               >
-                {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+                {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
               </button>
             )}
 
@@ -155,7 +158,7 @@ export default function Navbar() {
 
             <button
               onClick={() => setOpen(!open)}
-              className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-gray-400 dark:hover:bg-gray-800 md:hidden"
+              className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-gray-400 dark:hover:bg-gray-800 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Cerrar menú" : "Abrir menú"}
@@ -174,15 +177,15 @@ export default function Navbar() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25 }}
-              className="overflow-hidden border-t border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950 md:hidden"
+              className="overflow-hidden border-t border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950 lg:hidden"
             >
-              <ul className="space-y-3 px-6 py-4" role="list">
+              <ul className="max-h-[calc(100dvh-5rem)] overflow-y-auto px-6 py-3" role="list">
                 {links.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className="block text-sm font-medium text-gray-700 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded dark:text-gray-300 dark:hover:text-indigo-400"
+                      className="flex items-center text-base font-medium text-gray-700 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded dark:text-gray-300 dark:hover:text-indigo-400"
                     >
                       {link.label}
                     </a>

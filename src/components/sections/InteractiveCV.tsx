@@ -40,7 +40,7 @@ const commands: Record<string, () => Line[]> = {
   ],
   about: () => [
     { text: "Abraham Robledo", tone: "title" },
-    { text: "Estudiante de 9.º semestre de Ingeniería en Sistemas Computacionales (UAA)." },
+    { text: "Egresado de Ingeniería en Sistemas Computacionales (UAA, diciembre 2026)." },
     { text: "Dos años desarrollando software a medida para clientes en México:" },
     { text: "sistemas web, automatización de procesos e integración de pagos." },
     { text: "Promedio: 9.65", tone: "ok" },
@@ -142,7 +142,7 @@ export default function InteractiveCV() {
     } else if (cmd === "ls") {
       lines = [{ text: Object.keys(commands).concat("cv").join("   ") }];
     } else if (cmd === "whoami") {
-      lines = [{ text: "un futuro ingeniero que quiere trabajar contigo", tone: "accent" }];
+      lines = [{ text: "un recién egresado de ingeniería que quiere trabajar contigo", tone: "accent" }];
     } else if (commands[cmd]) {
       lines = commands[cmd]();
     } else {

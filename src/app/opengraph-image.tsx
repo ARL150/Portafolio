@@ -9,7 +9,7 @@ export default function Image() {
     (
       <div
         style={{
-          background: "linear-gradient(135deg, #3730a3 0%, #6d28d9 50%, #9333ea 100%)",
+          background: "linear-gradient(135deg, #030712 0%, #1e1b4b 55%, #6d28d9 100%)",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -60,9 +60,15 @@ export default function Image() {
         >
           <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#4ade80" }} />
           <span style={{ color: "#86efac", fontSize: 22, fontWeight: 600 }}>
-            Disponible para proyectos
+            Recién egresado y disponible
           </span>
         </div>
+
+        <svg width="96" height="96" viewBox="0 0 64 64" style={{ marginBottom: 24 }}>
+          <rect width="64" height="64" rx="15" fill="#6d28d9" />
+          <path d="M8 53 28 11h8l20 42H44.6L32 25.6 19.4 53Z" fill="#fff" />
+          <path d="m32 35.5 8 17.5H29.4l-3.2-6.2Z" fill="#67e8f9" />
+        </svg>
 
         {/* Nombre */}
         <div
@@ -87,12 +93,12 @@ export default function Image() {
             textAlign: "center",
           }}
         >
-          Desarrollador de Software · Ing. en Sistemas · UAA
+          Sistemas web, tiendas en línea y automatización
         </div>
 
         {/* Tags stack */}
         <div style={{ display: "flex", gap: 14, marginTop: 44 }}>
-          {["React", "Node.js", "Angular", "AWS", "TypeScript"].map((tag) => (
+          {["React", "Next.js", "Node.js", "Shopify", "AWS"].map((tag) => (
             <div
               key={tag}
               style={{

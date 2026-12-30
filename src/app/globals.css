@@ -9,6 +9,28 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+/* ── Titulares: Archivo expandida, a juego con el logo ── */
+.font-display {
+  font-family: var(--font-archivo), sans-serif;
+  font-stretch: 118%;
+  text-wrap: balance;
+}
+
+/* La pantalla de carga solo aparece una vez por sesión */
+html.skip-loader .app-loader {
+  display: none;
+}
+
+/* ── Rejilla de fondo del hero ── */
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(99 102 241 / 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(99 102 241 / 0.12) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 60% 40%, #000 10%, transparent 70%);
 }
 
 .dark {

@@ -126,7 +126,7 @@ export default function AccessibilityWidget() {
   ].filter(Boolean).length;
 
   return (
-    <div className="fixed bottom-6 right-4 z-50 flex flex-col items-end gap-3 sm:right-6">
+    <div className="fixed bottom-[5.5rem] right-4 z-50 flex flex-col items-end gap-3 sm:right-6">
       <AnimatePresence>
         {open && (
           <motion.div

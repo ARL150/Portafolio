@@ -57,8 +57,9 @@ export const education: ExperienceItem[] = [
     organization: "Universidad Autónoma de Aguascalientes",
     location: "Aguascalientes, México",
     period: "2022 – 2026",
-    description: "9.º semestre en curso. Promedio general: 9.65 / 10.",
+    description: "Carrera concluida en diciembre de 2026. Promedio general: 9.65 / 10.",
     bullets: [
+      "Carrera concluida en diciembre de 2026.",
       "Promedio general: 9.65 / 10.",
       "Testimonio de Desempeño Sobresaliente en el EGEL-CENEVAL de Ingeniería Computacional (2026), el nivel más alto del examen nacional de egreso.",
       "Enfoque en desarrollo de software, bases de datos y redes.",
