@@ -34,6 +34,7 @@ export default function Navbar() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [active, setActive] = useState("#inicio");
+  const [hovered, setHovered] = useState<string | null>(null);
   const closeMenu = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
@@ -45,7 +46,9 @@ export default function Navbar() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) setActive(`#${e.target.id}`);
+          const id = `#${e.target.id}`;
+          // Al salir de una sección se apaga su enlace, aunque la siguiente no esté en el menú
+          setActive((cur) => (e.isIntersecting ? id : cur === id ? "" : cur));
         });
       },
       { rootMargin: "-45% 0px -50% 0px" }
@@ -103,7 +106,7 @@ export default function Navbar() {
             initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="flex items-center text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded"
+            className="flex items-center text-gray-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded"
             aria-label="Abraham Robledo — Inicio"
           >
             <Wordmark className="h-6 w-auto" />
@@ -114,6 +117,7 @@ export default function Navbar() {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
+            onMouseLeave={() => setHovered(null)}
             className="hidden items-center gap-0.5 lg:flex"
             role="list"
           >
@@ -127,6 +131,7 @@ export default function Navbar() {
               >
                 <a
                   href={link.href}
+                  onMouseEnter={() => setHovered(link.href)}
                   aria-current={active === link.href ? "true" : undefined}
                   className={cn(
                     "group relative block rounded-full px-2.5 py-2 text-sm font-medium transition-colors hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:hover:text-white",
@@ -135,6 +140,19 @@ export default function Navbar() {
                       : "text-gray-600 dark:text-gray-300"
                   )}
                 >
+                  <AnimatePresence>
+                    {hovered === link.href && active !== link.href && (
+                      <motion.span
+                        layoutId="nav-hover"
+                        aria-hidden="true"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        className="absolute inset-0 rounded-full bg-gray-900/[0.07] dark:bg-white/10"
+                      />
+                    )}
+                  </AnimatePresence>
                   <span className="relative z-10">{link.label}</span>
                   {active === link.href && (
                     <motion.span
@@ -184,7 +202,7 @@ export default function Navbar() {
                   setTheme(resolvedTheme === "dark" ? "light" : "dark");
                   setTimeout(() => root.classList.remove("theme-transition"), 600);
                 }}
-                className="flex h-10 w-10 items-center justify-center rounded-xl text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-xl text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
                 aria-label={resolvedTheme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
               >
                 {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
@@ -193,7 +211,7 @@ export default function Navbar() {
 
             <a
               href="/cv.pdf"
-              className="hidden h-10 items-center gap-2 rounded-xl bg-gray-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-white dark:text-gray-900 dark:hover:bg-indigo-400 lg:inline-flex"
+              className="hidden h-10 items-center gap-2 rounded-xl bg-gray-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:bg-white dark:text-gray-900 dark:hover:bg-indigo-400 lg:inline-flex"
               aria-label="Descargar CV en PDF"
             >
               <Download size={15} aria-hidden="true" />
@@ -202,7 +220,7 @@ export default function Navbar() {
 
             <button
               onClick={() => setOpen(!open)}
-              className="flex h-11 w-11 items-center justify-center rounded-lg text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white dark:hover:bg-gray-800 lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-gray-900 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-white dark:hover:bg-gray-800 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Cerrar menú" : "Abrir menú"}
