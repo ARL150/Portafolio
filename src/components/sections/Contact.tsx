@@ -2,12 +2,25 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Send, CheckCircle } from "lucide-react";
+import { Mail, MessageCircle, Phone, Send, CheckCircle } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import SectionTitle from "@/components/ui/SectionTitle";
 import Button from "@/components/ui/Button";
+import { phoneDisplay, phoneUrl, whatsappUrl } from "@/lib/site";
 
 const socialLinks = [
+  {
+    href: whatsappUrl,
+    label: "Escribir por WhatsApp",
+    display: "Escríbeme por WhatsApp",
+    icon: <MessageCircle size={18} aria-hidden="true" />,
+  },
+  {
+    href: phoneUrl,
+    label: `Llamar al ${phoneDisplay}`,
+    display: phoneDisplay,
+    icon: <Phone size={18} aria-hidden="true" />,
+  },
   {
     href: "mailto:abrahamrobledo0402@gmail.com",
     label: "Enviar correo",

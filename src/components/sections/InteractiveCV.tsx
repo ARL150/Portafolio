@@ -7,6 +7,7 @@ import { technicalSkills, softSkills, languages } from "@/data/skills";
 import { projects } from "@/data/projects";
 import { workExperience, education } from "@/data/experience";
 import { certifications } from "@/data/certifications";
+import { phoneDisplay } from "@/lib/site";
 
 type Tone = "plain" | "title" | "muted" | "ok" | "err" | "accent";
 type Line = { text: string; tone?: Tone };
@@ -81,6 +82,7 @@ const commands: Record<string, () => Line[]> = {
   certs: () => certifications.map((c) => ({ text: "[OK] " + c.title, tone: "ok" as const })),
   contact: () => [
     { text: "Hablemos:", tone: "title" },
+    { text: "  teléfono  " + phoneDisplay + " (también WhatsApp)" },
     { text: "  correo    " + email },
     { text: "  github    github.com/ARL150" },
     { text: "  linkedin  linkedin.com/in/abraham-robledo-82a750271" },

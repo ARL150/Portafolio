@@ -1,6 +1,7 @@
 import { certifications } from "./certifications";
 import { clientCount, liveCount, projects } from "./projects";
 import { technicalSkills } from "./skills";
+import { phoneDisplay, whatsappUrl } from "@/lib/site";
 
 export interface BotLink {
   label: string;
@@ -22,6 +23,7 @@ interface Intent {
 
 const EMAIL = "abrahamrobledo0402@gmail.com";
 const contactLinks: BotLink[] = [
+  { label: "WhatsApp", href: whatsappUrl },
   { label: "Ir al formulario", href: "#contacto" },
   { label: "Enviar correo", href: `mailto:${EMAIL}` },
 ];
@@ -120,9 +122,9 @@ const intents: Intent[] = [
     }),
   },
   {
-    keys: ["contacto", "contactar", "contactarte", "correo", "email", "mail", "escribir", "hablar", "linkedin", "github", "whatsapp"],
+    keys: ["contacto", "contactar", "contactarte", "correo", "email", "mail", "escribir", "hablar", "linkedin", "github", "whatsapp", "telefono", "numero", "celular", "llamar"],
     reply: () => ({
-      text: `Escríbele a ${EMAIL} o usa el formulario.`,
+      text: `Puedes escribirle o llamarle al ${phoneDisplay}, mandar correo a ${EMAIL} o usar el formulario.`,
       links: [
         ...contactLinks,
         { label: "LinkedIn", href: "https://linkedin.com/in/abraham-robledo-82a750271" },
