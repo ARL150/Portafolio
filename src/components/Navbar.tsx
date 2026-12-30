@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
+import Wordmark from "@/components/ui/Wordmark";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -79,10 +80,10 @@ export default function Navbar() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-lg font-bold text-indigo-600 dark:text-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded"
+            className="flex items-center text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded"
             aria-label="Abraham Robledo — Inicio"
           >
-            ARL
+            <Wordmark className="h-6 w-auto" />
           </motion.a>
 
           {/* Links desktop */}

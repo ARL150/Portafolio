@@ -5,6 +5,7 @@ import { ArrowDown, Mail, ArrowRight, Download } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import Button from "@/components/ui/Button";
 import Typewriter from "@/components/ui/Typewriter";
+import StatusBadge from "@/components/ui/StatusBadge";
 import Magnetic from "@/components/ui/Magnetic";
 
 const container = {
@@ -88,17 +89,11 @@ export default function Hero() {
           variants={container}
           initial="hidden"
           animate="show"
-          className="w-full max-w-5xl"
+          className="w-full max-w-3xl"
         >
           {/* Badge disponibilidad */}
           <motion.div variants={item} className="mb-6 flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-4 py-1.5 text-sm font-medium text-green-700 dark:border-green-800 dark:bg-green-900/30 dark:text-green-400">
-              <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
-              </span>
-              Disponible para oportunidades en 2027
-            </span>
+            <StatusBadge />
           </motion.div>
 
           <motion.p variants={item} className="mb-3 text-sm font-medium tracking-widest text-indigo-500 uppercase dark:text-indigo-400">
@@ -108,7 +103,7 @@ export default function Hero() {
           {/* Nombre con gradiente animado */}
           <motion.h1
             variants={item}
-            className="font-display mb-5 text-5xl font-extrabold leading-[1.02] tracking-tight text-gray-900 dark:text-white sm:text-7xl lg:text-8xl"
+            className="mb-4 text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-6xl lg:text-7xl"
           >
             Abraham{" "}
             <span className="relative inline-block">

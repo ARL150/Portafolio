@@ -103,7 +103,7 @@ export default function About() {
                   whileHover={{ scale: 1.06 }}
                   className="text-center rounded-xl bg-gray-50 p-3 dark:bg-gray-800/60 sm:p-4"
                 >
-                  <p className="font-display text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                  <p className="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">
                     <CountUp end={stat.end} suffix={stat.suffix} decimals={stat.decimals} />
                   </p>
                   <p className="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">{stat.label}</p>

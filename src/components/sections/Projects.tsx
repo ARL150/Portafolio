@@ -128,7 +128,7 @@ export default function Projects() {
                 <div className="relative flex aspect-[16/11] items-end overflow-hidden bg-gray-950 p-6" aria-hidden="true">
                   <div className="hero-grid absolute inset-0" />
                   <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-indigo-600/50 blur-3xl transition-transform duration-500 group-hover:scale-125" />
-                  <p className="font-display relative text-3xl font-extrabold leading-tight text-white">
+                  <p className="relative text-3xl font-extrabold leading-tight text-white">
                     {project.stack.slice(0, 3).join(" + ")}
                   </p>
                 </div>

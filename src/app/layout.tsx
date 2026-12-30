@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import ThemeColorSync from "@/components/ThemeColorSync";
 import { siteUrl } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"] });
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -65,7 +64,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" suppressHydrationWarning className="bg-white dark:bg-gray-950">
-      <body className={`${inter.className} ${archivo.variable} antialiased`} suppressHydrationWarning>
+      <body className={`${inter.className} antialiased`} suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: skipLoader }} />
         <script
           type="application/ld+json"
