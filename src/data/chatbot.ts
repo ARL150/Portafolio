@@ -31,35 +31,27 @@ const listOf = (category: string) =>
 
 const intents: Intent[] = [
   {
-    keys: ["precio", "precios", "costo", "costos", "cuesta", "cuestan", "cobra", "cobras", "cotizacion", "cotizar", "presupuesto", "cuanto"],
+    keys: ["sueldo", "salario", "pretension", "pretensiones", "precio", "costo", "cuesta", "cobra", "cobras", "cuanto", "cotizacion", "presupuesto"],
     reply: () => ({
-      text: "El precio depende del alcance: páginas, pagos, usuarios e integraciones. Cuéntale a Abraham qué necesitas y te prepara una cotización.",
+      text: "Ese tema se ve mejor directo con Abraham. Escríbele y te responde.",
       links: contactLinks,
-      next: ["¿Qué servicios ofreces?", "Quiero una tienda en línea"],
-    }),
-  },
-  {
-    keys: ["tarda", "tardas", "tiempo", "plazo", "entrega", "entregas", "cuando"],
-    reply: () => ({
-      text: "El plazo depende del alcance. Abraham trabaja por etapas, así que ves avances durante el proyecto y no solo al final.",
-      links: contactLinks,
-      next: ["¿Cuánto cuesta?", "Ver proyectos"],
+      next: ["¿Qué experiencia tienes?", "Descargar CV"],
     }),
   },
   {
     keys: ["tienda", "tiendas", "shopify", "ecommerce", "e-commerce", "vender", "ventas", "pagos", "stripe"],
     reply: () => ({
-      text: "Sí, hace tiendas en línea con catálogo, pagos y atención por WhatsApp. Estas ya están vendiendo:",
+      text: "Ha desarrollado tiendas en Shopify con catálogo por categorías y atención por WhatsApp. Estas están en producción:",
       links: listOf("tienda"),
-      next: ["¿Cuánto cuesta?", "¿Cómo te contacto?"],
+      next: ["¿Qué tecnologías usas?", "¿Cómo te contacto?"],
     }),
   },
   {
     keys: ["servicio", "servicios", "ofreces", "ofrece", "haces", "hace", "pagina", "web", "sitio", "sistema", "sistemas", "automatizar", "automatizacion", "app"],
     reply: () => ({
-      text: "Desarrolla sitios y sistemas web a la medida, tiendas en línea, automatización de procesos e integración de pagos. Desde los requerimientos hasta publicarlo.",
-      links: [{ label: "Ver servicios", href: "#servicios" }],
-      next: ["Ver proyectos", "¿Cuánto cuesta?"],
+      text: "Puede aportar en desarrollo de sitios y sistemas web a la medida, tiendas en línea, automatización de procesos e integración de pagos, desde los requerimientos hasta publicarlo.",
+      links: [{ label: "Qué puede aportar", href: "#servicios" }],
+      next: ["Ver proyectos", "¿Qué experiencia tienes?"],
     }),
   },
   {
@@ -120,9 +112,9 @@ const intents: Intent[] = [
     }),
   },
   {
-    keys: ["disponible", "disponibilidad", "vacante", "empleo", "trabajar", "trabajo", "contratar", "contratarte", "reclutador", "freelance", "completo", "tiempo completo"],
+    keys: ["disponible", "disponibilidad", "vacante", "empleo", "trabajar", "trabajo", "contratar", "contratarte", "reclutador", "freelance", "home office", "home", "remoto", "remota", "distancia", "hibrido", "presencial", "completo", "tiempo completo"],
     reply: () => ({
-      text: "Sí. Está abierto a puestos de tiempo completo y a proyectos freelance.",
+      text: "Sí. Busca un puesto de desarrollador en home office. Si tienes una vacante, escríbele.",
       links: [...contactLinks, { label: "Descargar CV", href: "/cv.pdf" }],
       next: ["¿Qué estudiaste?", "Ver proyectos"],
     }),
@@ -139,9 +131,9 @@ const intents: Intent[] = [
     }),
   },
   {
-    keys: ["donde", "ubicacion", "ciudad", "vives", "aguascalientes", "remoto"],
+    keys: ["donde", "ubicacion", "ciudad", "vives", "aguascalientes"],
     reply: () => ({
-      text: "Está en Aguascalientes, México, y tiene clientes ahí y en Xalapa, Veracruz.",
+      text: "Está en Aguascalientes, México, y busca trabajar en home office. Ya ha entregado proyectos a clientes de otro estado.",
       next: ["¿Estás disponible para trabajar?", "¿Cómo te contacto?"],
     }),
   },
@@ -166,10 +158,10 @@ const intents: Intent[] = [
   },
 ];
 
-export const starters = ["Ver proyectos", "¿Qué servicios ofreces?", "¿Cuánto cuesta?", "¿Estás disponible para trabajar?"];
+export const starters = ["¿Buscas home office?", "¿Qué experiencia tienes?", "¿Qué tecnologías usas?", "Ver proyectos", "Descargar CV"];
 
 export const greeting: BotReply = {
-  text: "¡Hola! Soy el asistente automático de Abraham. Pregúntame por sus proyectos, servicios o disponibilidad.",
+  text: "¡Hola! Soy el asistente automático de Abraham. Pregúntame por su experiencia, proyectos o disponibilidad.",
   next: starters,
 };
 

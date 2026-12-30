@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const links = [
   { label: "Inicio",      href: "#inicio", mobileOnly: true },
   { label: "Sobre mí",    href: "#sobre-mi" },
-  { label: "Servicios",   href: "#servicios" },
+  { label: "Qué aporto",  href: "#servicios" },
   { label: "Habilidades", href: "#habilidades" },
   { label: "Proyectos",   href: "#proyectos" },
   { label: "Experiencia", href: "#experiencia" },

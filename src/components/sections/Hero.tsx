@@ -6,7 +6,7 @@ import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import Button from "@/components/ui/Button";
 import Typewriter from "@/components/ui/Typewriter";
 import ProjectDeck from "@/components/ui/ProjectDeck";
-import { clientCount, liveCount } from "@/data/projects";
+import { liveCount } from "@/data/projects";
 import Magnetic from "@/components/ui/Magnetic";
 
 const container = {
@@ -100,7 +100,7 @@ export default function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
               </span>
-              Recién egresado y disponible para trabajar
+              Disponible para trabajar en home office
             </span>
           </motion.div>
 
@@ -139,7 +139,7 @@ export default function Hero() {
           >
             Terminé la carrera en la UAA en diciembre de 2026 con promedio de 9.65. Hoy tengo{" "}
             <span className="font-semibold text-gray-900 dark:text-white">{liveCount} sitios y sistemas en producción</span>{" "}
-            y {clientCount} negocios en México que ya trabajan con ellos.
+            y busco sumarme a un equipo de desarrollo en remoto.
           </motion.p>
 
           {/* CTAs */}

@@ -43,6 +43,7 @@ const commands: Record<string, () => Line[]> = {
     { text: "Egresado de Ingeniería en Sistemas Computacionales (UAA, diciembre 2026)." },
     { text: "Dos años desarrollando software a medida para clientes en México:" },
     { text: "sistemas web, automatización de procesos e integración de pagos." },
+    { text: "Busco: puesto de desarrollador en home office", tone: "accent" },
     { text: "Promedio: 9.65", tone: "ok" },
     { text: "EGEL-CENEVAL: Testimonio de Desempeño Sobresaliente", tone: "ok" },
   ],

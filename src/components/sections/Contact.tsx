@@ -64,7 +64,7 @@ export default function Contact() {
       <div className="mx-auto max-w-3xl">
         <SectionTitle
           title="Contacto"
-          subtitle="¿Tienes un proyecto en mente o quieres conversar? Escríbeme."
+          subtitle="¿Buscas un desarrollador para tu equipo? Escríbeme."
         />
 
         <motion.div
@@ -77,8 +77,8 @@ export default function Contact() {
           {/* Info */}
           <div className="space-y-6">
             <p className="text-gray-600 dark:text-gray-400">
-              Estoy disponible para oportunidades freelance, posiciones full-time o simplemente
-              para charlar sobre tecnología. No dudes en escribirme.
+              Busco un puesto de desarrollador en home office. Si tienes una vacante, cuéntame
+              del equipo y las tecnologías que usan.
             </p>
 
             <nav aria-label="Links de contacto">
@@ -148,7 +148,7 @@ export default function Contact() {
                 name="message"
                 required
                 rows={4}
-                placeholder="Cuéntame sobre tu proyecto..."
+                placeholder="Cuéntame sobre la vacante"
                 className={inputClass}
               />
             </div>

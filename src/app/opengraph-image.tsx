@@ -1,10 +1,15 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "Abraham Robledo — Desarrollador de Software";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function Image() {
+export default async function Image() {
+  const png = await readFile(join(process.cwd(), "public/icons/icon-512.png"), "base64");
+  const icon = `data:image/png;base64,${png}`;
+
   return new ImageResponse(
     (
       <div
@@ -60,15 +65,11 @@ export default function Image() {
         >
           <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#4ade80" }} />
           <span style={{ color: "#86efac", fontSize: 22, fontWeight: 600 }}>
-            Recién egresado y disponible
+            Disponible para home office
           </span>
         </div>
 
-        <svg width="96" height="96" viewBox="0 0 64 64" style={{ marginBottom: 24 }}>
-          <rect width="64" height="64" rx="15" fill="#6d28d9" />
-          <path d="M8 53 28 11h8l20 42H44.6L32 25.6 19.4 53Z" fill="#fff" />
-          <path d="m32 35.5 8 17.5H29.4l-3.2-6.2Z" fill="#67e8f9" />
-        </svg>
+        <img src={icon} alt="" width={110} height={110} style={{ marginBottom: 24 }} />
 
         {/* Nombre */}
         <div
@@ -93,7 +94,7 @@ export default function Image() {
             textAlign: "center",
           }}
         >
-          Sistemas web, tiendas en línea y automatización
+          Desarrollador de Software · Ingeniería en Sistemas, UAA
         </div>
 
         {/* Tags stack */}
