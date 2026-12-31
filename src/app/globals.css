@@ -152,6 +152,13 @@ html.theme-transition *::after {
 .runner-leg-b { animation-direction: alternate-reverse; }
 .runner-arm-a { animation-direction: alternate-reverse; }
 
+/* ── Botones flotantes apartados al bajar (ScrollProgress). Con teclado siguen disponibles ── */
+[data-fab] { transition: opacity 0.25s ease, transform 0.25s ease, color 0.2s ease; }
+body.fabs-away [data-fab]:not(:focus-visible, [aria-expanded="true"]) {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
 /* ── Ventana de caso completo ── */
 .case-dialog::backdrop {
   background: rgb(3 7 18 / 0.6);

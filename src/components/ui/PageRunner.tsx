@@ -29,7 +29,9 @@ export default function PageRunner() {
     if (!box || reduce) return;
 
     const vw = () => document.documentElement.clientWidth;
-    const pickRy = () => 90 + Math.random() * Math.max(60, window.innerHeight - 96 - 90);
+    // En celular corre por el borde de abajo, para no pasar encima del texto
+    const phone = () => vw() < 768;
+    const pickRy = () => phone() ? window.innerHeight - SIZE - 16 : 90 + Math.random() * Math.max(60, window.innerHeight - 96 - 90);
     const maxY = () => document.documentElement.scrollHeight - SIZE - 8;
 
     let x = 20;
@@ -86,7 +88,7 @@ export default function PageRunner() {
         // parado: espera un rato y elige otro lugar para pasear
         if (!nextWander) nextWander = now + 500 + Math.random() * 1400;
         if (now > nextWander) {
-          targetX = 16 + Math.random() * Math.max(40, vw() - SIZE - 32);
+          targetX = 16 + Math.random() * Math.max(40, vw() - SIZE - (phone() ? 104 : 32));
           ry = pickRy();
           nextWander = 0;
         }

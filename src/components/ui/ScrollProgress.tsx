@@ -1,10 +1,28 @@
 "use client";
 
+import { useEffect } from "react";
 import { useScroll, useSpring, motion } from "framer-motion";
 
 export default function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+
+  // Al bajar, los botones flotantes se apartan para no tapar la lectura; vuelven al subir o al llegar al final
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      if (Math.abs(y - last) < 8) return;
+      const atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
+      document.body.classList.toggle("fabs-away", y > last && y > 300 && !atEnd);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.body.classList.remove("fabs-away");
+    };
+  }, []);
 
   return (
     <motion.div

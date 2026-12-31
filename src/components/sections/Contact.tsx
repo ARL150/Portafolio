@@ -38,7 +38,7 @@ const socialLinks = [
   {
     href: "https://linkedin.com/in/abraham-robledo-82a750271",
     label: tx("Perfil de LinkedIn", "LinkedIn profile"),
-    display: "linkedin.com/in/abraham-robledo",
+    display: "linkedin.com/in/abraham-robledo-82a750271",
     icon: <LinkedInIcon size={18} />,
   },
 ];
@@ -94,8 +94,8 @@ export default function Contact() {
           <div className="space-y-6">
             <p className="text-gray-600 dark:text-gray-400">
               {t(
-                "Busco un puesto de desarrollador en home office. Si tienes una vacante, cuéntame del equipo y las tecnologías que usan.",
-                "I'm looking for a remote developer position. If you have an opening, tell me about the team and the technologies you use."
+                "Busco un puesto de desarrollador full stack, remoto o híbrido. Si tienes una vacante, cuéntame del equipo y las tecnologías que usan.",
+                "I'm looking for a full stack developer position, remote or hybrid. If you have an opening, tell me about the team and the technologies you use."
               )}
             </p>
 

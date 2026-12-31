@@ -23,6 +23,7 @@ export default function BackToTop() {
       {visible && (
         <motion.a
           href="#inicio"
+          data-fab=""
           aria-label={t("Volver arriba", "Back to top")}
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

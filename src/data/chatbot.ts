@@ -160,7 +160,7 @@ const intents: Intent[] = [
   {
     keys: ["disponible", "disponibilidad", "vacante", "empleo", "trabajar", "trabajo", "contratar", "contratarte", "reclutador", "freelance", "home office", "home", "remoto", "remota", "distancia", "hibrido", "presencial", "completo", "tiempo completo", "remote", "available", "availability", "hire", "hiring", "job", "position", "work", "recruiter"],
     reply: (t) => ({
-      text: t("Sí. Busca un puesto de desarrollador en home office. Si tienes una vacante, escríbele.", "Yes. He is looking for a remote developer position. If you have an opening, write to him."),
+      text: t("Sí. Busca un puesto de desarrollador full stack, remoto o híbrido. Si tienes una vacante, escríbele.", "Yes. He is looking for a full stack developer position, remote or hybrid. If you have an opening, write to him."),
       links: [...contactLinks(t), { label: q.cv(t), href: t(...cvFiles) }],
       next: [q.studies(t), q.projects(t)],
     }),
@@ -179,8 +179,8 @@ const intents: Intent[] = [
     keys: ["donde", "ubicacion", "ciudad", "vives", "aguascalientes", "where", "location", "located", "city"],
     reply: (t) => ({
       text: t(
-        "Está en Aguascalientes, México, y busca trabajar en home office. Ya ha entregado proyectos a clientes de otro estado.",
-        "He is in Aguascalientes, Mexico, and is looking for remote work. He has already delivered projects to clients in another state."
+        "Está en Aguascalientes, México, y busca trabajo remoto o híbrido. Ya ha entregado proyectos a clientes de otro estado.",
+        "He is in Aguascalientes, Mexico, and is looking for remote or hybrid work. He has already delivered projects to clients in another state."
       ),
       next: [q.remote(t), q.contact(t)],
     }),

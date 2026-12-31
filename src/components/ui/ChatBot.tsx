@@ -190,11 +190,12 @@ export default function ChatBot() {
       <button
         ref={toggleRef}
         type="button"
+        data-fab=""
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="chatbot"
         aria-label={open ? t("Cerrar chat", "Close chat") : t("Abrir chat", "Open chat")}
-        className="fixed bottom-5 right-4 z-[60] flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 px-4 font-semibold text-white shadow-lg shadow-indigo-600/40 transition-transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-400 sm:right-6"
+        className="fixed bottom-5 right-4 z-[60] flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 px-4 font-semibold text-white shadow-lg shadow-indigo-600/40 transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-400 sm:right-6"
       >
         {open ? <X size={24} /> : <MessageCircle size={24} />}
         {atTop && !open && <span className="hidden pr-1 text-sm sm:inline">{t("Pregúntame", "Ask me")}</span>}
