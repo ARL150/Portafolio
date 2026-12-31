@@ -2,6 +2,49 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+/* Azul limpio: el índigo de fábrica de Tailwind 4 tira a morado */
+@theme {
+  --color-indigo-50: #eff6ff;
+  --color-indigo-100: #dbeafe;
+  --color-indigo-200: #bfdbfe;
+  --color-indigo-300: #93c5fd;
+  --color-indigo-400: #60a5fa;
+  --color-indigo-500: #3b82f6;
+  --color-indigo-600: #2563eb;
+  --color-indigo-700: #1d4ed8;
+  --color-indigo-800: #1e40af;
+  --color-indigo-900: #1e3a8a;
+  --color-indigo-950: #172554;
+}
+
+/* En celular las tarjetas se recorren de lado, no hacia abajo. Desde 640 px manda la cuadrícula */
+@media (max-width: 639px) {
+  .rail {
+    display: flex !important;
+    gap: 0.875rem;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > * {
+    flex: 0 0 min(84%, 21rem);
+    scroll-snap-align: start;
+  }
+}
+
+/* Línea fina entre secciones: se nota dónde empieza cada una */
+main > section[id]:not(#inicio) { border-top: 1px solid rgb(148 163 184 / 0.16); }
+
+/* ── Íconos flotantes del inicio ── */
+@keyframes float-slow { 50% { translate: 0 -12px; } }
+.float-slow { animation: float-slow 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .float-slow { animation: none; } }
+
 :root {
   --background: #ffffff;
   --foreground: #111827;
@@ -15,8 +58,8 @@ html {
 /* ── Rejilla de fondo del hero ── */
 .hero-grid {
   background-image:
-    linear-gradient(rgb(99 102 241 / 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(99 102 241 / 0.12) 1px, transparent 1px);
+    linear-gradient(rgb(59 130 246 / 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(59 130 246 / 0.12) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at 60% 40%, #000 10%, transparent 70%);
 }

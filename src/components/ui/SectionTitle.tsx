@@ -20,10 +20,10 @@ function slugify(title: string) {
 }
 
 // Un solo degradado para todos los títulos del sitio.
-const C1 = "#6366f1"; // índigo
+const C1 = "#2563eb"; // azul
 const C2 = "#0891b2"; // cian
 const GRADIENT = `linear-gradient(90deg, ${C1}, ${C2})`;
-const RGB1 = "79, 70, 229";
+const RGB1 = "37, 99, 235";
 
 export default function SectionTitle({ title, subtitle }: SectionTitleProps) {
   return (
@@ -32,7 +32,7 @@ export default function SectionTitle({ title, subtitle }: SectionTitleProps) {
       whileInView="show"
       viewport={{ once: true, margin: "-80px" }}
       transition={{ staggerChildren: 0.12 }}
-      className="mb-12 text-center"
+      className="mb-8 text-center sm:mb-12"
     >
       {/* Kicker estilo etiqueta de código */}
       <motion.div
@@ -60,7 +60,7 @@ export default function SectionTitle({ title, subtitle }: SectionTitleProps) {
       {subtitle && (
         <motion.p
           variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }}
-          className="mt-3 text-lg text-gray-600 dark:text-gray-400"
+          className="mt-2 text-balance text-base text-gray-600 sm:mt-3 sm:text-lg dark:text-gray-400"
         >
           {subtitle}
         </motion.p>
@@ -68,7 +68,7 @@ export default function SectionTitle({ title, subtitle }: SectionTitleProps) {
       <motion.div
         variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.7, ease } } }}
         style={{ backgroundImage: GRADIENT, boxShadow: `0 0 14px rgba(${RGB1},0.6)` }}
-        className="mx-auto mt-5 h-1.5 w-20 rounded-full"
+        className="mx-auto mt-5 hidden h-1.5 w-20 sm:block rounded-full"
       />
     </motion.div>
   );

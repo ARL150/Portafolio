@@ -155,7 +155,7 @@ export const studyAreas: StudyArea[] = [
   {
     title: tx("Compiladores y computación", "Compilers & computing"),
     icon: "compiler",
-    color: "from-purple-600 to-fuchsia-700",
+    color: "from-slate-600 to-slate-800",
     subjects: [
       tx("Compiladores I y II", "Compilers I and II"),
       tx("Lenguaje ensamblador", "Assembly language"),
@@ -179,7 +179,7 @@ export const studyAreas: StudyArea[] = [
   {
     title: tx("Matemáticas y negocio", "Mathematics & business"),
     icon: "math",
-    color: "from-rose-600 to-pink-700",
+    color: "from-rose-600 to-red-700",
     subjects: [
       tx("Cálculo y álgebra lineal", "Calculus and linear algebra"),
       tx("Estadística", "Statistics"),

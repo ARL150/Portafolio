@@ -78,7 +78,7 @@ export default function ChatBot() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-x-3 bottom-24 z-[60] flex h-[min(560px,calc(100dvh-8rem))] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900 sm:inset-x-auto sm:right-6 sm:w-[380px]"
           >
-            <div className="flex items-center gap-3 bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-3 text-white">
+            <div className="flex items-center gap-3 bg-gradient-to-r from-indigo-600 to-indigo-700 px-4 py-3 text-white">
               <Logo size={38} className="rounded-[10px] ring-2 ring-white/40" />
               <div className="flex-1">
                 <p className="font-semibold leading-tight">{t("Asistente de Abraham", "Abraham's assistant")}</p>
@@ -195,7 +195,7 @@ export default function ChatBot() {
         aria-expanded={open}
         aria-controls="chatbot"
         aria-label={open ? t("Cerrar chat", "Close chat") : t("Abrir chat", "Open chat")}
-        className="fixed bottom-5 right-4 z-[60] flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 px-4 font-semibold text-white shadow-lg shadow-indigo-600/40 transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-400 sm:right-6"
+        className="fixed bottom-5 right-4 z-[60] flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-indigo-700 px-4 font-semibold text-white shadow-lg shadow-indigo-600/40 transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-400 sm:right-6"
       >
         {open ? <X size={24} /> : <MessageCircle size={24} />}
         {atTop && !open && <span className="hidden pr-1 text-sm sm:inline">{t("Pregúntame", "Ask me")}</span>}

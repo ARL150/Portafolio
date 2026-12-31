@@ -2,18 +2,19 @@ import { tx, type Text } from "@/lib/lang";
 
 export type CertGroup = "professional" | "academic" | "course";
 
-export const certGroups: { id: CertGroup; label: Text; note: Text }[] = [
-  { id: "professional", label: tx("Certificación profesional", "Professional certification"), note: tx("Obtenida con examen", "Earned by exam") },
-  {
-    id: "academic",
-    label: tx("Formación académica en la nube", "Academic cloud training"),
-    note: tx("Insignias de AWS Academy, distintas de las certificaciones profesionales de AWS", "AWS Academy training badges, which are different from AWS professional certifications"),
-  },
-  { id: "course", label: tx("Cursos y mentorías técnicas", "Technical courses and mentoring"), note: tx("Programas de la industria", "Industry programs") },
-];
+/** Qué tipo de credencial es. Las insignias de AWS Academy no son certificaciones profesionales de AWS. */
+export const certKinds: Record<CertGroup, Text> = {
+  professional: tx("Certificación profesional", "Professional certification"),
+  academic: tx("Insignia académica", "Academic badge"),
+  course: tx("Mentoría técnica", "Technical mentoring"),
+};
 
 export interface Certification {
   title: string;
+  /** Nombre corto que se lee en la tarjeta */
+  short: string;
+  /** Logo de la cinta de tecnologías */
+  logo?: string;
   issuer: string;
   group: CertGroup;
   program?: Text;
@@ -28,6 +29,7 @@ export interface Certification {
 export const certifications: Certification[] = [
   {
     title: "Scrum Fundamentals Certified (SFC™)",
+    short: "Scrum Fundamentals Certified (SFC™)",
     issuer: "SCRUMstudy",
     group: "professional",
     date: tx("Octubre 2026", "October 2026"),
@@ -41,7 +43,9 @@ export const certifications: Certification[] = [
   },
   {
     title: "AWS Academy Graduate – Cloud Foundations – Training Badge",
-    issuer: "Amazon Web Services (AWS Academy)",
+    short: "Cloud Foundations",
+    logo: "AWS",
+    issuer: "AWS Academy",
     group: "academic",
     date: tx("Abril 2026", "April 2026"),
     hours: 20,
@@ -54,7 +58,9 @@ export const certifications: Certification[] = [
   },
   {
     title: "AWS Academy Graduate – Cloud Operations – Training Badge",
-    issuer: "Amazon Web Services (AWS Academy)",
+    short: "Cloud Operations",
+    logo: "AWS",
+    issuer: "AWS Academy",
     group: "academic",
     date: tx("Noviembre 2026", "November 2026"),
     hours: 40,
@@ -67,7 +73,9 @@ export const certifications: Certification[] = [
   },
   {
     title: "AWS Academy Graduate – Cloud Security Foundations – Training Badge",
-    issuer: "Amazon Web Services (AWS Academy)",
+    short: "Cloud Security Foundations",
+    logo: "AWS",
+    issuer: "AWS Academy",
     group: "academic",
     date: tx("Noviembre 2026", "November 2026"),
     hours: 20,
@@ -80,6 +88,8 @@ export const certifications: Certification[] = [
   },
   {
     title: "Oracle Cloud Foundations",
+    short: "Oracle Cloud Foundations",
+    logo: "Oracle Cloud",
     issuer: "Oracle",
     group: "course",
     program: tx("Programa de Mentorías Oracle", "Oracle Mentoring Program"),

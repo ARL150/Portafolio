@@ -16,7 +16,7 @@ export default function GlobalNotFound() {
       <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 py-16 text-center text-gray-900 dark:text-white">
         <div aria-hidden="true" className="absolute left-1/2 top-1/3 -z-10 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-200/60 blur-3xl dark:bg-indigo-900/30" />
         <Wordmark className="h-9 w-auto" />
-        <p className="mt-10 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-8xl font-extrabold tracking-tight text-transparent dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400 sm:text-9xl">
+        <p className="mt-10 bg-gradient-to-r from-indigo-600 via-sky-600 to-cyan-600 bg-clip-text text-8xl font-extrabold tracking-tight text-transparent dark:from-indigo-400 dark:via-sky-400 dark:to-cyan-300 sm:text-9xl">
           404
         </p>
         <h1 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">Esta página no existe</h1>

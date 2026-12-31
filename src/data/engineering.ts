@@ -33,7 +33,7 @@ export const engineeringAreas: EngineeringArea[] = [
   {
     title: tx("Calidad de software", "Software quality"),
     icon: "quality",
-    color: "from-purple-500 to-fuchsia-500",
+    color: "from-teal-500 to-emerald-500",
     topics: [
       tx("Pruebas de software", "Software testing"),
       tx("Aseguramiento de calidad", "Quality assurance"),

@@ -35,24 +35,23 @@ export default function Projects() {
   const [filter, setFilter] = useState<ProjectCategory | "todos">("todos");
   const [all, setAll] = useState(false);
   const matching = projects.filter((p) => filter === "todos" || p.category === filter);
-  const shown = all ? matching : matching.slice(0, 6);
 
   return (
-    <section id="proyectos" aria-label={t("Proyectos", "Projects")} className="px-6 py-24">
+    <section id="proyectos" aria-label={t("Proyectos", "Projects")} className="px-4 py-12 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <SectionTitle
           title={t("Proyectos", "Projects")}
           subtitle={t("Sistemas empresariales y tiendas en producción para clientes reales, más proyectos académicos", "Business systems and stores in production for real clients, plus academic projects")}
         />
 
-        <div className="mb-10 flex flex-wrap justify-center gap-2" role="group" aria-label={t("Filtrar proyectos", "Filter projects")}>
+        <div className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:mb-10 sm:flex-wrap sm:justify-center sm:px-0" role="group" aria-label={t("Filtrar proyectos", "Filter projects")}>
           {filters.map((f) => (
             <button
               key={f.id}
               type="button"
               aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-950 ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-950 ${
                 filter === f.id
                   ? "bg-indigo-600 text-white"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
@@ -68,16 +67,16 @@ export default function Projects() {
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-60px" }}
-          className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
+          viewport={{ once: true, margin: "-40px" }}
+          className="rail grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {shown.map((project) => (
+          {matching.map((project, i) => (
             <SpotlightCard
               key={project.id}
               variants={cardVariant}
               whileHover={{ y: -6, scale: 1.015 }}
               transition={{ type: "spring", stiffness: 280 }}
-              className="group flex flex-col rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800 overflow-hidden"
+              className={`group flex flex-col rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800 overflow-hidden ${i >= 6 && !all ? "sm:hidden" : ""}`}
               aria-label={`${t("Proyecto", "Project")}: ${t(project.title)}`}
             >
               {/* Preview */}
@@ -140,7 +139,7 @@ export default function Projects() {
                 </div>
               )}
 
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                   {t(project.title)}
                 </h3>
@@ -217,8 +216,8 @@ export default function Projects() {
           ))}
         </motion.div>
 
-        {matching.length > shown.length && (
-          <div className="mt-10 text-center">
+        {!all && matching.length > 6 && (
+          <div className="mt-10 hidden text-center sm:block">
             <button
               type="button"
               onClick={() => setAll(true)}

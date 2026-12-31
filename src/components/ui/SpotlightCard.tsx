@@ -15,7 +15,7 @@ export default function SpotlightCard({
   const py = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 });
   const rotateY = useTransform(px, [-0.5, 0.5], [-6, 6]);
   const rotateX = useTransform(py, [-0.5, 0.5], [6, -6]);
-  const background = useMotionTemplate`radial-gradient(320px circle at ${x}px ${y}px, rgba(99,102,241,0.14), transparent 70%)`;
+  const background = useMotionTemplate`radial-gradient(320px circle at ${x}px ${y}px, rgba(59,130,246,0.14), transparent 70%)`;
 
   return (
     <motion.article

@@ -31,15 +31,15 @@ export default function Home() {
         <Hero />
         <TechMarquee />
         <About />
-        <Services />
-        <Skills />
-        <Ecosystem />
-        <Softnext />
         <Projects />
         <Experience />
+        <Certifications />
+        <Skills />
+        <Services />
+        <Ecosystem />
+        <Softnext />
         <Education />
         <Engineering />
-        <Certifications />
         <InteractiveCV />
         <Contact />
       </main>

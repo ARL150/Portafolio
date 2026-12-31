@@ -24,14 +24,14 @@ export default function Softnext() {
   const { t } = useLang();
 
   return (
-    <section id="softnext" aria-label="Softnext" className="bg-gray-50 px-6 py-24 dark:bg-gray-900/50">
+    <section id="softnext" aria-label="Softnext" className="bg-gray-50 px-4 py-12 sm:px-6 sm:py-24 dark:bg-gray-900/50">
       <div className="mx-auto max-w-6xl">
         <SectionTitle
           title="Softnext"
           subtitle={t("Mi iniciativa de desarrollo y emprendimiento tecnológico", "My software development and tech venture")}
         />
 
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        <div className="grid items-center gap-6 sm:gap-10 lg:grid-cols-2 lg:gap-14">
           <motion.a
             href="https://www.softnext.tech"
             target="_blank"
@@ -77,7 +77,7 @@ export default function Softnext() {
               )}
             </p>
 
-            <ul className="mt-6 grid gap-x-6 gap-y-3 min-[420px]:grid-cols-2">
+            <ul className="mt-6 hidden gap-x-6 gap-y-3 sm:grid sm:grid-cols-2">
               {solutions.map(({ icon: Icon, text }, i) => (
                 <li key={i} className="flex items-center gap-2.5 text-sm font-medium text-gray-700 dark:text-gray-300">
                   <Icon size={17} className="shrink-0 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
@@ -86,12 +86,12 @@ export default function Softnext() {
               ))}
             </ul>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="mt-5 flex flex-wrap items-center sm:mt-8 gap-x-6 gap-y-3">
               <a
                 href="https://www.softnext.tech"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:bg-indigo-500 dark:hover:bg-indigo-600 dark:focus-visible:ring-offset-gray-950"
+                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:bg-indigo-600 dark:hover:bg-indigo-700 dark:focus-visible:ring-offset-gray-950"
               >
                 {t("Visitar softnext.tech", "Visit softnext.tech")}
                 <ExternalLink size={15} aria-hidden="true" />

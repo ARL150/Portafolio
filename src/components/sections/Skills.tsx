@@ -2,39 +2,20 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  BadgeCheck, BookOpen, Brain, Cloud, Code2, Compass, Database, GitBranch, Globe, Layers,
-  Megaphone, MessageSquare, Monitor, Plug, Puzzle, Server, ShoppingBag, Wrench,
-} from "lucide-react";
+import { BadgeCheck, BookOpen, Brain, Code2, Compass, Globe, Layers, MessageSquare, Puzzle, type LucideIcon } from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
+import TechStack from "@/components/sections/TechStack";
 import SpotlightCard from "@/components/ui/SpotlightCard";
-import { languageScale, languages, levels, moreSoftSkills, softSkills, technicalSkills, type Level, type SkillIcon, type SoftSkill } from "@/data/skills";
+import { languageScale, languages, moreSoftSkills, softSkills, type SoftSkill } from "@/data/skills";
 import { tx } from "@/lib/lang";
 import { useLang } from "@/lib/i18n";
 
-const techIcons: Record<SkillIcon, React.ReactNode> = {
-  code: <Code2 size={20} />,
-  plug: <Plug size={20} />,
-  monitor: <Monitor size={20} />,
-  server: <Server size={20} />,
-  database: <Database size={20} />,
-  cloud: <Cloud size={20} />,
-  devops: <GitBranch size={20} />,
-  shop: <ShoppingBag size={20} />,
-  seo: <Megaphone size={20} />,
-  tools: <Wrench size={20} />,
+const softIcons: Record<SoftSkill["icon"], LucideIcon> = {
+  chat: MessageSquare, compass: Compass, puzzle: Puzzle, layers: Layers, globe: Globe, book: BookOpen,
 };
 
-const softIcons: Record<SoftSkill["icon"], React.ReactNode> = {
-  chat: <MessageSquare size={20} />,
-  compass: <Compass size={20} />,
-  puzzle: <Puzzle size={20} />,
-  layers: <Layers size={20} />,
-  globe: <Globe size={20} />,
-  book: <BookOpen size={20} />,
-};
-
-const dots = Object.fromEntries(levels.map((l) => [l.id, l.dot])) as Record<Level, string>;
+/** Ancho de cada pieza del mosaico, en columnas de 6 */
+const spans = ["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-4", "lg:col-span-3", "lg:col-span-3"];
 
 const tabs = [
   { id: "tecnicas", label: tx("Técnicas", "Technical"), icon: <Code2 size={15} /> },
@@ -57,10 +38,9 @@ const cardVariant = {
 export default function Skills() {
   const { t } = useLang();
   const [activeTab, setActiveTab] = useState<TabId>("tecnicas");
-  const [level, setLevel] = useState<Level | null>(null);
 
   return (
-    <section id="habilidades" aria-label={t("Habilidades", "Skills")} className="bg-gray-50 px-6 py-24 dark:bg-gray-900/50">
+    <section id="habilidades" aria-label={t("Habilidades", "Skills")} className="bg-gray-50 px-4 py-12 sm:px-6 sm:py-24 dark:bg-gray-900/50">
       <div className="mx-auto max-w-5xl">
         <SectionTitle
           title={t("Habilidades", "Skills")}
@@ -71,7 +51,7 @@ export default function Skills() {
         <div
           role="tablist"
           aria-label={t("Categorías de habilidades", "Skill categories")}
-          className="mb-10 flex justify-center gap-2"
+          className="mb-5 flex justify-center gap-2 sm:mb-10"
         >
           {tabs.map((tab) => (
             <button
@@ -115,71 +95,7 @@ export default function Skills() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.3 }}
             >
-              {/* Niveles: explican los colores y resaltan cada grupo */}
-              <div role="group" aria-label={t("Resaltar por nivel", "Highlight by level")} className="mb-8 grid grid-cols-2 gap-2 lg:grid-cols-4">
-                {levels.map((l) => (
-                  <button
-                    key={l.id}
-                    type="button"
-                    aria-pressed={level === l.id}
-                    onClick={() => setLevel(level === l.id ? null : l.id)}
-                    className={`rounded-xl border px-3 py-3 text-left sm:px-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
-                      level === l.id
-                        ? "border-indigo-500 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-950"
-                        : "border-gray-200 bg-white hover:border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-gray-600"
-                    }`}
-                  >
-                    <span className="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white">
-                      <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${l.dot}`} />
-                      {t(l.label)}
-                    </span>
-                    <span className="mt-0.5 block text-xs text-gray-600 dark:text-gray-400">{t(l.hint)}</span>
-                  </button>
-                ))}
-              </div>
-              <motion.div
-                variants={container}
-                initial="hidden"
-                animate="show"
-                className="grid gap-5 sm:grid-cols-2"
-              >
-                {technicalSkills.map((cat, i) => (
-                  <SpotlightCard
-                    key={i}
-                    variants={cardVariant}
-                    whileHover={{ y: -5 }}
-                    transition={{ type: "spring", stiffness: 260 }}
-                    className={`group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl dark:border-gray-700 dark:bg-gray-800 ${
-                      i === technicalSkills.length - 1 ? "sm:col-span-2" : ""
-                    }`}
-                  >
-                    <div className="mb-4 flex items-center gap-2.5">
-                      <span
-                        className={`inline-flex items-center justify-center rounded-xl bg-gradient-to-br p-2.5 text-white shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${cat.color}`}
-                        aria-hidden="true"
-                      >
-                        {techIcons[cat.icon]}
-                      </span>
-                      <h3 className="font-semibold text-gray-800 dark:text-white">{t(cat.category)}</h3>
-                    </div>
-
-                    <ul className="flex flex-wrap gap-2">
-                      {cat.skills.map((skill, j) => (
-                        <li
-                          key={j}
-                          className={`inline-flex items-center gap-2 rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-800 transition-opacity duration-300 dark:bg-gray-700 dark:text-gray-100 ${
-                            level && skill.level !== level ? "opacity-25" : ""
-                          }`}
-                        >
-                          <span aria-hidden="true" className={`h-2 w-2 rounded-full ${dots[skill.level]}`} />
-                          {t(skill.name)}
-                          <span className="sr-only"> ({t(levels.find((l) => l.id === skill.level)!.label)})</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </SpotlightCard>
-                ))}
-              </motion.div>
+              <TechStack />
             </motion.div>
           )}
 
@@ -195,43 +111,39 @@ export default function Skills() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.3 }}
             >
-              <motion.div
-                variants={container}
-                initial="hidden"
-                animate="show"
-                className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-              >
-                {softSkills.map((skill, i) => (
-                  <SpotlightCard
-                    key={i}
-                    variants={cardVariant}
-                    whileHover={{ y: -5 }}
-                    transition={{ type: "spring", stiffness: 260 }}
-                    className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-xl dark:border-gray-700 dark:bg-gray-800"
-                  >
-                    <span
-                      className={`mb-4 inline-flex w-fit rounded-xl bg-gradient-to-br p-3 text-white shadow-md transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 ${skill.color}`}
-                      aria-hidden="true"
+              {/* Mosaico en pantallas grandes, lista compacta en celular */}
+              <motion.ul variants={container} initial="hidden" animate="show" className="grid gap-2.5 sm:gap-4 lg:grid-cols-6">
+                {softSkills.map((skill, i) => {
+                  const Icon = softIcons[skill.icon];
+                  return (
+                    <motion.li
+                      key={i}
+                      variants={cardVariant}
+                      className={`group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 sm:rounded-3xl sm:p-7 ${spans[i]}`}
                     >
-                      {softIcons[skill.icon]}
-                    </span>
-                    <h3 className="text-lg font-bold tracking-tight text-gray-900 dark:text-white">{t(skill.title)}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{t(skill.text)}</p>
-                    <p className="mt-5 flex items-start gap-2 border-t border-gray-200 pt-4 text-sm font-semibold text-gray-800 dark:border-gray-700 dark:text-gray-100">
-                      <BadgeCheck size={17} className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                      {t(skill.proof)}
-                    </p>
-                  </SpotlightCard>
-                ))}
-              </motion.div>
+                      <div aria-hidden="true" className={`absolute inset-0 bg-gradient-to-br opacity-[0.07] transition-opacity duration-500 group-hover:opacity-20 dark:opacity-[0.12] dark:group-hover:opacity-25 ${skill.color}`} />
+                      <Icon aria-hidden="true" strokeWidth={1} className="absolute -bottom-8 -right-6 hidden h-36 w-36 text-gray-900/5 transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110 dark:text-white/5 sm:block" />
+                      <div className="relative flex h-full items-center gap-4 sm:flex-col sm:items-start sm:gap-0">
+                        <span aria-hidden="true" className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md sm:h-12 sm:w-12 ${skill.color}`}>
+                          <Icon size={21} />
+                        </span>
+                        <div className="min-w-0 sm:mt-6 sm:flex sm:flex-1 sm:flex-col">
+                          <h3 className="font-bold tracking-tight text-gray-900 dark:text-white sm:text-2xl sm:font-extrabold">{t(skill.title)}</h3>
+                          <p className="mt-2 hidden max-w-md flex-1 leading-relaxed text-gray-600 dark:text-gray-400 sm:block">{t(skill.text)}</p>
+                          <p className="mt-0.5 text-sm leading-snug text-gray-600 dark:text-gray-300 sm:mt-5 sm:flex sm:items-start sm:gap-2 sm:font-semibold sm:text-gray-900 dark:sm:text-white">
+                            <BadgeCheck size={17} aria-hidden="true" className="mt-0.5 hidden shrink-0 text-emerald-600 dark:text-emerald-400 sm:block" />
+                            {t(skill.proof)}
+                          </p>
+                        </div>
+                      </div>
+                    </motion.li>
+                  );
+                })}
+              </motion.ul>
 
-              <ul aria-label={t("Otras cualidades", "Other strengths")} className="mt-8 flex flex-wrap justify-center gap-2">
-                {moreSoftSkills.map((skill, i) => (
-                  <li key={i} className="rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-sm text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
-                    {t(skill)}
-                  </li>
-                ))}
-              </ul>
+              <p className="mx-auto mt-6 max-w-3xl text-balance text-center text-sm leading-relaxed text-gray-600 dark:text-gray-400 sm:mt-8">
+                <span className="font-semibold text-gray-900 dark:text-white">{t("También:", "Also:")}</span> {moreSoftSkills.map((x) => t(x)).join(" · ")}
+              </p>
             </motion.div>
           )}
 
@@ -248,7 +160,7 @@ export default function Skills() {
               transition={{ duration: 0.3 }}
               className="mx-auto max-w-4xl"
             >
-              <motion.div variants={container} initial="hidden" animate="show" className="grid gap-5 md:grid-cols-2 lg:gap-6">
+              <motion.div variants={container} initial="hidden" animate="show" className="rail grid gap-5 md:grid-cols-2 lg:gap-6">
                 {languages.map((l, i) => (
                   <SpotlightCard
                     key={i}

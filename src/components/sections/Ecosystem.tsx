@@ -14,7 +14,7 @@ const layers = [
     icon: Monitor,
     name: "Frontend",
     text: tx("Lo que la persona ve y usa.", "What people see and use."),
-    color: "from-violet-500 to-purple-500",
+    color: "from-sky-500 to-cyan-500",
     path: ["React", "Astro"],
     more: ["Next.js", "Angular", "Tailwind CSS"],
   },
@@ -46,7 +46,7 @@ const layers = [
     icon: Rocket,
     name: tx("Despliegue", "Deployment"),
     text: tx("Del código a producción.", "From code to production."),
-    color: "from-rose-500 to-pink-500",
+    color: "from-rose-500 to-red-500",
     path: ["Git", "GitHub"],
     more: ["Docker", "Linux"],
   },
@@ -62,7 +62,7 @@ export default function Ecosystem() {
   const { t } = useLang();
 
   return (
-    <section id="ecosistema" aria-label={t("Ecosistema tecnológico", "Technology ecosystem")} className="px-6 py-24">
+    <section id="ecosistema" aria-label={t("Ecosistema tecnológico", "Technology ecosystem")} className="hidden md:block px-6 py-24">
       <div className="mx-auto max-w-6xl">
         <SectionTitle
           title={t("Ecosistema tecnológico", "Technology ecosystem")}

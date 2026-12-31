@@ -8,7 +8,7 @@ export default function Runner({ running = true, scale = 1 }: { running?: boolea
       <g className={running ? "runner-arm-b" : ""}><path d="M16 15 L23 21" /></g>
       <g className={running ? "runner-leg-a" : ""}><path d="M16 25 L10 37" /></g>
       <g className={running ? "runner-leg-b" : ""}><path d="M16 25 L22 37" /></g>
-      <rect x="20" y="17" width="9" height="6" rx="1" fill="#818cf8" stroke="none" />
+      <rect x="20" y="17" width="9" height="6" rx="1" fill="#60a5fa" stroke="none" />
     </svg>
   );
 }

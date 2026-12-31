@@ -6,7 +6,7 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import { languages, levels, moreSoftSkills, softSkills, technicalSkills } from "@/data/skills";
 import { projects } from "@/data/projects";
 import { education, studyAreas, workExperience } from "@/data/experience";
-import { certGroups, certifications } from "@/data/certifications";
+import { certKinds, certifications, type CertGroup } from "@/data/certifications";
 import { engineeringAreas } from "@/data/engineering";
 import { cvFiles, githubUrl, phoneDisplay } from "@/lib/site";
 import { tx, type Text, type Translate } from "@/lib/lang";
@@ -22,7 +22,7 @@ const toneClass: Record<Tone, string> = {
   muted:  "text-gray-500",
   ok:     "text-green-400",
   err:    "text-red-400",
-  accent: "text-pink-300",
+  accent: "text-cyan-300",
 };
 
 const email = "abrahamrobledo0402@gmail.com";
@@ -122,7 +122,7 @@ const commands: Record<string, Command> = {
   certifications: {
     help: tx("certificaciones y cursos", "certifications and courses"),
     run: (t) =>
-      certGroups.flatMap((g) => [
+      (Object.keys(certKinds) as CertGroup[]).map((id) => ({ id, label: certKinds[id] })).flatMap((g) => [
         { text: t(g.label), tone: "title" as const },
         ...certifications.filter((c) => c.group === g.id).map((c) => ({ text: `  [OK] ${c.title} · ${c.issuer} · ${t(c.date)}`, tone: "ok" as const })),
       ]),
@@ -262,7 +262,7 @@ export default function InteractiveCV() {
   };
 
   return (
-    <section id="cv-interactivo" aria-label={t("CV interactivo", "Interactive résumé")} className="px-6 py-24">
+    <section id="cv-interactivo" aria-label={t("CV interactivo", "Interactive résumé")} className="hidden md:block px-6 py-24">
       <div className="mx-auto max-w-4xl">
         <SectionTitle
           title={t("Explora mi CV", "Explore my résumé")}

@@ -40,7 +40,7 @@ export const technicalSkills: TechCategory[] = [
   {
     category: "Frontend",
     icon: "monitor",
-    color: "from-violet-500 to-purple-500",
+    color: "from-sky-500 to-cyan-500",
     skills: [
       ...core("React", "Next.js", "Astro", "Tailwind CSS", "HTML5", "CSS3", tx("Diseño responsivo", "Responsive design")),
       ...pro("Angular", "Framer Motion", "GSAP", tx("Apps instalables (PWA)", "Installable apps (PWA)"), tx("Accesibilidad web", "Web accessibility")),
@@ -53,7 +53,7 @@ export const technicalSkills: TechCategory[] = [
     color: "from-sky-500 to-indigo-500",
     skills: [
       ...core("Node.js", "REST APIs"),
-      ...pro("Express.js", tx("Integración de APIs", "API integrations"), tx("Autenticación", "Authentication"), "OAuth 2.0", tx("Tareas programadas (cron)", "Scheduled jobs (cron)"), tx("Desarrollo del lado del servidor", "Server-side development"), "WebSockets", tx("Generación de PDF y Word", "PDF and Word generation"), tx("Tareas programadas (cron)", "Scheduled jobs (cron)")),
+      ...pro("Express.js", tx("Integración de APIs", "API integrations"), tx("Autenticación", "Authentication"), "OAuth 2.0", tx("Tareas programadas (cron)", "Scheduled jobs (cron)"), tx("Desarrollo del lado del servidor", "Server-side development"), "WebSockets", tx("Generación de PDF y Word", "PDF and Word generation")),
       ...academic("FastAPI", ".NET"),
     ],
   },
@@ -112,7 +112,7 @@ export const technicalSkills: TechCategory[] = [
   {
     category: tx("Marketing digital y SEO", "Digital marketing & SEO"),
     icon: "seo",
-    color: "from-rose-500 to-pink-500",
+    color: "from-rose-500 to-red-500",
     skills: pro(tx("SEO técnico", "Technical SEO"), tx("Datos estructurados (Schema.org)", "Structured data (Schema.org)"), "Google Search Console", "Meta Ads", tx("Optimización de catálogos", "Catalog optimization")),
   },
   {
@@ -136,7 +136,7 @@ export const softSkills: SoftSkill[] = [
   {
     title: tx("Comunicación con clientes", "Client communication"),
     icon: "chat",
-    color: "from-pink-500 to-fuchsia-500",
+    color: "from-rose-500 to-orange-500",
     text: tx("Escucho a personas sin perfil técnico y convierto lo que necesitan en especificaciones claras.", "I listen to non-technical people and turn what they need into clear specifications."),
     proof: tx("Trato directo con cada cliente de Softnext", "Direct contact with every Softnext client"),
   },
@@ -171,7 +171,7 @@ export const softSkills: SoftSkill[] = [
   {
     title: tx("Aprendizaje continuo", "Continuous learning"),
     icon: "book",
-    color: "from-purple-500 to-violet-500",
+    color: "from-cyan-500 to-teal-500",
     text: tx("Aprendo por mi cuenta lo que el proyecto pide y lo llevo a la práctica.", "I teach myself what the project needs and put it into practice."),
     proof: tx("Cuatro credenciales obtenidas en 2026", "Four credentials earned in 2026"),
   },

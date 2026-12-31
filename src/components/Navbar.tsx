@@ -16,12 +16,12 @@ import { useMounted } from "@/lib/useMounted";
 const links = [
   { label: tx("Inicio", "Home"),      href: "#inicio", mobileOnly: true },
   { label: tx("Sobre mí", "About"),    href: "#sobre-mi" },
-  { label: tx("Qué aporto", "What I bring"),  href: "#servicios" },
-  { label: tx("Habilidades", "Skills"), href: "#habilidades" },
   { label: tx("Proyectos", "Projects"),   href: "#proyectos" },
   { label: tx("Experiencia", "Experience"), href: "#experiencia" },
+  { label: tx("Certificaciones", "Certifications"), href: "#certificaciones" },
+  { label: tx("Habilidades", "Skills"), href: "#habilidades" },
+  { label: tx("Qué aporto", "What I bring"),  href: "#servicios", wideOnly: true },
   { label: tx("Educación", "Education"),        href: "#educacion" },
-  { label: tx("Certificaciones", "Certifications"), href: "#certificaciones", wideOnly: true },
   { label: tx("Contacto", "Contact"),        href: "#contacto" },
 ];
 
@@ -167,7 +167,7 @@ export default function Navbar() {
                       layoutId="nav-active"
                       aria-hidden="true"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 shadow-md shadow-indigo-600/30"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-600 to-indigo-700 shadow-md shadow-indigo-600/30"
                     />
                   )}
                 </a>

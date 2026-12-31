@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import {
-  ArrowRight, BellRing, Bot, Check, ClipboardList, Cloud, CreditCard, Database, Download, FileText, Globe, LayoutDashboard,
+  ArrowRight, BellRing, Bot, Check, ClipboardList, Cloud, CreditCard, Database, FileText, Globe, LayoutDashboard,
   Mail, Network, Plug, Search, ShieldCheck, ShoppingBag, Smartphone, Workflow,
 } from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
@@ -11,7 +11,6 @@ import TechLogo from "@/components/ui/TechLogo";
 import { openCase } from "@/components/ui/CaseDialog";
 import { projects } from "@/data/projects";
 import { useLang } from "@/lib/i18n";
-import { cvFiles } from "@/lib/site";
 import { tx, type Translate } from "@/lib/lang";
 
 const panel = "rounded-xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900";
@@ -28,7 +27,7 @@ function StackVisual({ t }: { t: Translate }) {
     <div className="relative w-full max-w-md space-y-3">
       <span className="absolute bottom-6 left-[1.7rem] top-6 w-0.5 bg-indigo-200 dark:bg-indigo-900" />
       <motion.span
-        className="absolute left-[1.45rem] z-10 h-2.5 w-2.5 rounded-full bg-indigo-500 shadow-[0_0_12px_3px_rgb(99_102_241/0.6)]"
+        className="absolute left-[1.45rem] z-10 h-2.5 w-2.5 rounded-full bg-indigo-500 shadow-[0_0_12px_3px_rgb(59_130_246/0.6)]"
         animate={{ top: ["12%", "82%", "12%"] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -62,7 +61,7 @@ function FlowVisual({ t }: { t: Translate }) {
     <div className="w-full max-w-xs space-y-3">
       {steps.map(({ icon: Icon, name }, i) => (
         <div key={i} className={`${panel} flex items-center gap-3 px-4 py-3`}>
-          <Icon size={18} className="shrink-0 text-purple-600 dark:text-purple-400" />
+          <Icon size={18} className="shrink-0 text-amber-600 dark:text-amber-400" />
           <span className={`${label} flex-1`}>{name}</span>
           <span className="relative flex h-5 w-5 items-center justify-center rounded-full bg-gray-200 dark:bg-gray-700">
             <motion.span
@@ -159,9 +158,9 @@ const services = [
     ),
     example: "padrinos",
     span: "lg:col-span-2",
-    color: "from-purple-500 to-fuchsia-500",
-    stage: "from-purple-300 to-fuchsia-100 dark:from-purple-800 dark:to-slate-900",
-    glow: "hover:shadow-purple-500/20",
+    color: "from-amber-500 to-orange-500",
+    stage: "from-amber-200 to-orange-50 dark:from-amber-900 dark:to-slate-900",
+    glow: "hover:shadow-amber-500/20",
   },
   {
     icon: CreditCard,
@@ -194,12 +193,12 @@ const services = [
 ];
 
 const more = [
-  { icon: LayoutDashboard, color: "from-indigo-500 to-violet-500", title: tx("Sistemas a la medida", "Custom business systems"), text: tx("Paneles con roles, reportes, agenda y bitácora para la operación diaria.", "Dashboards with roles, reports, scheduling and change logs for daily work."), tags: ["Astro", "Supabase", "PDF"] },
+  { icon: LayoutDashboard, color: "from-indigo-500 to-indigo-600", title: tx("Sistemas a la medida", "Custom business systems"), text: tx("Paneles con roles, reportes, agenda y bitácora para la operación diaria.", "Dashboards with roles, reports, scheduling and change logs for daily work."), tags: ["Astro", "Supabase", "PDF"] },
   { icon: Plug, color: "from-cyan-500 to-blue-500", title: tx("Integraciones y APIs", "Integrations & APIs"), text: tx("Conecto el sistema con las herramientas que el negocio ya usa.", "I connect the system to the tools the business already uses."), tags: ["Google Calendar", "WhatsApp", "REST"] },
   { icon: Mail, color: "from-emerald-500 to-green-500", title: tx("Correos automáticos", "Automated email"), text: tx("Confirmaciones, avisos y recordatorios que salen solos.", "Confirmations, alerts and reminders that send themselves."), tags: ["Brevo", "Resend", "Formspree"] },
   { icon: Database, color: "from-teal-500 to-cyan-500", title: tx("Datos bien protegidos", "Well-protected data"), text: tx("Modelo de datos, permisos por rol y respaldos desde el inicio.", "Data model, role-based access and backups from the start."), tags: ["PostgreSQL", "RLS", "MongoDB"] },
-  { icon: Smartphone, color: "from-pink-500 to-rose-500", title: tx("Apps instalables", "Installable apps"), text: tx("La web se instala en el celular como app y se adapta a cualquier pantalla.", "The website installs on a phone like an app and fits any screen."), tags: ["PWA", tx("Accesibilidad", "Accessibility")] },
-  { icon: Bot, color: "from-purple-500 to-fuchsia-500", title: tx("Asistentes y voz", "Assistants & voice"), text: tx("Chatbots que responden dudas al instante y lectura en voz alta.", "Chatbots that answer questions instantly, plus text to speech."), tags: ["Chatbots", "ElevenLabs"] },
+  { icon: Smartphone, color: "from-rose-500 to-red-500", title: tx("Apps instalables", "Installable apps"), text: tx("La web se instala en el celular como app y se adapta a cualquier pantalla.", "The website installs on a phone like an app and fits any screen."), tags: ["PWA", tx("Accesibilidad", "Accessibility")] },
+  { icon: Bot, color: "from-lime-600 to-green-600", title: tx("Asistentes y voz", "Assistants & voice"), text: tx("Chatbots que responden dudas al instante y lectura en voz alta.", "Chatbots that answer questions instantly, plus text to speech."), tags: ["Chatbots", "ElevenLabs"] },
   { icon: Cloud, color: "from-orange-500 to-amber-500", title: tx("Nube y despliegue", "Cloud & deployment"), text: tx("Publicación, dominios, DNS, servidores y mantenimiento.", "Publishing, domains, DNS, servers and maintenance."), tags: ["Vercel", "DNS", "VPS"] },
   { icon: Network, color: "from-slate-500 to-indigo-500", title: tx("Redes y seguridad", "Networks & security"), text: tx("Formación en redes, control de acceso y detección de intrusos.", "Training in networks, access control and intrusion detection."), tags: ["Cisco", "Linux", "ACL"] },
 ];
@@ -214,7 +213,7 @@ export default function Services() {
   const { t } = useLang();
 
   return (
-    <section id="servicios" aria-label={t("Qué puedo aportar", "What I bring")} className="bg-gray-50 px-4 py-24 dark:bg-gray-900/50 sm:px-6">
+    <section id="servicios" aria-label={t("Qué puedo aportar", "What I bring")} className="bg-gray-50 px-4 py-12 sm:py-24 dark:bg-gray-900/50 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <SectionTitle title={t("Qué puedo aportar", "What I bring")} subtitle={t("Del requerimiento a producción: interfaz, servidor, datos, integraciones y nube", "From requirements to production: interface, server, data, integrations and cloud")} />
 
@@ -223,7 +222,7 @@ export default function Services() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
-          className="grid gap-5 md:grid-cols-2 lg:grid-cols-5 lg:gap-6"
+          className="rail grid gap-5 md:grid-cols-2 lg:grid-cols-5 lg:gap-6"
         >
           {services.map(({ icon: Icon, visual: Visual, title, text, example, span, color, stage, glow }) => {
             const project = projects.find((p) => p.id === example)!;
@@ -236,11 +235,11 @@ export default function Services() {
                 className={`group flex flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-2xl dark:border-gray-700 dark:bg-gray-800 ${glow} ${span}`}
               >
                 {/* Ilustración: decorativa, el texto de abajo dice lo mismo */}
-                <div aria-hidden="true" className={`service-stage relative flex min-h-56 sm:min-h-64 flex-1 items-center justify-center overflow-hidden bg-gradient-to-br p-5 sm:p-6 lg:p-8 ${stage}`}>
+                <div aria-hidden="true" className={`service-stage relative flex min-h-48 sm:min-h-64 flex-1 items-center justify-center overflow-hidden bg-gradient-to-br p-5 sm:p-6 lg:p-8 ${stage}`}>
                   <Visual t={t} />
                 </div>
 
-                <div className="p-6 sm:p-7">
+                <div className="p-5 sm:p-7">
                   <div className="flex items-center gap-3">
                     <span
                       aria-hidden="true"
@@ -271,14 +270,14 @@ export default function Services() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
-          className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
+          className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-4 lg:grid-cols-4"
         >
           {more.map(({ icon: Icon, color, title, text, tags }, i) => (
             <motion.li
               key={i}
               variants={card}
               whileHover={{ y: -5 }}
-              className="group relative flex gap-4 overflow-hidden rounded-2xl border border-gray-200 bg-white p-4 sm:flex-col sm:gap-0 sm:p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl dark:border-gray-700 dark:bg-gray-800"
+              className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 sm:flex-col sm:items-stretch sm:gap-0 sm:p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl dark:border-gray-700 dark:bg-gray-800"
             >
               <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r transition-transform duration-500 group-hover:scale-x-100 ${color}`} />
               <span
@@ -288,32 +287,14 @@ export default function Services() {
                 <Icon size={21} />
               </span>
               <div className="flex min-w-0 flex-1 flex-col">
-                <h3 className="font-bold sm:mt-4 tracking-tight text-gray-900 dark:text-white">{t(title)}</h3>
-              <p className="mt-1.5 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{t(text)}</p>
-              <p className="mt-2 text-xs font-semibold text-indigo-700 dark:text-indigo-300 sm:mt-4">{tags.map((x) => t(x)).join(" · ")}</p>
+                <h3 className="text-[13px] font-bold leading-tight tracking-tight sm:mt-4 sm:text-base text-gray-900 dark:text-white">{t(title)}</h3>
+              <p className="mt-1.5 hidden flex-1 text-sm sm:block leading-relaxed text-gray-600 dark:text-gray-400">{t(text)}</p>
+              <p className="hidden text-xs font-semibold text-indigo-700 dark:text-indigo-300 sm:mt-4 sm:block">{tags.map((x) => t(x)).join(" · ")}</p>
               </div>
             </motion.li>
           ))}
         </motion.ul>
 
-        <div className="relative mt-6 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 p-7 text-white shadow-xl shadow-indigo-900/20 sm:p-9 lg:flex-row lg:items-center">
-          <div>
-            <p className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t("Un solo desarrollador para todo el recorrido", "One developer for the whole journey")}</p>
-            <p className="mt-2 max-w-xl text-white/90">
-              {t("Hablo con el cliente, diseño, programo, publico y doy mantenimiento. Eso mismo puedo sumar a tu equipo.", "I talk to the client, design, code, publish and maintain. I can bring that same range to your team.")}
-            </p>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <a href="#contacto" className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 font-semibold text-indigo-700 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-purple-600">
-              {t("Hablemos", "Let's talk")}
-              <ArrowRight size={17} aria-hidden="true" />
-            </a>
-            <a href={t(...cvFiles)} download className="inline-flex items-center gap-2 rounded-lg border-2 border-white/70 px-5 py-3 font-semibold transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
-              <Download size={17} aria-hidden="true" />
-              {t("Descargar CV", "Download résumé")}
-            </a>
-          </div>
-        </div>
       </div>
     </section>
   );

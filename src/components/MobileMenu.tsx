@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Award, Briefcase, Download, FolderKanban, GraduationCap, Home, Layers, Mail, MessageCircle, Sparkles, UserRound, type LucideIcon } from "lucide-react";
+import { Award, Briefcase, Download, FolderKanban, GraduationCap, Layers, Mail, MessageCircle, Sparkles, UserRound, type LucideIcon } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import { cvFiles, githubUrl, linkedinUrl, whatsappUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -17,16 +17,16 @@ interface Props {
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
-const icons: Record<string, LucideIcon> = {
-  "#inicio": Home,
-  "#sobre-mi": UserRound,
-  "#servicios": Sparkles,
-  "#habilidades": Layers,
-  "#proyectos": FolderKanban,
-  "#experiencia": Briefcase,
-  "#educacion": GraduationCap,
-  "#certificaciones": Award,
-  "#contacto": Mail,
+/** Cada sección con su ícono y su color */
+const tiles: Record<string, { icon: LucideIcon; color: string }> = {
+  "#sobre-mi": { icon: UserRound, color: "from-indigo-500 to-indigo-600" },
+  "#proyectos": { icon: FolderKanban, color: "from-emerald-500 to-teal-600" },
+  "#experiencia": { icon: Briefcase, color: "from-amber-500 to-orange-600" },
+  "#certificaciones": { icon: Award, color: "from-rose-500 to-red-600" },
+  "#habilidades": { icon: Layers, color: "from-cyan-500 to-sky-600" },
+  "#servicios": { icon: Sparkles, color: "from-orange-500 to-red-500" },
+  "#educacion": { icon: GraduationCap, color: "from-teal-500 to-emerald-600" },
+  "#contacto": { icon: Mail, color: "from-sky-500 to-indigo-600" },
 };
 
 /** Menú móvil a pantalla completa. Se monta solo mientras está abierto. */
@@ -77,45 +77,35 @@ export default function MobileMenu({ links, active, onClose }: Props) {
       className="fixed inset-0 z-[70] flex flex-col overflow-y-auto overscroll-contain bg-white px-5 pb-6 pt-20 dark:bg-gray-950 lg:hidden"
     >
       {/* Luces de fondo */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(60%_40%_at_100%_0%,rgba(99,102,241,0.18),transparent),radial-gradient(60%_40%_at_0%_100%,rgba(168,85,247,0.16),transparent)] dark:bg-[radial-gradient(60%_40%_at_100%_0%,rgba(99,102,241,0.35),transparent),radial-gradient(60%_40%_at_0%_100%,rgba(168,85,247,0.28),transparent)]" />
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(60%_40%_at_100%_0%,rgba(59,130,246,0.18),transparent),radial-gradient(60%_40%_at_0%_100%,rgba(6,182,212,0.16),transparent)] dark:bg-[radial-gradient(60%_40%_at_100%_0%,rgba(59,130,246,0.35),transparent),radial-gradient(60%_40%_at_0%_100%,rgba(6,182,212,0.28),transparent)]" />
 
       <nav aria-label={t("Menú móvil", "Mobile menu")} className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center">
-        <ul role="list" className="grid gap-1">
-          {links.map((link, i) => {
+        <ul role="list" className="grid grid-cols-2 gap-3">
+          {links.filter((l) => l.href !== "#inicio").map((link, i) => {
             const current = active === link.href;
-            const Icon = icons[link.href] ?? ArrowRight;
+            const { icon: Icon, color } = tiles[link.href];
             return (
               <motion.li
                 key={link.href}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.12 + i * 0.04, ease }}
+                initial={{ opacity: 0, y: 22, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.4, delay: 0.1 + i * 0.04, ease }}
               >
                 <a
                   href={link.href}
                   onClick={onClose}
                   aria-current={current ? "true" : undefined}
                   className={cn(
-                    "group flex items-center gap-4 rounded-2xl px-3 py-1.5 text-xl font-bold tracking-tight transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
+                    "flex h-full min-h-24 flex-col justify-between gap-3 rounded-3xl border p-4 transition-transform duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
                     current
-                      ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-600/30"
-                      : "text-gray-900 hover:bg-indigo-50 active:bg-indigo-100 dark:text-white dark:hover:bg-white/5 dark:active:bg-white/10"
+                      ? "border-indigo-500 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-500/15"
+                      : "border-gray-200 bg-white/80 dark:border-white/10 dark:bg-white/5"
                   )}
                 >
-                  <span
-                    className={cn(
-                      "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
-                      current ? "bg-white/20 text-white" : "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300"
-                    )}
-                  >
-                    <Icon size={19} aria-hidden="true" />
+                  <span aria-hidden="true" className={cn("flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md", color)}>
+                    <Icon size={19} />
                   </span>
-                  <span className="flex-1">{t(link.label)}</span>
-                  <ArrowRight
-                    size={18}
-                    aria-hidden="true"
-                    className={cn("transition-transform duration-200 group-hover:translate-x-1", current ? "text-white" : "text-gray-400 dark:text-gray-500")}
-                  />
+                  <span className="font-bold tracking-tight text-gray-900 max-[359px]:text-sm dark:text-white">{t(link.label)}</span>
                 </a>
               </motion.li>
             );

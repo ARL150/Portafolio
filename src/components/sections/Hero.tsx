@@ -6,6 +6,7 @@ import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import Button from "@/components/ui/Button";
 import Typewriter from "@/components/ui/Typewriter";
 import StatusBadge from "@/components/ui/StatusBadge";
+import FloatingIcons from "@/components/ui/FloatingIcons";
 import Magnetic from "@/components/ui/Magnetic";
 import { tx } from "@/lib/lang";
 import { useLang } from "@/lib/i18n";
@@ -50,7 +51,7 @@ export default function Hero() {
   const { lang, t } = useLang();
   const mx = useMotionValue(-500);
   const my = useMotionValue(-500);
-  const glow = useMotionTemplate`radial-gradient(420px circle at ${mx}px ${my}px, rgba(129,140,248,0.16), transparent 70%)`;
+  const glow = useMotionTemplate`radial-gradient(420px circle at ${mx}px ${my}px, rgba(96,165,250,0.16), transparent 70%)`;
 
   // Parallax: el contenido sube más lento que el scroll y se desvanece
   const { scrollY } = useScroll();
@@ -79,7 +80,7 @@ export default function Hero() {
         <motion.div
           animate={{ scale: [1, 1.07, 1], opacity: [0.25, 0.45, 0.25] }}
           transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute bottom-10 right-1/4 h-[350px] w-[350px] rounded-full bg-purple-200/50 blur-3xl dark:bg-purple-900/20 sm:h-[450px] sm:w-[450px]"
+          className="absolute bottom-10 right-1/4 h-[350px] w-[350px] rounded-full bg-cyan-200/50 blur-3xl dark:bg-cyan-900/20 sm:h-[450px] sm:w-[450px]"
         />
 
         {/* Partículas flotantes */}
@@ -93,6 +94,8 @@ export default function Hero() {
           />
         ))}
       </div>
+
+      <FloatingIcons />
 
       {/* Contenido */}
       <motion.div className="flex flex-1 items-center justify-center pb-16" style={{ y: contentY, opacity: contentOpacity }}>
@@ -118,7 +121,7 @@ export default function Hero() {
           >
             Abraham{" "}
             <span className="relative inline-block">
-              <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent bg-[length:200%] animate-gradient">
+              <span className="bg-gradient-to-r from-indigo-600 via-sky-600 to-cyan-600 dark:from-indigo-400 dark:via-sky-400 dark:to-cyan-300 bg-clip-text text-transparent bg-[length:200%] animate-gradient">
                 Robledo
               </span>
             </span>

@@ -8,6 +8,9 @@ import { useLang } from "@/lib/i18n";
 
 const phrases = [tx("¡Contrátame!", "Hire me!"), "npm run hire-me", tx("Sin bugs... casi", "Bug-free... almost"), tx("¡Espérame!", "Wait for me!"), tx("Café + código", "Coffee + code")];
 const SIZE = 30;
+/** Altura y orilla izquierda del hueco libre de la barra en celular */
+const BAR_Y = 20;
+const BAR_X = 104;
 
 /**
  * Mascota que vive en la página: se pasea en diagonales y zigzag por la pantalla
@@ -29,14 +32,14 @@ export default function PageRunner() {
     if (!box || reduce) return;
 
     const vw = () => document.documentElement.clientWidth;
-    // En celular corre por el borde de abajo, para no pasar encima del texto
+    // En celular corre dentro de la barra de arriba, entre el logo y el menú, para no tapar el texto
     const phone = () => vw() < 768;
-    const pickRy = () => phone() ? window.innerHeight - SIZE - 16 : 90 + Math.random() * Math.max(60, window.innerHeight - 96 - 90);
+    const pickRy = () => phone() ? BAR_Y : 90 + Math.random() * Math.max(60, window.innerHeight - 96 - 90);
     const maxY = () => document.documentElement.scrollHeight - SIZE - 8;
 
-    let x = 20;
-    let ry = window.innerHeight - 96; // altura objetivo relativa a la pantalla
-    let y = Math.min(window.scrollY + ry, maxY());
+    let x = phone() ? BAR_X : 20;
+    let ry = phone() ? BAR_Y : window.innerHeight - 96; // altura objetivo relativa a la pantalla
+    let y = phone() ? BAR_Y : Math.min(window.scrollY + ry, maxY());
     let targetX = x;
     let nextWander = 0;
     let isRunning = false;
@@ -52,7 +55,8 @@ export default function PageRunner() {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
 
-      const sy = window.scrollY;
+      // En celular la caja es fija: el scroll no cuenta
+      const sy = phone() ? 0 : window.scrollY;
       const scrolling = Math.abs(sy - lastScroll) > 0.5;
       lastScroll = sy;
       const targetY = Math.max(0, Math.min(sy + ry, maxY()));
@@ -88,14 +92,16 @@ export default function PageRunner() {
         // parado: espera un rato y elige otro lugar para pasear
         if (!nextWander) nextWander = now + 500 + Math.random() * 1400;
         if (now > nextWander) {
-          targetX = 16 + Math.random() * Math.max(40, vw() - SIZE - (phone() ? 104 : 32));
+          targetX = phone()
+            ? BAR_X + Math.random() * Math.max(20, vw() - BAR_X - SIZE - 164)
+            : 16 + Math.random() * Math.max(40, vw() - SIZE - 32);
           ry = pickRy();
           nextWander = 0;
         }
       }
 
       // nunca sale de la pantalla: sube y baja junto con el scroll
-      const top = sy + 64;
+      const top = phone() ? 0 : sy + 64;
       const bottom = Math.min(sy + window.innerHeight - SIZE - 16, maxY());
       y = Math.max(top, Math.min(y, Math.max(top, bottom)));
 
@@ -107,7 +113,8 @@ export default function PageRunner() {
     raf = requestAnimationFrame(frame);
 
     const onResize = () => {
-      targetX = Math.min(targetX, vw() - SIZE - 16);
+      targetX = phone() ? BAR_X : Math.min(targetX, vw() - SIZE - 16);
+      ry = pickRy();
     };
     window.addEventListener("resize", onResize);
 
@@ -131,7 +138,7 @@ export default function PageRunner() {
     <div
       ref={boxRef}
       style={{ width: SIZE, height: SIZE + 8, opacity: 0 }}
-      className="pointer-events-none absolute left-0 top-0 z-[45] will-change-transform"
+      className="pointer-events-none absolute left-0 top-0 z-[45] will-change-transform max-md:fixed max-md:z-[60]"
     >
       <AnimatePresence>
         {say && (
@@ -140,7 +147,7 @@ export default function PageRunner() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.9 }}
             role="status"
-            className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-lg"
+            className="absolute bottom-full left-1/2 mb-1 max-md:bottom-auto max-md:top-full max-md:mt-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-lg"
           >
             {say}
           </motion.div>

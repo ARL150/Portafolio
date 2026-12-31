@@ -111,7 +111,6 @@ const intents: Intent[] = [
         .join("\n")}`,
       links: [
         { label: t("Ver habilidades", "See skills"), href: "#habilidades" },
-        { label: t("Ecosistema", "Ecosystem"), href: "#ecosistema" },
       ],
       next: [q.certs(t), q.projects(t)],
     }),
@@ -149,10 +148,9 @@ const intents: Intent[] = [
   {
     keys: ["cv", "curriculum", "resume"],
     reply: (t) => ({
-      text: t("Aquí está su CV en PDF. También hay una versión interactiva tipo terminal.", "Here is his résumé as a PDF. There is also an interactive terminal version."),
+      text: t("Aquí está su CV en PDF. En computadora también hay una versión interactiva tipo terminal.", "Here is his résumé as a PDF. On a computer there is also an interactive terminal version."),
       links: [
         { label: t("Descargar CV", "Download résumé"), href: t(...cvFiles) },
-        { label: t("CV interactivo", "Interactive résumé"), href: "#cv-interactivo" },
       ],
       next: [q.remote(t)],
     }),
