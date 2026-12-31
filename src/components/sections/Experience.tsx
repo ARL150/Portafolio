@@ -1,10 +1,22 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, MapPin, ChevronRight } from "lucide-react";
+import { Briefcase, ChevronRight, Code2, DraftingCompass, FlaskConical, LifeBuoy, MapPin, MessagesSquare, Rocket } from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { lifecycle, workExperience } from "@/data/experience";
 import { useLang } from "@/lib/i18n";
+
+/** Ícono y color de cada paso, en el mismo orden que `lifecycle`. */
+const stepStyles = [
+  { icon: MessagesSquare, color: "from-indigo-500 to-blue-600" },
+  { icon: DraftingCompass, color: "from-indigo-500 to-violet-600" },
+  { icon: Code2, color: "from-violet-500 to-purple-600" },
+  { icon: FlaskConical, color: "from-purple-500 to-fuchsia-600" },
+  { icon: Rocket, color: "from-fuchsia-500 to-pink-600" },
+  { icon: LifeBuoy, color: "from-pink-500 to-rose-600" },
+];
+
+const fill = { duration: 1.8, ease: "easeInOut" as const };
 
 const itemVariant = {
   hidden: { opacity: 0, x: -24 },
@@ -102,28 +114,68 @@ export default function Experience() {
       </div>
 
       {/* Ciclo completo de desarrollo */}
-      <div className="mx-auto mt-16 max-w-6xl">
-        <h3 className="text-center text-xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-2xl">
-          {t("Participo en todo el ciclo", "I take part in the whole cycle")}
-        </h3>
-        <ol className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
-          {lifecycle.map(({ step, text }, i) => (
-            <motion.li
-              key={i}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: i * 0.08 }}
-              className="border-t-2 border-indigo-500 pt-4"
-            >
-              <p className="font-semibold text-gray-900 dark:text-white">
-                <span className="mr-1.5 tabular-nums text-indigo-600 dark:text-indigo-400">{i + 1}.</span>
-                {t(step)}
-              </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{t(text)}</p>
-            </motion.li>
-          ))}
-        </ol>
+      <div className="mx-auto mt-24 max-w-6xl">
+        <div className="text-center">
+          <h3 className="text-balance text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
+            {t("Llevo el proyecto ", "I take projects ")}
+            <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400">
+              {t("de principio a fin", "from start to finish")}
+            </span>
+          </h3>
+          <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-gray-600 dark:text-gray-400">
+            {t("Desde la primera plática con el cliente hasta el soporte después de la entrega.", "From the first conversation with the client to support after delivery.")}
+          </p>
+        </div>
+
+        <div className="relative mt-12 lg:mt-16">
+          {/* Línea que une los pasos: vertical en celular, horizontal en pantallas grandes.
+              La visibilidad se mide en el riel, porque el relleno empieza con tamaño cero */}
+          <motion.div
+            aria-hidden="true"
+            initial="empty"
+            whileInView="full"
+            viewport={{ once: true, amount: 0.3 }}
+            className="absolute bottom-8 left-7 top-7 w-1 -translate-x-1/2 rounded-full bg-gray-200 dark:bg-gray-800 lg:hidden"
+          >
+            <motion.div variants={{ empty: { scaleY: 0 }, full: { scaleY: 1 } }} transition={fill} className="h-full origin-top rounded-full bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500" />
+          </motion.div>
+          <motion.div
+            aria-hidden="true"
+            initial="empty"
+            whileInView="full"
+            viewport={{ once: true, amount: 0.3 }}
+            className="absolute left-[8.33%] right-[8.33%] top-[1.875rem] hidden h-1 rounded-full bg-gray-200 dark:bg-gray-800 lg:block"
+          >
+            <motion.div variants={{ empty: { scaleX: 0 }, full: { scaleX: 1 } }} transition={fill} className="h-full origin-left rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
+          </motion.div>
+
+          <ol className="relative grid gap-8 lg:grid-cols-6 lg:gap-4">
+            {lifecycle.map(({ step, text }, i) => {
+              const { icon: Icon, color } = stepStyles[i];
+              return (
+                <motion.li
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: i * 0.12, ease: "easeOut" }}
+                  className="group flex gap-5 lg:flex-col lg:items-center lg:gap-0 lg:text-center"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg ring-8 ring-white transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-110 dark:ring-gray-950 lg:h-16 lg:w-16 ${color}`}
+                  >
+                    <Icon size={26} />
+                  </span>
+                  <div className="lg:mt-5">
+                    <p className="text-lg font-bold tracking-tight text-gray-900 dark:text-white">{t(step)}</p>
+                    <p className="mt-1 leading-relaxed text-gray-600 dark:text-gray-400 lg:text-sm">{t(text)}</p>
+                  </div>
+                </motion.li>
+              );
+            })}
+          </ol>
+        </div>
       </div>
     </section>
   );
