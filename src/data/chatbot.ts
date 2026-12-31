@@ -1,7 +1,7 @@
 import { certifications } from "./certifications";
 import { clientCount, liveCount, projects } from "./projects";
 import { technicalSkills } from "./skills";
-import { githubUrl, linkedinUrl, phoneDisplay, whatsappUrl } from "@/lib/site";
+import { cvFiles, githubUrl, linkedinUrl, phoneDisplay, whatsappUrl } from "@/lib/site";
 import { translate, type Lang, type Translate } from "@/lib/lang";
 
 export interface BotLink {
@@ -149,9 +149,9 @@ const intents: Intent[] = [
   {
     keys: ["cv", "curriculum", "resume"],
     reply: (t) => ({
-      text: t("Aquí está su CV en PDF. También hay una versión interactiva tipo terminal.", "Here is his résumé as a PDF (in Spanish). The interactive terminal version is in English."),
+      text: t("Aquí está su CV en PDF. También hay una versión interactiva tipo terminal.", "Here is his résumé as a PDF. There is also an interactive terminal version."),
       links: [
-        { label: t("Descargar CV", "Download résumé"), href: "/cv.pdf" },
+        { label: t("Descargar CV", "Download résumé"), href: t(...cvFiles) },
         { label: t("CV interactivo", "Interactive résumé"), href: "#cv-interactivo" },
       ],
       next: [q.remote(t)],
@@ -161,7 +161,7 @@ const intents: Intent[] = [
     keys: ["disponible", "disponibilidad", "vacante", "empleo", "trabajar", "trabajo", "contratar", "contratarte", "reclutador", "freelance", "home office", "home", "remoto", "remota", "distancia", "hibrido", "presencial", "completo", "tiempo completo", "remote", "available", "availability", "hire", "hiring", "job", "position", "work", "recruiter"],
     reply: (t) => ({
       text: t("Sí. Busca un puesto de desarrollador en home office. Si tienes una vacante, escríbele.", "Yes. He is looking for a remote developer position. If you have an opening, write to him."),
-      links: [...contactLinks(t), { label: q.cv(t), href: "/cv.pdf" }],
+      links: [...contactLinks(t), { label: q.cv(t), href: t(...cvFiles) }],
       next: [q.studies(t), q.projects(t)],
     }),
   },

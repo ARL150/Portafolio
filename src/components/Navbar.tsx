@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import MobileMenu from "@/components/MobileMenu";
 import Wordmark from "@/components/ui/Wordmark";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
-import { githubUrl, linkedinUrl, whatsappUrl } from "@/lib/site";
+import { cvFiles, githubUrl, linkedinUrl, whatsappUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { tx } from "@/lib/lang";
 import { useLang } from "@/lib/i18n";
@@ -230,9 +230,9 @@ export default function Navbar() {
             )}
 
             <a
-              href="/cv.pdf"
+              href={t(...cvFiles)}
               className="group hidden h-10 items-center gap-2 rounded-xl bg-gray-900 px-4 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-600 hover:shadow-lg hover:shadow-indigo-600/40 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:bg-white dark:text-gray-900 dark:hover:bg-indigo-500 dark:hover:text-white lg:inline-flex"
-              aria-label={t("Descargar CV en PDF", "Download résumé as PDF (in Spanish)")}
+              aria-label={t("Descargar CV en PDF", "Download résumé as PDF")}
             >
               <Download size={15} className="transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
               CV

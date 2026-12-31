@@ -8,7 +8,7 @@ import { projects } from "@/data/projects";
 import { education, studyAreas, workExperience } from "@/data/experience";
 import { certGroups, certifications } from "@/data/certifications";
 import { engineeringAreas } from "@/data/engineering";
-import { githubUrl, phoneDisplay } from "@/lib/site";
+import { cvFiles, githubUrl, phoneDisplay } from "@/lib/site";
 import { tx, type Text, type Translate } from "@/lib/lang";
 import { useLang } from "@/lib/i18n";
 
@@ -166,7 +166,7 @@ const aliases: Record<string, string> = { certs: "certifications" };
 const helpLines = (t: Translate): Line[] => [
   { text: t("Comandos disponibles:", "Available commands:"), tone: "title" },
   ...Object.entries(commands).map(([name, c]) => ({ text: `  ${name.padEnd(16)}${t(c.help)}` })),
-  { text: `  ${"cv".padEnd(16)}${t("descargar mi CV en PDF", "download my résumé (PDF in Spanish)")}` },
+  { text: `  ${"cv".padEnd(16)}${t("descargar mi CV en PDF", "download my résumé as a PDF")}` },
   { text: `  ${"clear".padEnd(16)}${t("limpiar la terminal", "clear the terminal")}` },
   { text: t("  (hay un comando secreto... pista: sudo)", "  (there is a secret command... hint: sudo)"), tone: "muted" },
 ];
@@ -213,10 +213,10 @@ export default function InteractiveCV() {
     let lines: Line[];
     if (cmd === "cv") {
       const a = document.createElement("a");
-      a.href = "/cv.pdf";
-      a.download = "CV-Abraham-Robledo.pdf";
+      a.href = t(...cvFiles);
+      a.download = t("CV-Abraham-Robledo.pdf", "Abraham-Robledo-Resume.pdf");
       a.click();
-      lines = [{ text: t("Descargando cv.pdf ... [OK]", "Downloading cv.pdf ... [OK]"), tone: "ok" }];
+      lines = [{ text: t("Descargando cv.pdf ... [OK]", "Downloading cv-en.pdf ... [OK]"), tone: "ok" }];
     } else if (cmd === "sudo hire-me" || cmd === "sudo hire me") {
       lines = [
         { text: t("[sudo] verificando credenciales de reclutador...", "[sudo] checking recruiter credentials..."), tone: "muted" },

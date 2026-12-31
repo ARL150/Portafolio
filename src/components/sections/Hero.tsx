@@ -9,6 +9,7 @@ import StatusBadge from "@/components/ui/StatusBadge";
 import Magnetic from "@/components/ui/Magnetic";
 import { tx } from "@/lib/lang";
 import { useLang } from "@/lib/i18n";
+import { cvFiles } from "@/lib/site";
 
 const container = {
   hidden: {},
@@ -162,9 +163,9 @@ export default function Hero() {
               {/* CV — botón outline con ícono */}
               <Magnetic>
               <a
-                href="/cv.pdf"
+                href={t(...cvFiles)}
                 download
-                aria-label={t("Descargar CV en PDF", "Download résumé as PDF (in Spanish)")}
+                aria-label={t("Descargar CV en PDF", "Download résumé as PDF")}
                 className="group inline-flex items-center gap-2 rounded-lg border-2 border-indigo-600 px-5 py-2.5 text-sm font-semibold text-indigo-600 transition-all hover:bg-indigo-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:border-indigo-400 dark:text-indigo-400 dark:hover:bg-indigo-500 dark:hover:text-white"
               >
                 <Download size={15} className="transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />

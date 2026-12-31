@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Download, MessageCircle } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
-import { githubUrl, linkedinUrl, whatsappUrl } from "@/lib/site";
+import { cvFiles, githubUrl, linkedinUrl, whatsappUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import type { Text } from "@/lib/lang";
 import { useLang } from "@/lib/i18n";
@@ -94,7 +94,7 @@ export default function MobileMenu({ links, active, onClose }: Props) {
         className="mt-6 grid grid-cols-2 gap-3"
       >
         <a
-          href="/cv.pdf"
+          href={t(...cvFiles)}
           download
           className="flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-indigo-600 font-semibold text-indigo-600 dark:border-indigo-400 dark:text-indigo-400"
         >

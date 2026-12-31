@@ -11,6 +11,7 @@ import TechLogo from "@/components/ui/TechLogo";
 import { openCase } from "@/components/ui/CaseDialog";
 import { projects } from "@/data/projects";
 import { useLang } from "@/lib/i18n";
+import { cvFiles } from "@/lib/site";
 import { tx, type Translate } from "@/lib/lang";
 
 const panel = "rounded-xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900";
@@ -307,9 +308,9 @@ export default function Services() {
               {t("Hablemos", "Let's talk")}
               <ArrowRight size={17} aria-hidden="true" />
             </a>
-            <a href="/cv.pdf" download className="inline-flex items-center gap-2 rounded-lg border-2 border-white/70 px-5 py-3 font-semibold transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            <a href={t(...cvFiles)} download className="inline-flex items-center gap-2 rounded-lg border-2 border-white/70 px-5 py-3 font-semibold transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
               <Download size={17} aria-hidden="true" />
-              {t("Descargar CV", "Résumé (Spanish)")}
+              {t("Descargar CV", "Download résumé")}
             </a>
           </div>
         </div>
