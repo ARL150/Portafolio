@@ -113,7 +113,10 @@ const commands: Record<string, Command> = {
         ...e.bullets.map((b) => ({ text: "  ▸ " + t(b) })),
       ]),
       { text: t("Áreas de formación", "Areas of study"), tone: "title" },
-      { text: "  " + studyAreas.map((a) => t(a)).join(" · ") },
+      ...studyAreas.flatMap((a) => [
+        { text: "  " + t(a.title), tone: "accent" as const },
+        { text: "    " + a.subjects.map((x) => t(x)).join(" · ") },
+      ]),
     ],
   },
   certifications: {

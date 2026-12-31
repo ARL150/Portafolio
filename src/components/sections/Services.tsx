@@ -1,7 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, BellRing, Check, ClipboardList, CreditCard, FileText, Globe, Search, ShieldCheck, ShoppingBag, Workflow } from "lucide-react";
+import {
+  ArrowRight, BellRing, Bot, Check, ClipboardList, Cloud, CreditCard, Database, Download, FileText, Globe, LayoutDashboard,
+  Mail, Network, Plug, Search, ShieldCheck, ShoppingBag, Smartphone, Workflow,
+} from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import TechLogo from "@/components/ui/TechLogo";
@@ -142,7 +145,7 @@ const services = [
     example: "notaria-sistema",
     span: "lg:col-span-3",
     color: "from-indigo-500 to-blue-500",
-    stage: "from-indigo-100 to-blue-50 dark:from-indigo-950 dark:to-gray-900",
+    stage: "from-indigo-300 to-sky-100 dark:from-indigo-800 dark:to-slate-900",
     glow: "hover:shadow-indigo-500/20",
   },
   {
@@ -156,7 +159,7 @@ const services = [
     example: "padrinos",
     span: "lg:col-span-2",
     color: "from-purple-500 to-fuchsia-500",
-    stage: "from-purple-100 to-fuchsia-50 dark:from-purple-950 dark:to-gray-900",
+    stage: "from-purple-300 to-fuchsia-100 dark:from-purple-800 dark:to-slate-900",
     glow: "hover:shadow-purple-500/20",
   },
   {
@@ -170,7 +173,7 @@ const services = [
     example: "gestion-tienda",
     span: "lg:col-span-2",
     color: "from-emerald-500 to-teal-500",
-    stage: "from-emerald-100 to-teal-50 dark:from-emerald-950 dark:to-gray-900",
+    stage: "from-emerald-300 to-teal-100 dark:from-emerald-800 dark:to-slate-900",
     glow: "hover:shadow-emerald-500/20",
   },
   {
@@ -184,9 +187,20 @@ const services = [
     example: "marie",
     span: "lg:col-span-3",
     color: "from-orange-500 to-rose-500",
-    stage: "from-orange-100 to-rose-50 dark:from-orange-950 dark:to-gray-900",
+    stage: "from-orange-300 to-rose-100 dark:from-orange-800 dark:to-slate-900",
     glow: "hover:shadow-orange-500/20",
   },
+];
+
+const more = [
+  { icon: LayoutDashboard, color: "from-indigo-500 to-violet-500", title: tx("Sistemas a la medida", "Custom business systems"), text: tx("Paneles con roles, reportes, agenda y bitácora para la operación diaria.", "Dashboards with roles, reports, scheduling and change logs for daily work."), tags: ["Astro", "Supabase", "PDF"] },
+  { icon: Plug, color: "from-cyan-500 to-blue-500", title: tx("Integraciones y APIs", "Integrations & APIs"), text: tx("Conecto el sistema con las herramientas que el negocio ya usa.", "I connect the system to the tools the business already uses."), tags: ["Google Calendar", "WhatsApp", "REST"] },
+  { icon: Mail, color: "from-emerald-500 to-green-500", title: tx("Correos automáticos", "Automated email"), text: tx("Confirmaciones, avisos y recordatorios que salen solos.", "Confirmations, alerts and reminders that send themselves."), tags: ["Brevo", "Resend", "Formspree"] },
+  { icon: Database, color: "from-teal-500 to-cyan-500", title: tx("Datos bien protegidos", "Well-protected data"), text: tx("Modelo de datos, permisos por rol y respaldos desde el inicio.", "Data model, role-based access and backups from the start."), tags: ["PostgreSQL", "RLS", "MongoDB"] },
+  { icon: Smartphone, color: "from-pink-500 to-rose-500", title: tx("Apps instalables", "Installable apps"), text: tx("La web se instala en el celular como app y se adapta a cualquier pantalla.", "The website installs on a phone like an app and fits any screen."), tags: ["PWA", tx("Accesibilidad", "Accessibility")] },
+  { icon: Bot, color: "from-purple-500 to-fuchsia-500", title: tx("Asistentes y voz", "Assistants & voice"), text: tx("Chatbots que responden dudas al instante y lectura en voz alta.", "Chatbots that answer questions instantly, plus text to speech."), tags: ["Chatbots", "ElevenLabs"] },
+  { icon: Cloud, color: "from-orange-500 to-amber-500", title: tx("Nube y despliegue", "Cloud & deployment"), text: tx("Publicación, dominios, DNS, servidores y mantenimiento.", "Publishing, domains, DNS, servers and maintenance."), tags: ["Vercel", "DNS", "VPS"] },
+  { icon: Network, color: "from-slate-500 to-indigo-500", title: tx("Redes y seguridad", "Networks & security"), text: tx("Formación en redes, control de acceso y detección de intrusos.", "Training in networks, access control and intrusion detection."), tags: ["Cisco", "Linux", "ACL"] },
 ];
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } };
@@ -201,14 +215,14 @@ export default function Services() {
   return (
     <section id="servicios" aria-label={t("Qué puedo aportar", "What I bring")} className="bg-gray-50 px-4 py-24 dark:bg-gray-900/50 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle title={t("Qué puedo aportar", "What I bring")} subtitle={t("Lo que sumo a un equipo desde el primer día", "What I add to a team from day one")} />
+        <SectionTitle title={t("Qué puedo aportar", "What I bring")} subtitle={t("Del requerimiento a producción: interfaz, servidor, datos, integraciones y nube", "From requirements to production: interface, server, data, integrations and cloud")} />
 
         <motion.div
           variants={container}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
-          className="grid gap-6 lg:grid-cols-5"
+          className="grid gap-5 md:grid-cols-2 lg:grid-cols-5 lg:gap-6"
         >
           {services.map(({ icon: Icon, visual: Visual, title, text, example, span, color, stage, glow }) => {
             const project = projects.find((p) => p.id === example)!;
@@ -221,7 +235,7 @@ export default function Services() {
                 className={`group flex flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-2xl dark:border-gray-700 dark:bg-gray-800 ${glow} ${span}`}
               >
                 {/* Ilustración: decorativa, el texto de abajo dice lo mismo */}
-                <div aria-hidden="true" className={`flex min-h-64 flex-1 items-center justify-center overflow-hidden bg-gradient-to-br p-6 sm:p-8 ${stage}`}>
+                <div aria-hidden="true" className={`service-stage relative flex min-h-56 sm:min-h-64 flex-1 items-center justify-center overflow-hidden bg-gradient-to-br p-5 sm:p-6 lg:p-8 ${stage}`}>
                   <Visual t={t} />
                 </div>
 
@@ -250,6 +264,55 @@ export default function Services() {
             );
           })}
         </motion.div>
+
+        <motion.ul
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-60px" }}
+          className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
+        >
+          {more.map(({ icon: Icon, color, title, text, tags }, i) => (
+            <motion.li
+              key={i}
+              variants={card}
+              whileHover={{ y: -5 }}
+              className="group relative flex gap-4 overflow-hidden rounded-2xl border border-gray-200 bg-white p-4 sm:flex-col sm:gap-0 sm:p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl dark:border-gray-700 dark:bg-gray-800"
+            >
+              <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r transition-transform duration-500 group-hover:scale-x-100 ${color}`} />
+              <span
+                aria-hidden="true"
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 ${color}`}
+              >
+                <Icon size={21} />
+              </span>
+              <div className="flex min-w-0 flex-1 flex-col">
+                <h3 className="font-bold sm:mt-4 tracking-tight text-gray-900 dark:text-white">{t(title)}</h3>
+              <p className="mt-1.5 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{t(text)}</p>
+              <p className="mt-2 text-xs font-semibold text-indigo-700 dark:text-indigo-300 sm:mt-4">{tags.map((x) => t(x)).join(" · ")}</p>
+              </div>
+            </motion.li>
+          ))}
+        </motion.ul>
+
+        <div className="relative mt-6 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 p-7 text-white shadow-xl shadow-indigo-900/20 sm:p-9 lg:flex-row lg:items-center">
+          <div>
+            <p className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t("Un solo desarrollador para todo el recorrido", "One developer for the whole journey")}</p>
+            <p className="mt-2 max-w-xl text-white/90">
+              {t("Hablo con el cliente, diseño, programo, publico y doy mantenimiento. Eso mismo puedo sumar a tu equipo.", "I talk to the client, design, code, publish and maintain. I can bring that same range to your team.")}
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <a href="#contacto" className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 font-semibold text-indigo-700 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-purple-600">
+              {t("Hablemos", "Let's talk")}
+              <ArrowRight size={17} aria-hidden="true" />
+            </a>
+            <a href="/cv.pdf" download className="inline-flex items-center gap-2 rounded-lg border-2 border-white/70 px-5 py-3 font-semibold transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              <Download size={17} aria-hidden="true" />
+              {t("Descargar CV", "Résumé (Spanish)")}
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

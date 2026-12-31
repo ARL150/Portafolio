@@ -173,3 +173,29 @@ html:has(.case-dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
   .case-dialog[open] { animation: none; }
 }
+
+/* Trama de puntos sobre las ilustraciones de "Qué puedo aportar" */
+.service-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(15 23 42 / 0.16) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(circle at center, black, transparent 75%);
+}
+.dark .service-stage::before {
+  background-image: radial-gradient(rgb(255 255 255 / 0.18) 1px, transparent 1px);
+}
+.service-stage > * {
+  position: relative;
+}
+
+/* Ícono grande y tenue en la esquina de un encabezado de color */
+.service-stage > .edu-watermark {
+  position: absolute;
+  right: -1rem;
+  bottom: -1.5rem;
+  width: 8.5rem;
+  height: 8.5rem;
+  opacity: 0.22;
+}

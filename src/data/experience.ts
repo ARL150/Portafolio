@@ -107,18 +107,86 @@ export const education: EducationItem[] = [
   },
 ];
 
-/** Áreas de la carrera. Son temas de formación, no una lista de materias. */
-export const studyAreas: Text[] = [
-  tx("Ingeniería de software", "Software engineering"),
-  tx("Programación", "Programming"),
-  tx("Algoritmos", "Algorithms"),
-  tx("Estructuras de datos", "Data structures"),
-  tx("Bases de datos", "Databases"),
-  tx("Redes", "Networks"),
-  tx("Sistemas operativos", "Operating systems"),
-  tx("Arquitectura de computadoras", "Computer architecture"),
-  tx("Ingeniería de requerimientos", "Requirements engineering"),
-  tx("Calidad de software", "Software quality"),
-  tx("Seguridad informática", "Information security"),
-  tx("Computación en la nube", "Cloud computing"),
+export interface StudyArea {
+  title: Text;
+  icon: "code" | "database" | "network" | "compiler" | "chip" | "math";
+  color: string;
+  /** Materias de la carrera. */
+  subjects: Text[];
+  /** Proyecto o uso concreto. */
+  applied: Text;
+}
+
+/** Materias de Ingeniería en Sistemas Computacionales, UAA. */
+export const studyAreas: StudyArea[] = [
+  {
+    title: tx("Programación y software", "Programming & software"),
+    icon: "code",
+    color: "from-indigo-600 to-blue-700",
+    subjects: [
+      tx("Programación I, II y III", "Programming I, II and III"),
+      tx("Estructura de datos", "Data structures"),
+      tx("Tecnologías web", "Web technologies"),
+      tx("Dispositivos móviles", "Mobile devices"),
+      tx("Análisis y diseño de sistemas", "Systems analysis and design"),
+      tx("Metodologías de desarrollo", "Development methodologies"),
+    ],
+    applied: tx("GreonTrack: tesina en equipo sobre consumo eléctrico del hogar", "GreonTrack: team thesis project on home energy use"),
+  },
+  {
+    title: tx("Bases de datos", "Databases"),
+    icon: "database",
+    color: "from-emerald-700 to-teal-700",
+    subjects: [tx("Base de datos", "Databases"), tx("Lenguajes de bases de datos", "Database languages"), tx("Bases de datos distribuidas", "Distributed databases")],
+    applied: tx("NovaPOS: punto de venta con 4 nodos de MongoDB", "NovaPOS: point of sale on 4 MongoDB nodes"),
+  },
+  {
+    title: tx("Redes, sistemas y seguridad", "Networks, systems & security"),
+    icon: "network",
+    color: "from-sky-700 to-cyan-700",
+    subjects: [
+      tx("Redes de computadoras I, II y III", "Computer networks I, II and III"),
+      tx("Sistemas operativos", "Operating systems"),
+      "Unix",
+      tx("Seguridad en sistemas", "Systems security"),
+    ],
+    applied: tx("NetSecure: red de 9 oficinas con VLAN y ACL", "NetSecure: 9-office network with VLANs and ACLs"),
+  },
+  {
+    title: tx("Compiladores y computación", "Compilers & computing"),
+    icon: "compiler",
+    color: "from-purple-600 to-fuchsia-700",
+    subjects: [
+      tx("Compiladores I y II", "Compilers I and II"),
+      tx("Lenguaje ensamblador", "Assembly language"),
+      tx("Organización computacional", "Computer organization"),
+      tx("Matemáticas discretas", "Discrete mathematics"),
+    ],
+    applied: tx("IDE con compilador propio en Python, hecho en equipo", "IDE with our own compiler in Python, built as a team"),
+  },
+  {
+    title: tx("Electrónica y hardware", "Electronics & hardware"),
+    icon: "chip",
+    color: "from-orange-700 to-amber-700",
+    subjects: [
+      tx("Circuitos lógicos", "Logic circuits"),
+      tx("Circuitos eléctricos", "Electric circuits"),
+      tx("Electrónica I y II", "Electronics I and II"),
+      tx("Instrumentación electrónica", "Electronic instrumentation"),
+    ],
+    applied: tx("Base para dar soporte a equipo de cómputo en la notaría", "Groundwork for supporting computer equipment at the notary office"),
+  },
+  {
+    title: tx("Matemáticas y negocio", "Mathematics & business"),
+    icon: "math",
+    color: "from-rose-600 to-pink-700",
+    subjects: [
+      tx("Cálculo y álgebra lineal", "Calculus and linear algebra"),
+      tx("Estadística", "Statistics"),
+      tx("Investigación de operaciones", "Operations research"),
+      tx("Desarrollo de emprendedores", "Entrepreneurship"),
+      tx("Derecho informático", "Computer law"),
+    ],
+    applied: tx("Base para planear y llevar Softnext con clientes", "Groundwork for planning and running Softnext with clients"),
+  },
 ];

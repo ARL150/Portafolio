@@ -232,7 +232,7 @@ export const projects: Project[] = [
       "Mi iniciativa de desarrollo: sistemas web, paneles administrativos, automatización e integraciones a la medida para negocios.",
       "My development venture: web systems, admin panels, automation and custom integrations for businesses."
     ),
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Brevo"],
     category: "propio",
     demo: "https://www.softnext.tech/",
     image: "/images/projects/softnext.webp",
@@ -242,6 +242,8 @@ export const projects: Project[] = [
       built: tx("La marca, el sitio y la forma de trabajo: descubrimiento, diseño, desarrollo, pruebas, entrega y soporte.", "The brand, the website and the process: discovery, design, development, testing, delivery and support."),
       features: [
         tx("Catálogo de servicios con su proceso", "Service catalog with its process"),
+        tx("Citas conectadas con Google Calendar", "Appointments connected to Google Calendar"),
+        tx("Confirmaciones y recordatorios por correo con Brevo", "Email confirmations and reminders with Brevo"),
         tx("Casos de clientes reales", "Real client case studies"),
         tx("Asistente con respuestas automáticas", "Assistant with automatic answers"),
       ],
@@ -271,6 +273,72 @@ export const projects: Project[] = [
         tx("Acceso por roles: administrador, supervisor, gerente y cajero", "Role-based access: admin, supervisor, manager and cashier"),
       ],
       result: tx("Proyecto final de Bases de Datos Distribuidas, con el código publicado en GitHub.", "Final project for Distributed Databases, with the code published on GitHub."),
+    },
+  },
+  {
+    id: "greontrack",
+    title: "GreonTrack",
+    client: tx("Tesina en equipo · UAA 2026", "Team thesis project · UAA 2026"),
+    description: tx(
+      "Plataforma para entender y bajar el consumo eléctrico del hogar: kWh, costo y huella de carbono por dispositivo.",
+      "Platform to understand and reduce home energy use: kWh, cost and carbon footprint per device."
+    ),
+    stack: ["React", "TypeScript", "Node.js", "Express", "Supabase", "Python"],
+    category: "propio",
+    study: {
+      problem: tx("El recibo de luz dice cuánto se gastó, pero no qué aparato lo provocó.", "The electricity bill shows how much was spent, but not which device caused it."),
+      built: tx("Desarrollo en equipo de la aplicación web, la API, un agente que reporta horas de uso y un escáner de red local.", "Built as a team: the web app, the API, an agent that reports hours of use and a local network scanner."),
+      features: [
+        tx("Panel con gráficas por periodo y por dispositivo", "Dashboard with charts by period and device"),
+        tx("Recomendaciones de ahorro personalizadas", "Personalized saving recommendations"),
+        tx("Reportes en PDF y CSV", "PDF and CSV reports"),
+        tx("Detección de dispositivos en la red local", "Device detection on the local network"),
+      ],
+      result: tx("Proyecto de tesina de la carrera.", "Thesis project for the degree."),
+    },
+  },
+  {
+    id: "netsecure",
+    title: "NetSecure",
+    client: tx("Proyecto académico · UAA 2026", "Academic project · UAA 2026"),
+    description: tx(
+      "Plataforma que diseña, genera, analiza y verifica una red segura de 9 oficinas en Cisco Packet Tracer.",
+      "Platform that designs, generates, analyzes and verifies a secure 9-office network in Cisco Packet Tracer."
+    ),
+    stack: ["Python", "React", "TypeScript", "WebSockets", "Cisco"],
+    category: "propio",
+    study: {
+      problem: tx("Revisar a mano una red con decenas de reglas de acceso es lento y deja pasar errores.", "Checking a network with dozens of access rules by hand is slow and lets errors through."),
+      built: tx("El diseño de la red y la herramienta que la genera, la analiza y prueba sus reglas.", "The network design and the tool that generates it, analyzes it and tests its rules."),
+      features: [
+        tx("VLAN, VLSM y ruteo con enlace de respaldo", "VLANs, VLSM and routing with a backup link"),
+        tx("66 listas de control de acceso (ACL)", "66 access control lists (ACLs)"),
+        tx("Simulador de tráfico salto por salto", "Hop-by-hop traffic simulator"),
+        tx("Pruebas automáticas de las políticas", "Automated policy tests"),
+      ],
+      result: tx("Proyecto final de Seguridad en Sistemas II.", "Final project for Systems Security II."),
+    },
+  },
+  {
+    id: "tv-hub",
+    title: "TV Hub",
+    client: tx("Desarrollo propio · Softnext", "Own product · Softnext"),
+    description: tx(
+      "Control remoto web para televisiones Samsung, LG y Roku en la misma red WiFi, instalable en el celular.",
+      "Web remote control for Samsung, LG and Roku TVs on the same WiFi network, installable on a phone."
+    ),
+    stack: ["Astro", "React", "TypeScript", "Node.js", "Express", "WebSockets"],
+    category: "propio",
+    study: {
+      problem: tx("Cada marca de televisión usa su propio control y su propio protocolo.", "Every TV brand uses its own remote and its own protocol."),
+      built: tx("La aplicación web y un servicio local que traduce cada acción al protocolo de cada marca.", "The web app and a local service that translates each action into each brand's protocol."),
+      features: [
+        tx("Control completo, apps y teclado", "Full remote, apps and keyboard"),
+        tx("Encendido y apagado por red", "Power on and off over the network"),
+        tx("Estado en tiempo real por WebSocket", "Real-time status over WebSocket"),
+        tx("Temporizador y apagado de todas las pantallas", "Timer and power-off for every screen"),
+      ],
+      result: tx("Funciona en red local con varias marcas desde una sola pantalla.", "Runs on a local network and handles several brands from one screen."),
     },
   },
   {

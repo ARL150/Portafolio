@@ -4,16 +4,17 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   BadgeCheck, BookOpen, Brain, Cloud, Code2, Compass, Database, GitBranch, Globe, Layers,
-  Megaphone, MessageSquare, Monitor, Puzzle, Server, ShoppingBag, Wrench,
+  Megaphone, MessageSquare, Monitor, Plug, Puzzle, Server, ShoppingBag, Wrench,
 } from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
 import SpotlightCard from "@/components/ui/SpotlightCard";
-import { languages, levels, moreSoftSkills, softSkills, technicalSkills, type Level, type SkillIcon, type SoftSkill } from "@/data/skills";
+import { languageScale, languages, levels, moreSoftSkills, softSkills, technicalSkills, type Level, type SkillIcon, type SoftSkill } from "@/data/skills";
 import { tx } from "@/lib/lang";
 import { useLang } from "@/lib/i18n";
 
 const techIcons: Record<SkillIcon, React.ReactNode> = {
   code: <Code2 size={20} />,
+  plug: <Plug size={20} />,
   monitor: <Monitor size={20} />,
   server: <Server size={20} />,
   database: <Database size={20} />,
@@ -79,7 +80,7 @@ export default function Skills() {
               aria-selected={activeTab === tab.id}
               aria-controls={`tabpanel-${tab.id}`}
               onClick={() => setActiveTab(tab.id)}
-              className={`relative flex items-center gap-2 rounded-full px-3.5 py-2 text-sm min-[420px]:px-5 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 ${
+              className={`relative flex items-center gap-2 rounded-full px-2.5 py-2 text-sm min-[360px]:px-3.5 min-[420px]:px-5 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 ${
                 activeTab === tab.id
                   ? "text-white"
                   : "bg-white text-gray-600 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
@@ -115,21 +116,21 @@ export default function Skills() {
               transition={{ duration: 0.3 }}
             >
               {/* Niveles: explican los colores y resaltan cada grupo */}
-              <div role="group" aria-label={t("Resaltar por nivel", "Highlight by level")} className="mb-8 grid gap-2 min-[420px]:grid-cols-2 lg:grid-cols-4">
+              <div role="group" aria-label={t("Resaltar por nivel", "Highlight by level")} className="mb-8 grid grid-cols-2 gap-2 lg:grid-cols-4">
                 {levels.map((l) => (
                   <button
                     key={l.id}
                     type="button"
                     aria-pressed={level === l.id}
                     onClick={() => setLevel(level === l.id ? null : l.id)}
-                    className={`rounded-xl border px-4 py-3 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                    className={`rounded-xl border px-3 py-3 text-left sm:px-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                       level === l.id
                         ? "border-indigo-500 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-950"
                         : "border-gray-200 bg-white hover:border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-gray-600"
                     }`}
                   >
                     <span className="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white">
-                      <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${l.dot}`} />
+                      <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${l.dot}`} />
                       {t(l.label)}
                     </span>
                     <span className="mt-0.5 block text-xs text-gray-600 dark:text-gray-400">{t(l.hint)}</span>
@@ -245,70 +246,63 @@ export default function Skills() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.3 }}
-              className="mx-auto max-w-md"
+              className="mx-auto max-w-4xl"
             >
-              <motion.div
-                variants={container}
-                initial="hidden"
-                animate="show"
-                className="space-y-4"
-              >
-                {languages.map((l, i) => {
-                  const pct = l.percent;
-                  return (
-                    <SpotlightCard
-                      key={i}
-                      variants={cardVariant}
-                      whileHover={{ y: -3 }}
-                      transition={{ type: "spring", stiffness: 260 }}
-                      className="rounded-2xl border border-gray-200 bg-white px-6 py-4 shadow-sm transition-shadow duration-300 hover:shadow-xl dark:border-gray-700 dark:bg-gray-800"
-                    >
-                      <div className="mb-3 flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <span
-                            className="inline-flex items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-blue-500 p-2 text-white shadow-md"
-                            aria-hidden="true"
-                          >
-                            <Globe size={18} />
-                          </span>
-                          <span className="font-semibold text-gray-800 dark:text-white">{t(l.lang)}</span>
-                        </div>
-                        <span
-                          className={`rounded-full px-3 py-1 text-xs font-medium ${
-                            l.native
-                              ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
-                              : "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300"
-                          }`}
-                        >
-                          {t(l.level)}
-                        </span>
-                      </div>
-
-                      {/* Barra de nivel */}
-                      <div
-                        className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"
-                        role="progressbar"
-                        aria-label={`${t("Nivel de", "Level of")} ${t(l.lang)}`}
-                        aria-valuenow={pct}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
+              <motion.div variants={container} initial="hidden" animate="show" className="grid gap-5 md:grid-cols-2 lg:gap-6">
+                {languages.map((l, i) => (
+                  <SpotlightCard
+                    key={i}
+                    variants={cardVariant}
+                    whileHover={{ y: -6 }}
+                    transition={{ type: "spring", stiffness: 260 }}
+                    className="group overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-2xl dark:border-gray-700 dark:bg-gray-800"
+                  >
+                    <div className={`service-stage relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br text-white sm:h-44 ${l.color}`}>
+                      <Globe aria-hidden="true" strokeWidth={1} className="edu-watermark transition-transform duration-700 group-hover:rotate-45" />
+                      <motion.p
+                        lang={l.native ? "es" : "en"}
+                        className="text-5xl font-extrabold tracking-tight sm:text-6xl"
+                        animate={{ rotate: [0, -3, 3, 0] }}
+                        transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 2.6, ease: "easeInOut", delay: i * 0.5 }}
                       >
-                        <motion.div
-                          initial={{ scaleX: 0 }}
-                          whileInView={{ scaleX: 1 }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.9, ease: "easeOut", delay: 0.1 }}
-                          style={{ width: `${pct}%`, originX: 0 }}
-                          className={`h-full rounded-full bg-gradient-to-r ${
-                            l.native ? "from-emerald-500 to-teal-400" : "from-indigo-500 to-blue-400"
-                          }`}
-                        />
+                        {l.greeting}
+                      </motion.p>
+                    </div>
+
+                    <div className="p-6 sm:p-7">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                        <h3 className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">{t(l.lang)}</h3>
+                        <p className={`font-semibold ${l.native ? "text-emerald-700 dark:text-emerald-300" : "text-indigo-700 dark:text-indigo-300"}`}>{t(l.level)}</p>
                       </div>
 
-                      <p className="mt-3 text-xs text-gray-600 dark:text-gray-400">{t(l.fact)}</p>
-                    </SpotlightCard>
-                  );
-                })}
+                      {/* Escala A1 a C2; el nivel ya está escrito arriba */}
+                      <div aria-hidden="true" className="mt-5 grid grid-cols-6 gap-1.5">
+                        {languageScale.map((step, n) => (
+                          <div key={step}>
+                            <div className="h-2.5 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700">
+                              <motion.div
+                                initial={{ scaleX: 0 }}
+                                animate={{ scaleX: Math.max(0, Math.min(1, l.steps - n)) }}
+                                transition={{ duration: 0.35, delay: 0.35 + n * 0.14, ease: "easeOut" }}
+                                className={`h-full origin-left rounded-full bg-gradient-to-r ${l.color}`}
+                              />
+                            </div>
+                            <p className={`mt-1.5 text-center text-xs font-semibold ${n < l.steps ? "text-gray-900 dark:text-white" : "text-gray-500 dark:text-gray-400"}`}>{step}</p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <ul className="mt-5 space-y-2 border-t border-gray-200 pt-5 dark:border-gray-700">
+                        {l.facts.map((f, n) => (
+                          <li key={n} className="flex items-start gap-2.5 text-gray-600 dark:text-gray-300">
+                            <BadgeCheck size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                            {t(f)}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </SpotlightCard>
+                ))}
               </motion.div>
             </motion.div>
           )}

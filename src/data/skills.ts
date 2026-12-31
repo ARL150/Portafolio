@@ -10,7 +10,7 @@ export const levels: { id: Level; label: Text; hint: Text; dot: string }[] = [
   { id: "tool", label: tx("Herramientas", "Additional tools"), hint: tx("Apoyo en el trabajo diario", "Everyday support tools"), dot: "bg-gray-400" },
 ];
 
-export type SkillIcon = "code" | "monitor" | "server" | "database" | "cloud" | "devops" | "shop" | "seo" | "tools";
+export type SkillIcon = "plug" | "code" | "monitor" | "server" | "database" | "cloud" | "devops" | "shop" | "seo" | "tools";
 
 export interface Skill {
   name: Text;
@@ -43,8 +43,8 @@ export const technicalSkills: TechCategory[] = [
     color: "from-violet-500 to-purple-500",
     skills: [
       ...core("React", "Next.js", "Astro", "Tailwind CSS", "HTML5", "CSS3", tx("Diseño responsivo", "Responsive design")),
-      ...pro("Angular"),
-      ...academic("React Native"),
+      ...pro("Angular", "Framer Motion", "GSAP", tx("Apps instalables (PWA)", "Installable apps (PWA)"), tx("Accesibilidad web", "Web accessibility")),
+      ...academic("React Native", "Vite", "Recharts", "PyQt"),
     ],
   },
   {
@@ -53,7 +53,7 @@ export const technicalSkills: TechCategory[] = [
     color: "from-sky-500 to-indigo-500",
     skills: [
       ...core("Node.js", "REST APIs"),
-      ...pro("Express.js", tx("Integración de APIs", "API integrations"), tx("Autenticación", "Authentication"), tx("Desarrollo del lado del servidor", "Server-side development")),
+      ...pro("Express.js", tx("Integración de APIs", "API integrations"), tx("Autenticación", "Authentication"), tx("Desarrollo del lado del servidor", "Server-side development"), "WebSockets", tx("Generación de PDF y Word", "PDF and Word generation"), tx("Tareas programadas (cron)", "Scheduled jobs (cron)")),
       ...academic("FastAPI", ".NET"),
     ],
   },
@@ -73,7 +73,7 @@ export const technicalSkills: TechCategory[] = [
     color: "from-orange-500 to-amber-500",
     skills: [
       ...core("Vercel", tx("Despliegue en la nube", "Cloud deployment"), tx("Dominios y DNS", "Domains & DNS")),
-      ...pro("Supabase Cloud", "Firebase Hosting", tx("Servidores VPS", "VPS servers"), "cPanel"),
+      ...pro("Supabase Cloud", "Firebase Hosting", "Vercel Blob", tx("Servidores VPS", "VPS servers"), "cPanel"),
       ...academic("AWS (AWS Academy)", "Oracle Cloud"),
       ...tool("Cloudflare"),
     ],
@@ -85,8 +85,14 @@ export const technicalSkills: TechCategory[] = [
     skills: [
       ...core("Git", "GitHub"),
       ...pro(tx("Despliegue continuo", "Continuous deployment"), tx("Variables de entorno", "Environment variables"), tx("Configuración de servidores", "Server configuration")),
-      ...academic("Docker", "GitHub Actions (CI)", "Linux", tx("Virtualización", "Virtualization")),
+      ...academic("Docker", "GitHub Actions (CI)", "Linux", tx("Virtualización", "Virtualization"), "Cisco Packet Tracer", tx("Pruebas con pytest y Vitest", "Testing with pytest and Vitest")),
     ],
+  },
+  {
+    category: tx("Integraciones y correo", "Integrations & email"),
+    icon: "plug",
+    color: "from-cyan-500 to-blue-500",
+    skills: pro("Brevo", "Resend", "Formspree", "Google Calendar API", "WhatsApp", "Google Maps", "ElevenLabs", "Vercel Analytics", tx("Recordatorios automáticos", "Automatic reminders"), "Chatbots"),
   },
   {
     category: tx("E-commerce y negocio", "E-commerce & business"),
@@ -113,7 +119,7 @@ export const technicalSkills: TechCategory[] = [
     category: tx("Herramientas de desarrollo", "Development tools"),
     icon: "tools",
     color: "from-slate-500 to-gray-600",
-    skills: tool("Visual Studio Code", "Visual Studio", "Postman", "npm", tx("Terminal y CLI de Linux", "Terminal & Linux CLI"), "Figma", "Supabase Dashboard", "Firebase Console", "Vercel Dashboard", "Cloudflare Dashboard"),
+    skills: tool("Visual Studio Code", "Visual Studio", "Postman", "npm", "ESLint", "Selenium", "MATLAB", tx("Terminal y CLI de Linux", "Terminal & Linux CLI"), "Figma", "Supabase Dashboard", "Firebase Console", "Vercel Dashboard", "Cloudflare Dashboard"),
   },
 ];
 
@@ -186,12 +192,36 @@ export const moreSoftSkills: Text[] = [
   tx("Documentación clara", "Clear documentation"),
 ];
 
-export const languages: { lang: Text; level: Text; percent: number; native?: boolean; fact: Text }[] = [
-  { lang: tx("Español", "Spanish"), level: tx("Nativo", "Native"), percent: 100, native: true, fact: tx("Mi lengua materna.", "My mother tongue.") },
+/** Escala del Marco Común Europeo. */
+export const languageScale = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+export interface Language {
+  lang: Text;
+  level: Text;
+  /** Escalones alcanzados de `languageScale`; .5 marca uno en curso. */
+  steps: number;
+  native?: boolean;
+  greeting: string;
+  color: string;
+  facts: Text[];
+}
+
+export const languages: Language[] = [
+  {
+    lang: tx("Español", "Spanish"),
+    level: tx("Nativo", "Native"),
+    steps: 6,
+    native: true,
+    greeting: "¡Hola!",
+    color: "from-emerald-600 to-teal-700",
+    facts: [tx("Mi lengua materna.", "My mother tongue."), tx("Trato con clientes en México y estudios en España.", "Client work in Mexico and studies in Spain.")],
+  },
   {
     lang: tx("Inglés", "English"),
     level: tx("Intermedio (B1 / B2)", "Intermediate (B1 / B2)"),
-    percent: 62,
-    fact: tx("Comprensión y comunicación a nivel intermedio.", "Intermediate comprehension and communication."),
+    steps: 3.5,
+    greeting: "Hello!",
+    color: "from-indigo-600 to-blue-700",
+    facts: [tx("Comprensión y comunicación a nivel intermedio.", "Intermediate comprehension and communication."), tx("Este portafolio también está completo en inglés.", "This portfolio is fully available in English and Spanish.")],
   },
 ];

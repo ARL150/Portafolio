@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ExternalLink, Briefcase } from "lucide-react";
+import { ChevronDown, ExternalLink, Briefcase } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/Icons";
 import SectionTitle from "@/components/ui/SectionTitle";
 import Badge from "@/components/ui/Badge";
@@ -33,7 +33,9 @@ const filters: { id: ProjectCategory | "todos"; label: Text }[] = [
 export default function Projects() {
   const { t } = useLang();
   const [filter, setFilter] = useState<ProjectCategory | "todos">("todos");
-  const shown = projects.filter((p) => filter === "todos" || p.category === filter);
+  const [all, setAll] = useState(false);
+  const matching = projects.filter((p) => filter === "todos" || p.category === filter);
+  const shown = all ? matching : matching.slice(0, 6);
 
   return (
     <section id="proyectos" aria-label={t("Proyectos", "Projects")} className="px-6 py-24">
@@ -62,7 +64,7 @@ export default function Projects() {
         </div>
 
         <motion.div
-          key={filter}
+          key={`${filter}-${all}`}
           variants={container}
           initial="hidden"
           whileInView="show"
@@ -214,6 +216,19 @@ export default function Projects() {
             </SpotlightCard>
           ))}
         </motion.div>
+
+        {matching.length > shown.length && (
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              onClick={() => setAll(true)}
+              className="inline-flex items-center gap-2 rounded-lg border-2 border-indigo-600 px-6 py-3 font-semibold text-indigo-600 transition-colors hover:bg-indigo-600 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:border-indigo-400 dark:text-indigo-300 dark:hover:text-white dark:focus-visible:ring-offset-gray-950"
+            >
+              {t(`Ver los ${matching.length} proyectos`, `See all ${matching.length} projects`)}
+              <ChevronDown size={18} aria-hidden="true" />
+            </button>
+          </div>
+        )}
 
         {projects.map((project) => (
           <CaseDialog key={project.id} project={project} />
