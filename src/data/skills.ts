@@ -53,7 +53,7 @@ export const technicalSkills: TechCategory[] = [
     color: "from-sky-500 to-indigo-500",
     skills: [
       ...core("Node.js", "REST APIs"),
-      ...pro("Express.js", tx("Integración de APIs", "API integrations"), tx("Autenticación", "Authentication"), tx("Desarrollo del lado del servidor", "Server-side development"), "WebSockets", tx("Generación de PDF y Word", "PDF and Word generation"), tx("Tareas programadas (cron)", "Scheduled jobs (cron)")),
+      ...pro("Express.js", tx("Integración de APIs", "API integrations"), tx("Autenticación", "Authentication"), "OAuth 2.0", tx("Tareas programadas (cron)", "Scheduled jobs (cron)"), tx("Desarrollo del lado del servidor", "Server-side development"), "WebSockets", tx("Generación de PDF y Word", "PDF and Word generation"), tx("Tareas programadas (cron)", "Scheduled jobs (cron)")),
       ...academic("FastAPI", ".NET"),
     ],
   },
@@ -92,7 +92,7 @@ export const technicalSkills: TechCategory[] = [
     category: tx("Integraciones y correo", "Integrations & email"),
     icon: "plug",
     color: "from-cyan-500 to-blue-500",
-    skills: pro("Brevo", "Resend", "Formspree", "Google Calendar API", "WhatsApp", "Google Maps", "ElevenLabs", "Vercel Analytics", tx("Recordatorios automáticos", "Automatic reminders"), "Chatbots"),
+    skills: pro("Brevo", "Resend", "Formspree", "Google Calendar API", "Google Meet", "WhatsApp", "Google Maps", "ElevenLabs", "Vercel Analytics", tx("Recordatorios automáticos", "Automatic reminders"), "Chatbots"),
   },
   {
     category: tx("E-commerce y negocio", "E-commerce & business"),
@@ -113,7 +113,7 @@ export const technicalSkills: TechCategory[] = [
     category: tx("Marketing digital y SEO", "Digital marketing & SEO"),
     icon: "seo",
     color: "from-rose-500 to-pink-500",
-    skills: pro(tx("SEO técnico", "Technical SEO"), "Google Search Console", "Meta Ads", tx("Optimización de catálogos", "Catalog optimization")),
+    skills: pro(tx("SEO técnico", "Technical SEO"), tx("Datos estructurados (Schema.org)", "Structured data (Schema.org)"), "Google Search Console", "Meta Ads", tx("Optimización de catálogos", "Catalog optimization")),
   },
   {
     category: tx("Herramientas de desarrollo", "Development tools"),

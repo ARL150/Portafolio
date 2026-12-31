@@ -51,7 +51,7 @@ export default function Softnext() {
             </span>
             <span className="relative block aspect-[16/10] overflow-hidden">
               <Image
-                src="/images/projects/softnext.webp"
+                src="/images/projects/softnext-inicio.webp"
                 alt={t("Página de inicio de Softnext", "Softnext home page")}
                 fill
                 sizes="(min-width: 1024px) 540px, 100vw"

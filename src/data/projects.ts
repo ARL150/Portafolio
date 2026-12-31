@@ -77,17 +77,17 @@ export const projects: Project[] = [
       "Mi iniciativa de desarrollo: sistemas web, paneles administrativos, automatización e integraciones a la medida para negocios.",
       "My development venture: web systems, admin panels, automation and custom integrations for businesses."
     ),
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Brevo"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Brevo", "Google Calendar"],
     category: "propio",
     demo: "https://www.softnext.tech/",
-    image: "/images/projects/softnext.webp",
+    image: "/images/projects/softnext-inicio.webp",
     status: "live",
     study: {
       problem: tx("Muchos negocios trabajan con hojas de cálculo, papel o programas que no se adaptan a su forma de operar.", "Many businesses rely on spreadsheets, paper or software that doesn't fit how they work."),
       built: tx("La marca, el sitio y la forma de trabajo: descubrimiento, diseño, desarrollo, pruebas, entrega y soporte.", "The brand, the website and the process: discovery, design, development, testing, delivery and support."),
       features: [
         tx("Catálogo de servicios con su proceso", "Service catalog with its process"),
-        tx("Citas conectadas con Google Calendar", "Appointments connected to Google Calendar"),
+        tx("Citas con Google Calendar y enlace de Google Meet", "Appointments with Google Calendar and a Google Meet link"),
         tx("Confirmaciones y recordatorios por correo con Brevo", "Email confirmations and reminders with Brevo"),
         tx("Casos de clientes reales", "Real client case studies"),
         tx("Asistente con respuestas automáticas", "Assistant with automatic answers"),
@@ -309,18 +309,23 @@ export const projects: Project[] = [
       "Plataforma para entender y bajar el consumo eléctrico del hogar: kWh, costo y huella de carbono por dispositivo.",
       "Platform to understand and reduce home energy use: kWh, cost and carbon footprint per device."
     ),
-    stack: ["React", "TypeScript", "Node.js", "Express", "Supabase", "Python"],
+    stack: ["React", "TypeScript", "Vite", "Supabase", "Node.js", "Python", "ElevenLabs"],
     category: "propio",
+    github: "https://github.com/AlexCedeno-dev/GreonTrack-Frontend",
+    demo: "https://alexcedeno-dev.github.io/GreonTrack-Frontend/",
+    image: "/images/projects/greontrack.webp",
     study: {
       problem: tx("El recibo de luz dice cuánto se gastó, pero no qué aparato lo provocó.", "The electricity bill shows how much was spent, but not which device caused it."),
-      built: tx("Desarrollo en equipo de la aplicación web, la API, un agente que reporta horas de uso y un escáner de red local.", "Built as a team: the web app, the API, an agent that reports hours of use and a local network scanner."),
+      built: tx("En equipo hicimos la aplicación web, la API, un agente que reporta horas de uso y un escáner de red local. Yo trabajé sobre todo en la aplicación web: «Mi casa» interactiva, la voz de la mascota y el monitor de red.", "As a team we built the web app, the API, an agent that reports hours of use and a local network scanner. I worked mainly on the web app: the interactive “My home”, the mascot's voice and the network monitor."),
       features: [
+        tx("«Mi casa»: hogar interactivo con recibo de CFE y paneles solares", "“My home”: interactive house with an electricity bill and solar panels"),
+        tx("Mascota que lee consejos en voz alta con ElevenLabs", "Mascot that reads tips aloud with ElevenLabs"),
         tx("Panel con gráficas por periodo y por dispositivo", "Dashboard with charts by period and device"),
         tx("Recomendaciones de ahorro personalizadas", "Personalized saving recommendations"),
         tx("Reportes en PDF y CSV", "PDF and CSV reports"),
         tx("Detección de dispositivos en la red local", "Device detection on the local network"),
       ],
-      result: tx("Proyecto de tesina de la carrera.", "Thesis project for the degree."),
+      result: tx("Tesina de la carrera, publicada en línea. Cada persona ve solo sus propios datos.", "Degree thesis project, published online. Each person sees only their own data."),
     },
   },
   {
