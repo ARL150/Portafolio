@@ -83,7 +83,7 @@ export default function Navbar() {
         role="banner"
         className={cn(
           "fixed inset-x-0 top-0 px-3 pt-3 sm:px-6",
-          open ? "z-[80] bg-white dark:bg-gray-950" : "z-50"
+          open ? "z-[80] [@media(max-height:760px)]:bg-white dark:[@media(max-height:760px)]:bg-gray-950" : "z-50"
         )}
       >
         <nav

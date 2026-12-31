@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Download, MessageCircle } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Award, Briefcase, Download, FolderKanban, GraduationCap, Home, Layers, Mail, MessageCircle, Sparkles, UserRound, type LucideIcon } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import { cvFiles, githubUrl, linkedinUrl, whatsappUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -17,9 +17,22 @@ interface Props {
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
+const icons: Record<string, LucideIcon> = {
+  "#inicio": Home,
+  "#sobre-mi": UserRound,
+  "#servicios": Sparkles,
+  "#habilidades": Layers,
+  "#proyectos": FolderKanban,
+  "#experiencia": Briefcase,
+  "#educacion": GraduationCap,
+  "#certificaciones": Award,
+  "#contacto": Mail,
+};
+
 /** Menú móvil a pantalla completa. Se monta solo mientras está abierto. */
 export default function MobileMenu({ links, active, onClose }: Props) {
   const { t } = useLang();
+  const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,40 +59,63 @@ export default function MobileMenu({ links, active, onClose }: Props) {
     };
   }, [onClose]);
 
+  const socials = [
+    { label: "WhatsApp", href: whatsappUrl, icon: <MessageCircle size={20} aria-hidden="true" /> },
+    { label: "LinkedIn", href: linkedinUrl, icon: <LinkedInIcon size={20} /> },
+    { label: "GitHub", href: githubUrl, icon: <GitHubIcon size={20} /> },
+  ];
+
   return (
     <motion.div
       ref={ref}
       id="mobile-menu"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-[70] flex flex-col overflow-y-auto overscroll-contain bg-white px-6 pb-6 pt-20 dark:bg-gray-950 lg:hidden"
+      // Se abre como un círculo que nace del botón de hamburguesa
+      initial={{ clipPath: "circle(0% at calc(100% - 2.6rem) 2.6rem)" }}
+      animate={{ clipPath: "circle(150% at calc(100% - 2.6rem) 2.6rem)" }}
+      exit={{ clipPath: "circle(0% at calc(100% - 2.6rem) 2.6rem)" }}
+      transition={{ duration: reduced ? 0 : 0.5, ease }}
+      className="fixed inset-0 z-[70] flex flex-col overflow-y-auto overscroll-contain bg-white px-5 pb-6 pt-20 dark:bg-gray-950 lg:hidden"
     >
-      <nav aria-label={t("Menú móvil", "Mobile menu")} className="flex flex-1 flex-col justify-center">
-        <ul role="list">
+      {/* Luces de fondo */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(60%_40%_at_100%_0%,rgba(99,102,241,0.18),transparent),radial-gradient(60%_40%_at_0%_100%,rgba(168,85,247,0.16),transparent)] dark:bg-[radial-gradient(60%_40%_at_100%_0%,rgba(99,102,241,0.35),transparent),radial-gradient(60%_40%_at_0%_100%,rgba(168,85,247,0.28),transparent)]" />
+
+      <nav aria-label={t("Menú móvil", "Mobile menu")} className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center">
+        <ul role="list" className="grid gap-1">
           {links.map((link, i) => {
             const current = active === link.href;
+            const Icon = icons[link.href] ?? ArrowRight;
             return (
               <motion.li
                 key={link.href}
-                initial={{ opacity: 0, x: -24 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: 0.04 + i * 0.035, ease }}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.12 + i * 0.04, ease }}
               >
                 <a
                   href={link.href}
                   onClick={onClose}
                   aria-current={current ? "true" : undefined}
                   className={cn(
-                    "flex items-center justify-between rounded-xl px-4 py-1.5 text-2xl font-bold tracking-tight transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
+                    "group flex items-center gap-4 rounded-2xl px-3 py-1.5 text-xl font-bold tracking-tight transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
                     current
-                      ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"
-                      : "text-gray-900 active:bg-gray-100 dark:text-white dark:active:bg-gray-900"
+                      ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-600/30"
+                      : "text-gray-900 hover:bg-indigo-50 active:bg-indigo-100 dark:text-white dark:hover:bg-white/5 dark:active:bg-white/10"
                   )}
                 >
-                  {t(link.label)}
-                  {current && <ArrowRight size={20} aria-hidden="true" />}
+                  <span
+                    className={cn(
+                      "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
+                      current ? "bg-white/20 text-white" : "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300"
+                    )}
+                  >
+                    <Icon size={19} aria-hidden="true" />
+                  </span>
+                  <span className="flex-1">{t(link.label)}</span>
+                  <ArrowRight
+                    size={18}
+                    aria-hidden="true"
+                    className={cn("transition-transform duration-200 group-hover:translate-x-1", current ? "text-white" : "text-gray-400 dark:text-gray-500")}
+                  />
                 </a>
               </motion.li>
             );
@@ -90,44 +126,29 @@ export default function MobileMenu({ links, active, onClose }: Props) {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.3, ease }}
-        className="mt-6 grid grid-cols-2 gap-3"
+        transition={{ duration: 0.4, delay: 0.45, ease }}
+        className="mx-auto mt-5 flex w-full max-w-md items-center gap-2.5 border-t border-gray-200 pt-5 dark:border-white/10"
       >
         <a
           href={t(...cvFiles)}
           download
-          className="flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-indigo-600 font-semibold text-indigo-600 dark:border-indigo-400 dark:text-indigo-400"
+          className="flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-gray-900 font-semibold text-white transition-transform active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:bg-white dark:text-gray-900"
         >
           <Download size={17} aria-hidden="true" />
-          {t("Mi CV", "Résumé")}
+          {t("Descargar CV", "Résumé")}
         </a>
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex h-12 items-center justify-center gap-2 rounded-xl bg-indigo-600 font-semibold text-white"
-        >
-          <MessageCircle size={17} aria-hidden="true" />
-          WhatsApp
-        </a>
-        <a
-          href={githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex h-12 items-center justify-center gap-2 rounded-xl bg-gray-100 font-semibold text-gray-900 dark:bg-gray-800 dark:text-white"
-        >
-          <GitHubIcon size={17} />
-          GitHub
-        </a>
-        <a
-          href={linkedinUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex h-12 items-center justify-center gap-2 rounded-xl bg-gray-100 font-semibold text-gray-900 dark:bg-gray-800 dark:text-white"
-        >
-          <LinkedInIcon size={17} />
-          LinkedIn
-        </a>
+        {socials.map((s) => (
+          <a
+            key={s.label}
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={s.label}
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-gray-200 bg-white text-gray-900 transition-transform active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-white/10 dark:bg-white/5 dark:text-white"
+          >
+            {s.icon}
+          </a>
+        ))}
       </motion.div>
     </motion.div>
   );
