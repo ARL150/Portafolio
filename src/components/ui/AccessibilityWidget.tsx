@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Sun, Zap, RotateCcw, SlidersHorizontal, AlignJustify, Link, Space } from "lucide-react";
+import { useLang } from "@/lib/i18n";
 
 type FontSize = "normal" | "large" | "larger";
 
@@ -79,6 +80,7 @@ function Row({ icon, label, checked, onChange }: { icon: React.ReactNode; label:
 }
 
 export default function AccessibilityWidget() {
+  const { t } = useLang();
   const [open, setOpen] = useState(false);
   const [settings, setSettings] = useState<A11ySettings>(DEFAULTS);
   const [mounted, setMounted] = useState(false);
@@ -136,7 +138,7 @@ export default function AccessibilityWidget() {
             transition={{ duration: 0.2, ease: "easeOut" }}
             role="dialog"
             aria-modal="true"
-            aria-label="Panel de accesibilidad"
+            aria-label={t("Panel de accesibilidad", "Accessibility panel")}
             /* font-size fijo en px para que NO escale con las opciones de a11y */
             style={{ fontSize: 14, width: "min(272px, calc(100vw - 2rem))" }}
             className="rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900"
@@ -145,16 +147,16 @@ export default function AccessibilityWidget() {
               {/* Header */}
               <div className="mb-3 flex items-center justify-between">
                 <span className="font-semibold text-gray-900 dark:text-white" style={{ fontSize: 14 }}>
-                  Accesibilidad
+                  {t("Accesibilidad", "Accessibility")}
                 </span>
                 <button
                   onClick={reset}
-                  aria-label="Restablecer configuración"
+                  aria-label={t("Restablecer configuración", "Reset settings")}
                   className="flex items-center gap-1 rounded-md px-2 py-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:hover:bg-gray-800 dark:hover:text-gray-200"
                   style={{ fontSize: 12 }}
                 >
                   <RotateCcw size={11} aria-hidden="true" />
-                  Restablecer
+                  {t("Restablecer", "Reset")}
                 </button>
               </div>
 
@@ -163,11 +165,11 @@ export default function AccessibilityWidget() {
               {/* Tamaño de texto */}
               <div className="mb-4">
                 <p className="mb-2 font-semibold uppercase tracking-wide text-gray-400" style={{ fontSize: 11 }}>
-                  Tamaño de texto
+                  {t("Tamaño de texto", "Text size")}
                 </p>
                 <div
                   role="group"
-                  aria-label="Tamaño de texto"
+                  aria-label={t("Tamaño de texto", "Text size")}
                   style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}
                 >
                   {fontSizes.map(({ id, label }) => (
@@ -193,13 +195,13 @@ export default function AccessibilityWidget() {
               {/* Toggles */}
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 <p className="font-semibold uppercase tracking-wide text-gray-400" style={{ fontSize: 11 }}>
-                  Opciones visuales
+                  {t("Opciones visuales", "Visual options")}
                 </p>
-                <Row icon={<Sun size={15} />}          label="Alto contraste"               checked={settings.highContrast}   onChange={() => update({ highContrast: !settings.highContrast })} />
-                <Row icon={<AlignJustify size={15} />} label="Mayor interlineado"           checked={settings.lineHeight}     onChange={() => update({ lineHeight: !settings.lineHeight })} />
-                <Row icon={<Space size={15} />}        label="Mayor espaciado entre letras" checked={settings.letterSpacing}  onChange={() => update({ letterSpacing: !settings.letterSpacing })} />
-                <Row icon={<Link size={15} />}         label="Subrayar enlaces"             checked={settings.underlineLinks} onChange={() => update({ underlineLinks: !settings.underlineLinks })} />
-                <Row icon={<Zap size={15} />}          label="Reducir animaciones"          checked={settings.reduceMotion}   onChange={() => update({ reduceMotion: !settings.reduceMotion })} />
+                <Row icon={<Sun size={15} />}          label={t("Alto contraste", "High contrast")}               checked={settings.highContrast}   onChange={() => update({ highContrast: !settings.highContrast })} />
+                <Row icon={<AlignJustify size={15} />} label={t("Mayor interlineado", "More line spacing")}           checked={settings.lineHeight}     onChange={() => update({ lineHeight: !settings.lineHeight })} />
+                <Row icon={<Space size={15} />}        label={t("Mayor espaciado entre letras", "More letter spacing")} checked={settings.letterSpacing}  onChange={() => update({ letterSpacing: !settings.letterSpacing })} />
+                <Row icon={<Link size={15} />}         label={t("Subrayar enlaces", "Underline links")}             checked={settings.underlineLinks} onChange={() => update({ underlineLinks: !settings.underlineLinks })} />
+                <Row icon={<Zap size={15} />}          label={t("Reducir animaciones", "Reduce motion")}          checked={settings.reduceMotion}   onChange={() => update({ reduceMotion: !settings.reduceMotion })} />
               </div>
             </div>
           </motion.div>
@@ -214,7 +216,7 @@ export default function AccessibilityWidget() {
         className="relative mr-1.5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-gray-700 shadow-lg transition-colors hover:text-indigo-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:text-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label={open ? "Cerrar panel de accesibilidad" : "Abrir panel de accesibilidad"}
+        aria-label={open ? t("Cerrar panel de accesibilidad", "Close accessibility panel") : t("Abrir panel de accesibilidad", "Open accessibility panel")}
       >
         <AnimatePresence mode="wait">
           {open ? (
@@ -235,7 +237,7 @@ export default function AccessibilityWidget() {
             animate={{ scale: 1 }}
             className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-green-500 font-bold text-white"
             style={{ fontSize: 10 }}
-            aria-label={`${activeCount} opción${activeCount !== 1 ? "es" : ""} activa${activeCount !== 1 ? "s" : ""}`}
+            aria-label={t(`Opciones activas: ${activeCount}`, `Active options: ${activeCount}`)}
           >
             {activeCount}
           </motion.span>

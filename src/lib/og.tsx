@@ -1,12 +1,13 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { translate, type Lang } from "@/lib/lang";
 
-export const alt = "Abraham Robledo — Desarrollador de Software";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const size = { width: 1200, height: 630 };
 
-export default async function Image() {
+/** Imagen que se ve al compartir el enlace. */
+export async function renderOg(lang: Lang) {
+  const t = translate(lang);
   const png = await readFile(join(process.cwd(), "public/icons/icon-512.png"), "base64");
   const icon = `data:image/png;base64,${png}`;
 
@@ -65,10 +66,11 @@ export default async function Image() {
         >
           <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#4ade80" }} />
           <span style={{ color: "#86efac", fontSize: 22, fontWeight: 600 }}>
-            Disponible para oportunidades en 2027
+            {t("Disponible para oportunidades en 2027", "Open to opportunities in 2027")}
           </span>
         </div>
 
+        {/* eslint-disable-next-line @next/next/no-img-element -- next/og solo admite <img> */}
         <img src={icon} alt="" width={110} height={110} style={{ marginBottom: 24 }} />
 
         {/* Nombre */}
@@ -94,12 +96,12 @@ export default async function Image() {
             textAlign: "center",
           }}
         >
-          Desarrollador de Software · Ingeniería en Sistemas, UAA
+          {t("Software Developer · Ingeniería en Sistemas, UAA", "Software Developer · Computer Systems Engineering, UAA")}
         </div>
 
         {/* Tags stack */}
         <div style={{ display: "flex", gap: 14, marginTop: 44 }}>
-          {["React", "Next.js", "Node.js", "Shopify", "AWS"].map((tag) => (
+          {["React", "Node.js", "Supabase", "PostgreSQL", "Shopify"].map((tag) => (
             <div
               key={tag}
               style={{

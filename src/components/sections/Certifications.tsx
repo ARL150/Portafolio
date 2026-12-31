@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import { Award, ExternalLink, Clock, Calendar } from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
-import { certifications } from "@/data/certifications";
+import { certGroups, certifications } from "@/data/certifications";
+import { useLang } from "@/lib/i18n";
 
 const colorMap = {
   orange: {
@@ -51,14 +52,22 @@ const cardVariant = {
 };
 
 export default function Certifications() {
+  const { t } = useLang();
   return (
-    <section id="certificaciones" aria-label="Certificaciones" className="px-6 py-24">
+    <section id="certificaciones" aria-label={t("Certificaciones y cursos", "Certifications and courses")} className="px-6 py-24">
       <div className="mx-auto max-w-4xl">
         <SectionTitle
-          title="Certificaciones"
-          subtitle="Formación oficial y programas de mentoría en tecnología"
+          title={t("Certificaciones", "Certifications")}
+          subtitle={t("Certificación profesional, formación académica y cursos técnicos", "Professional certification, academic training and technical courses")}
         />
 
+        <div className="space-y-12">
+        {certGroups.map((group) => {
+          const items = certifications.filter((c) => c.group === group.id);
+          return (
+        <div key={group.id}>
+        <h3 className="text-lg font-bold tracking-tight text-gray-900 dark:text-white">{t(group.label)}</h3>
+        <p className="mb-5 mt-1 text-sm text-gray-600 dark:text-gray-400">{t(group.note)}</p>
         <motion.div
           variants={container}
           initial="hidden"
@@ -66,7 +75,7 @@ export default function Certifications() {
           viewport={{ once: true, margin: "-60px" }}
           className="grid gap-6 sm:grid-cols-2"
         >
-          {certifications.map((cert) => {
+          {items.map((cert) => {
             const c = colorMap[cert.color];
             return (
               <motion.article
@@ -75,7 +84,7 @@ export default function Certifications() {
                 whileHover={{ y: -5 }}
                 transition={{ type: "spring", stiffness: 260 }}
                 className={`flex flex-col rounded-2xl border bg-white shadow-sm dark:bg-gray-800 overflow-hidden ${c.card}`}
-                aria-label={`Certificación: ${cert.title}`}
+                aria-label={cert.title}
               >
                 {/* Barra de color superior */}
                 <div className={`h-1.5 w-full bg-gradient-to-r ${c.accent}`} aria-hidden="true" />
@@ -87,15 +96,15 @@ export default function Certifications() {
                       <Award size={20} />
                     </span>
                     <div>
-                      <h3 className="font-semibold leading-snug text-gray-900 dark:text-white">
+                      <h4 className="font-semibold leading-snug text-gray-900 dark:text-white">
                         {cert.title}
-                      </h3>
+                      </h4>
                       <p className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">
                         {cert.issuer}
                       </p>
                       {cert.program && (
                         <p className="mt-0.5 text-xs text-gray-400 dark:text-gray-500 italic">
-                          {cert.program}
+                          {t(cert.program)}
                         </p>
                       )}
                     </div>
@@ -103,21 +112,25 @@ export default function Certifications() {
 
                   {/* Descripción */}
                   <p className="mb-4 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-                    {cert.description}
+                    {t(cert.description)}
                   </p>
 
                   {/* Meta info */}
                   <div className="flex flex-wrap items-center gap-3">
                     <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${c.badge}`}>
                       <Calendar size={11} aria-hidden="true" />
-                      {cert.date}
+                      {t(cert.date)}
                     </span>
 
                     {cert.hours && (
                       <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${c.badge}`}>
                         <Clock size={11} aria-hidden="true" />
-                        {cert.hours} horas
+                        {cert.hours} {t("horas", "hours")}
                       </span>
+                    )}
+
+                    {cert.credentialId && (
+                      <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${c.badge}`}>ID {cert.credentialId}</span>
                     )}
 
                     {cert.credentialUrl && (
@@ -125,13 +138,13 @@ export default function Certifications() {
                         href={cert.credentialUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Ver credencial verificada de ${cert.title}`}
+                        aria-label={`${t("Ver credencial de", "View credential for")} ${cert.title}`}
                         whileHover={{ x: 3 }}
                         transition={{ type: "spring", stiffness: 300 }}
                         className={`ml-auto inline-flex items-center gap-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-offset-2 rounded ${c.link}`}
                       >
                         <ExternalLink size={12} aria-hidden="true" />
-                        Ver credencial
+                        {t("Ver credencial", "View credential")}
                       </motion.a>
                     )}
                   </div>
@@ -140,6 +153,10 @@ export default function Certifications() {
             );
           })}
         </motion.div>
+        </div>
+          );
+        })}
+        </div>
       </div>
     </section>
   );

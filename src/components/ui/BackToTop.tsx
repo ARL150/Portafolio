@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import { useLang } from "@/lib/i18n";
 
 /** Botón de volver arriba con anillo de progreso de lectura. */
 export default function BackToTop() {
+  const { t } = useLang();
   const { scrollYProgress } = useScroll();
   const [visible, setVisible] = useState(false);
 
@@ -21,7 +23,7 @@ export default function BackToTop() {
       {visible && (
         <motion.a
           href="#inicio"
-          aria-label="Volver arriba"
+          aria-label={t("Volver arriba", "Back to top")}
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}

@@ -3,11 +3,14 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import SectionTitle from "@/components/ui/SectionTitle";
-import { technicalSkills, softSkills, languages } from "@/data/skills";
+import { languages, levels, moreSoftSkills, softSkills, technicalSkills } from "@/data/skills";
 import { projects } from "@/data/projects";
-import { workExperience, education } from "@/data/experience";
-import { certifications } from "@/data/certifications";
-import { phoneDisplay } from "@/lib/site";
+import { education, studyAreas, workExperience } from "@/data/experience";
+import { certGroups, certifications } from "@/data/certifications";
+import { engineeringAreas } from "@/data/engineering";
+import { githubUrl, phoneDisplay } from "@/lib/site";
+import { tx, type Text, type Translate } from "@/lib/lang";
+import { useLang } from "@/lib/i18n";
 
 type Tone = "plain" | "title" | "muted" | "ok" | "err" | "accent";
 type Line = { text: string; tone?: Tone };
@@ -24,84 +27,161 @@ const toneClass: Record<Tone, string> = {
 
 const email = "abrahamrobledo0402@gmail.com";
 
-const commands: Record<string, () => Line[]> = {
-  help: () => [
-    { text: "Comandos disponibles:", tone: "title" },
-    { text: "  about        quién soy" },
-    { text: "  skills       habilidades técnicas" },
-    { text: "  soft         habilidades blandas e idiomas" },
-    { text: "  projects     proyectos" },
-    { text: "  experience   experiencia laboral" },
-    { text: "  education    formación académica" },
-    { text: "  certs        certificaciones" },
-    { text: "  contact      cómo contactarme" },
-    { text: "  cv           descargar mi CV en PDF" },
-    { text: "  clear        limpiar la terminal" },
-    { text: "  (hay un comando secreto... pista: sudo)", tone: "muted" },
-  ],
-  about: () => [
-    { text: "Abraham Robledo", tone: "title" },
-    { text: "Egresado de Ingeniería en Sistemas Computacionales (UAA, diciembre 2026)." },
-    { text: "Dos años desarrollando software a medida para clientes en México:" },
-    { text: "sistemas web, automatización de procesos e integración de pagos." },
-    { text: "Busco: puesto de desarrollador en home office", tone: "accent" },
-    { text: "Promedio: 9.65", tone: "ok" },
-    { text: "EGEL-CENEVAL: Testimonio de Desempeño Sobresaliente", tone: "ok" },
-  ],
-  skills: () =>
-    technicalSkills.flatMap((c) => [
-      { text: c.category, tone: "title" as const },
-      { text: "  " + c.skills.join(" · ") },
-    ]),
-  soft: () => [
-    ...softSkills.flatMap((c) => [
-      { text: c.category, tone: "title" as const },
-      ...c.skills.map((s) => ({ text: "  ▸ " + s })),
-    ]),
-    { text: "Idiomas", tone: "title" },
-    ...languages.map((l) => ({ text: `  ▸ ${l.lang}: ${l.level}` })),
-  ],
-  projects: () =>
-    projects.flatMap((p) => [
-      { text: p.title + (p.client ? " — " + p.client : ""), tone: "title" as const },
-      { text: "  " + p.description },
-      ...(p.demo ? [{ text: "  url: " + p.demo, tone: "muted" as const }] : []),
-      { text: "  stack: " + p.stack.join(", "), tone: "accent" as const },
-    ]),
-  experience: () =>
-    workExperience.flatMap((e) => [
-      { text: `${e.title} @ ${e.organization}`, tone: "title" as const },
-      { text: `  ${e.period} · ${e.location}`, tone: "muted" as const },
-      ...(e.bullets ?? [e.description]).map((b) => ({ text: "  ▸ " + b })),
-    ]),
-  education: () =>
-    education.flatMap((e) => [
-      { text: `${e.title} — ${e.organization}`, tone: "title" as const },
-      { text: `  ${e.period}`, tone: "muted" as const },
-    ]),
-  certs: () => certifications.map((c) => ({ text: "[OK] " + c.title, tone: "ok" as const })),
-  contact: () => [
-    { text: "Hablemos:", tone: "title" },
-    { text: "  teléfono  " + phoneDisplay + " (también WhatsApp)" },
-    { text: "  correo    " + email },
-    { text: "  github    github.com/ARL150" },
-    { text: "  linkedin  linkedin.com/in/abraham-robledo-82a750271" },
-  ],
+type Command = { help: Text; run: (t: Translate) => Line[] };
+
+const commands: Record<string, Command> = {
+  about: {
+    help: tx("quién soy", "who I am"),
+    run: (t) => [
+      { text: "Abraham Robledo", tone: "title" },
+      { text: "Software Developer | Full Stack Developer" },
+      { text: t("Desarrollo sistemas empresariales, tiendas en línea e integraciones para clientes reales.", "I build business systems, online stores and integrations for real clients.") },
+      { text: t("Busco: puesto de desarrollador en home office", "Looking for: a remote developer position"), tone: "accent" },
+      { text: t("Promedio: 9.65 / 10", "GPA: 9.65 / 10"), tone: "ok" },
+      { text: t("EGEL-CENEVAL: Desempeño Sobresaliente", "EGEL-CENEVAL: Outstanding Performance"), tone: "ok" },
+    ],
+  },
+  projects: {
+    help: tx("proyectos", "projects"),
+    run: (t) =>
+      projects.flatMap((p) => [
+        { text: t(p.title) + (p.client ? " — " + t(p.client) : ""), tone: "title" as const },
+        { text: "  " + t(p.description) },
+        ...(p.demo ? [{ text: "  url: " + p.demo, tone: "muted" as const }] : []),
+        { text: "  stack: " + p.stack.join(", "), tone: "accent" as const },
+      ]),
+  },
+  skills: {
+    help: tx("tecnologías por categoría", "technologies by category"),
+    run: (t) =>
+      technicalSkills.flatMap((c) => [
+        { text: t(c.category), tone: "title" as const },
+        { text: "  " + c.skills.map((s) => t(s.name)).join(" · ") },
+      ]),
+  },
+  stack: {
+    help: tx("tecnologías por nivel de experiencia", "technologies by experience level"),
+    run: (t) =>
+      levels.flatMap((l) => [
+        { text: `${t(l.label)} — ${t(l.hint)}`, tone: "title" as const },
+        { text: "  " + technicalSkills.flatMap((c) => c.skills.filter((s) => s.level === l.id).map((s) => t(s.name))).join(" · ") },
+      ]),
+  },
+  cloud: {
+    help: tx("nube, hosting y despliegue", "cloud, hosting and deployment"),
+    run: (t) => [
+      ...technicalSkills
+        .filter((c) => c.icon === "cloud" || c.icon === "devops")
+        .flatMap((c) => [{ text: t(c.category), tone: "title" as const }, { text: "  " + c.skills.map((s) => t(s.name)).join(" · ") }]),
+      { text: t("Formación", "Training"), tone: "title" },
+      ...certifications.filter((c) => c.group !== "professional").map((c) => ({ text: `  ▸ ${c.title} (${t(c.date)})` })),
+    ],
+  },
+  engineering: {
+    help: tx("bases de ingeniería de software", "software engineering foundations"),
+    run: (t) =>
+      engineeringAreas.flatMap((a) => [
+        { text: t(a.title), tone: "title" as const },
+        { text: "  " + a.topics.map((x) => t(x)).join(" · ") },
+        { text: "  " + t(a.proof), tone: "muted" as const },
+      ]),
+  },
+  softnext: {
+    help: tx("mi iniciativa de desarrollo", "my development venture"),
+    run: (t) => [
+      { text: "Softnext", tone: "title" },
+      { text: t("Fundador y desarrollador. Software a la medida para negocios:", "Founder and developer. Custom software for businesses:") },
+      { text: t("sistemas administrativos, e-commerce, integraciones, automatización y nube.", "administrative systems, e-commerce, integrations, automation and cloud.") },
+      { text: "https://www.softnext.tech", tone: "accent" },
+    ],
+  },
+  experience: {
+    help: tx("experiencia laboral", "work experience"),
+    run: (t) =>
+      workExperience.flatMap((e) => [
+        { text: `${t(e.title)} @ ${t(e.organization)}`, tone: "title" as const },
+        { text: `  ${t(e.period)} · ${t(e.location)}`, tone: "muted" as const },
+        ...e.bullets.map((b) => ({ text: "  ▸ " + t(b) })),
+      ]),
+  },
+  education: {
+    help: tx("formación académica", "education"),
+    run: (t) => [
+      ...education.flatMap((e) => [
+        { text: `${t(e.title)} — ${t(e.organization)}`, tone: "title" as const },
+        { text: `  ${t(e.period)}`, tone: "muted" as const },
+        ...e.bullets.map((b) => ({ text: "  ▸ " + t(b) })),
+      ]),
+      { text: t("Áreas de formación", "Areas of study"), tone: "title" },
+      { text: "  " + studyAreas.map((a) => t(a)).join(" · ") },
+    ],
+  },
+  certifications: {
+    help: tx("certificaciones y cursos", "certifications and courses"),
+    run: (t) =>
+      certGroups.flatMap((g) => [
+        { text: t(g.label), tone: "title" as const },
+        ...certifications.filter((c) => c.group === g.id).map((c) => ({ text: `  [OK] ${c.title} · ${c.issuer} · ${t(c.date)}`, tone: "ok" as const })),
+      ]),
+  },
+  soft: {
+    help: tx("habilidades blandas e idiomas", "soft skills and languages"),
+    run: (t) => [
+      ...softSkills.flatMap((s) => [
+        { text: t(s.title), tone: "title" as const },
+        { text: "  " + t(s.text) },
+        { text: "  ▸ " + t(s.proof), tone: "ok" as const },
+      ]),
+      { text: t("También", "Also"), tone: "title" },
+      { text: "  " + moreSoftSkills.map((s) => t(s)).join(" · ") },
+      { text: t("Idiomas", "Languages"), tone: "title" },
+      ...languages.map((l) => ({ text: `  ▸ ${t(l.lang)}: ${t(l.level)}` })),
+    ],
+  },
+  contact: {
+    help: tx("cómo contactarme", "how to reach me"),
+    run: (t) => [
+      { text: t("Hablemos:", "Let's talk:"), tone: "title" },
+      { text: `  ${t("teléfono", "phone").padEnd(10)}${phoneDisplay} ${t("(también WhatsApp)", "(also WhatsApp)")}` },
+      { text: `  ${t("correo", "email").padEnd(10)}${email}` },
+      { text: "  github    github.com/ARL150" },
+      { text: "  linkedin  linkedin.com/in/abraham-robledo-82a750271" },
+    ],
+  },
+  github: {
+    help: tx("mi código", "my code"),
+    run: (t) => [
+      { text: githubUrl, tone: "accent" },
+      ...projects.filter((p) => p.github).map((p) => ({ text: `  ▸ ${t(p.title)}: ${p.github}` })),
+    ],
+  },
 };
 
-const chips = ["help", "about", "skills", "projects", "experience", "certs", "contact", "cv"];
+/** Nombres cortos que ya funcionaban. */
+const aliases: Record<string, string> = { certs: "certifications" };
 
-const welcome: Entry = {
+const helpLines = (t: Translate): Line[] => [
+  { text: t("Comandos disponibles:", "Available commands:"), tone: "title" },
+  ...Object.entries(commands).map(([name, c]) => ({ text: `  ${name.padEnd(16)}${t(c.help)}` })),
+  { text: `  ${"cv".padEnd(16)}${t("descargar mi CV en PDF", "download my résumé (PDF in Spanish)")}` },
+  { text: `  ${"clear".padEnd(16)}${t("limpiar la terminal", "clear the terminal")}` },
+  { text: t("  (hay un comando secreto... pista: sudo)", "  (there is a secret command... hint: sudo)"), tone: "muted" },
+];
+
+const chips = ["help", "about", "projects", "stack", "cloud", "engineering", "softnext", "experience", "education", "certifications", "contact", "cv"];
+
+const welcome = (t: Translate): Entry => ({
   id: 0,
   cmd: "",
   lines: [
-    { text: "Bienvenido a mi CV interactivo", tone: "title" },
-    { text: "Escribe un comando (prueba 'help') o toca uno de los botones de abajo.", tone: "muted" },
+    { text: t("Bienvenido a mi CV interactivo", "Welcome to my interactive résumé"), tone: "title" },
+    { text: t("Escribe un comando (prueba 'help') o toca uno de los botones de abajo.", "Type a command (try 'help') or tap one of the buttons below."), tone: "muted" },
   ],
-};
+});
 
 export default function InteractiveCV() {
-  const [entries, setEntries] = useState<Entry[]>([welcome]);
+  const { t } = useLang();
+  const [entries, setEntries] = useState<Entry[]>(() => [welcome(t)]);
   const [value, setValue] = useState("");
   const [past, setPast] = useState<string[]>([]);
   const [cursor, setCursor] = useState(-1);
@@ -116,9 +196,10 @@ export default function InteractiveCV() {
     });
 
   const run = (raw: string) => {
-    const cmd = raw.trim().toLowerCase();
-    if (!cmd) return;
-    setPast((p) => [...p, cmd]);
+    const typed = raw.trim().toLowerCase();
+    if (!typed) return;
+    const cmd = Object.hasOwn(aliases, typed) ? aliases[typed] : typed;
+    setPast((p) => [...p, typed]);
     setCursor(-1);
 
     if (cmd === "clear") {
@@ -132,24 +213,26 @@ export default function InteractiveCV() {
       a.href = "/cv.pdf";
       a.download = "CV-Abraham-Robledo.pdf";
       a.click();
-      lines = [{ text: "Descargando cv.pdf ... [OK]", tone: "ok" }];
+      lines = [{ text: t("Descargando cv.pdf ... [OK]", "Downloading cv.pdf ... [OK]"), tone: "ok" }];
     } else if (cmd === "sudo hire-me" || cmd === "sudo hire me") {
       lines = [
-        { text: "[sudo] verificando credenciales de reclutador...", tone: "muted" },
-        { text: "[OK] Permiso concedido", tone: "ok" },
-        { text: "Abraham Robledo fue añadido a tu equipo con éxito", tone: "accent" },
-        { text: "Siguiente paso: escribe 'contact' y hablemos." },
+        { text: t("[sudo] verificando credenciales de reclutador...", "[sudo] checking recruiter credentials..."), tone: "muted" },
+        { text: t("[OK] Permiso concedido", "[OK] Permission granted"), tone: "ok" },
+        { text: t("Abraham Robledo fue añadido a tu equipo con éxito", "Abraham Robledo was successfully added to your team"), tone: "accent" },
+        { text: t("Siguiente paso: escribe 'contact' y hablemos.", "Next step: type 'contact' and let's talk.") },
       ];
     } else if (cmd.startsWith("sudo")) {
-      lines = [{ text: "Casi... prueba con: sudo hire-me", tone: "accent" }];
+      lines = [{ text: t("Casi... prueba con: sudo hire-me", "Almost... try: sudo hire-me"), tone: "accent" }];
     } else if (cmd === "ls") {
-      lines = [{ text: Object.keys(commands).concat("cv").join("   ") }];
+      lines = [{ text: ["help", ...Object.keys(commands), "cv", "clear"].join("   ") }];
     } else if (cmd === "whoami") {
-      lines = [{ text: "un recién egresado de ingeniería que quiere trabajar contigo", tone: "accent" }];
-    } else if (commands[cmd]) {
-      lines = commands[cmd]();
+      lines = [{ text: t("un recién egresado de ingeniería que quiere trabajar contigo", "a recent engineering graduate who wants to work with you"), tone: "accent" }];
+    } else if (cmd === "help") {
+      lines = helpLines(t);
+    } else if (Object.hasOwn(commands, cmd)) {
+      lines = commands[cmd].run(t);
     } else {
-      lines = [{ text: `comando no encontrado: ${cmd}. Escribe 'help'.`, tone: "err" }];
+      lines = [{ text: t(`comando no encontrado: ${typed}. Escribe 'help'.`, `command not found: ${typed}. Type 'help'.`), tone: "err" }];
     }
 
     setEntries((e) => [...e, { id: nextId.current++, cmd: raw.trim(), lines }]);
@@ -176,11 +259,11 @@ export default function InteractiveCV() {
   };
 
   return (
-    <section id="cv-interactivo" aria-label="CV interactivo" className="px-6 py-24">
+    <section id="cv-interactivo" aria-label={t("CV interactivo", "Interactive résumé")} className="px-6 py-24">
       <div className="mx-auto max-w-4xl">
         <SectionTitle
-          title="Explora mi CV"
-          subtitle="Escríbele a la terminal como si fuera mi currículum"
+          title={t("Explora mi CV", "Explore my résumé")}
+          subtitle={t("Escríbele a la terminal como si fuera mi currículum", "Talk to the terminal as if it were my résumé")}
         />
 
         <motion.div
@@ -231,7 +314,7 @@ export default function InteractiveCV() {
             }}
             className="flex items-center gap-2 border-t border-white/10 px-5 py-3 font-mono text-sm"
           >
-            <label htmlFor="cv-input" className="sr-only">Escribe un comando</label>
+            <label htmlFor="cv-input" className="sr-only">{t("Escribe un comando", "Type a command")}</label>
             <span className="text-green-400" aria-hidden="true">$</span>
             <input
               id="cv-input"
@@ -242,7 +325,7 @@ export default function InteractiveCV() {
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
-              placeholder="escribe 'help'..."
+              placeholder={t("escribe 'help'...", "type 'help'...")}
               className="min-w-0 flex-1 bg-transparent text-white placeholder-gray-600 caret-green-400 outline-none"
             />
           </form>

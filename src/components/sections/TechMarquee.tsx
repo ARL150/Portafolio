@@ -1,6 +1,8 @@
-import { techRows, type Tech } from "@/data/tech";
+"use client";
 
-const iconId = (name: string) => `tech-${name.toLowerCase().replace(/[^a-z0-9]/g, "-")}`;
+import TechLogo, { techIconId } from "@/components/ui/TechLogo";
+import { techRows, type Tech } from "@/data/tech";
+import { useLang } from "@/lib/i18n";
 
 function Row({ items, reverse }: { items: Tech[]; reverse?: boolean }) {
   return (
@@ -19,14 +21,7 @@ function Row({ items, reverse }: { items: Tech[]; reverse?: boolean }) {
               className="tech-card flex items-center gap-3.5 whitespace-nowrap rounded-2xl border border-gray-200 bg-white py-3 pl-3 pr-6 dark:border-white/10 dark:bg-gray-900"
             >
               <span className="tech-icon flex h-12 w-12 items-center justify-center rounded-xl">
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  className="h-7 w-7 fill-current text-gray-900 dark:text-white"
-                  style={{ color: t.color }}
-                >
-                  <use href={`#${iconId(t.name)}`} />
-                </svg>
+                <TechLogo name={t.name} className="h-7 w-7 text-gray-900 dark:text-white" />
               </span>
               <span className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">{t.name}</span>
             </li>
@@ -38,13 +33,14 @@ function Row({ items, reverse }: { items: Tech[]; reverse?: boolean }) {
 }
 
 export default function TechMarquee() {
+  const { t } = useLang();
   return (
-    <section aria-label="Tecnologías con las que trabajo" className="py-12">
+    <section aria-label={t("Tecnologías con las que trabajo", "Technologies I work with")} className="py-12">
       {/* Cada trazo se define una sola vez y las copias lo reutilizan */}
       <svg aria-hidden="true" className="absolute h-0 w-0">
-        {techRows.flat().map((t) => (
-          <symbol key={t.name} id={iconId(t.name)} viewBox="0 0 24 24">
-            <path d={t.path} />
+        {techRows.flat().map((tech) => (
+          <symbol key={tech.name} id={techIconId(tech.name)} viewBox="0 0 24 24">
+            <path d={tech.path} />
           </symbol>
         ))}
       </svg>

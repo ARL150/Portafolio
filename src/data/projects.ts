@@ -1,16 +1,30 @@
+import { tx, type Text } from "@/lib/lang";
+
 export type ProjectCategory = "tienda" | "web" | "propio";
 
+/** Caso completo: se abre desde la tarjeta con "Ver caso completo". */
+export interface CaseStudy {
+  problem: Text;
+  built: Text;
+  features: Text[];
+  result: Text;
+}
+
 export interface Project {
-  title: string;
-  description: string;
+  id: string;
+  title: Text;
+  description: Text;
   stack: string[];
   category: ProjectCategory;
+  study: CaseStudy;
   github?: string;
   demo?: string;
   /** Cliente recién entregado: muestra la etiqueta "Nuevo". */
   isNew?: boolean;
+  /** Sistema de operación interna, no un sitio informativo. */
+  enterprise?: boolean;
   /** Cliente o negocio para el que se hizo (proyectos reales). */
-  client?: string;
+  client?: Text;
   /** Captura del sitio en /public. */
   image?: string;
   /** "live": sitio publicado. "soon": publicado en modo pre-lanzamiento. */
@@ -19,99 +33,268 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "notaria-sistema",
+    title: tx("Sistema de gestión notarial", "Notary management system"),
+    client: "Notaría Pública No. 32 · Aguascalientes",
+    enterprise: true,
+    description: tx(
+      "Plataforma interna que lleva la operación diaria de una notaría: escrituras, trámites, expedientes, agenda y contabilidad, con permisos distintos para cada puesto.",
+      "Internal platform that runs a notary office day to day: deeds, filings, case files, scheduling and accounting, with different permissions for each role."
+    ),
+    stack: ["Astro", "JavaScript", "Supabase", "PostgreSQL", "Vercel"],
+    category: "web",
+    demo: "https://sistema.notaria32ags.com.mx/",
+    image: "/images/projects/notaria32-sistema.webp",
+    status: "live",
+    study: {
+      problem: tx(
+        "El control de escrituras y trámites se llevaba en papel, así que era difícil saber en qué etapa iba cada asunto y quién lo tenía.",
+        "Deeds and filings were tracked on paper, which made it hard to know the stage of each matter and who was handling it."
+      ),
+      built: tx(
+        "La aplicación web completa: modelo de datos en PostgreSQL, reglas de acceso, interfaz y despliegue. También migré la información de la versión de escritorio anterior.",
+        "The whole web application: PostgreSQL data model, access rules, interface and deployment. I also migrated the data from the earlier desktop version."
+      ),
+      features: [
+        tx("Captura, consulta y seguimiento de escrituras", "Deed registration, search and tracking"),
+        tx("Ingresos, rechazos y salidas del Registro Público", "Public Registry submissions, rejections and releases"),
+        tx("Expedientes y agenda de citas de firma", "Case files and signing appointments"),
+        tx("Recibos, gastos, nóminas y presupuestos en PDF", "Receipts, expenses, payroll and PDF quotes"),
+        tx("Roles por usuario aplicados en la base de datos", "User roles enforced in the database"),
+        tx("Bitácora de cambios y respaldos", "Change log and backups"),
+      ],
+      result: tx(
+        "En uso por el personal de la notaría. Sustituyó el control en papel por un flujo digital con historial.",
+        "In use by the notary staff. It replaced paper tracking with a digital workflow that keeps a history."
+      ),
+    },
+  },
+  {
+    id: "aco",
+    title: "ACO Consultores",
+    client: tx("Consultoría empresarial · Xalapa, Veracruz", "Business consulting · Xalapa, Veracruz"),
+    description: tx(
+      "Plataforma corporativa bilingüe de una firma de consultoría: servicios, metodología por etapas y solicitud de asesoría, instalable como app.",
+      "Bilingual corporate platform for a consulting firm: services, step-by-step methodology and consultation requests, installable as an app."
+    ),
+    stack: ["Astro", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    category: "web",
+    demo: "https://www.acoconsultor.com.mx/",
+    image: "/images/projects/aco.webp",
+    status: "live",
+    isNew: true,
+    study: {
+      problem: tx(
+        "La firma necesitaba explicar servicios especializados con claridad y recibir solicitudes de asesoría en español y en inglés.",
+        "The firm needed to explain specialized services clearly and receive consultation requests in Spanish and English."
+      ),
+      built: tx(
+        "El sitio completo, desde la estructura de contenido hasta la función de servidor que valida las solicitudes.",
+        "The entire site, from the content structure to the server function that validates requests."
+      ),
+      features: [
+        tx("Versión en español y en inglés con selector de idioma", "Spanish and English versions with a language switcher"),
+        tx("Solicitud de asesoría validada también en el servidor", "Consultation requests validated on the server as well"),
+        tx("Instalable como aplicación (PWA)", "Installable as an app (PWA)"),
+        tx("Panel de accesibilidad: texto, contraste y animaciones", "Accessibility panel: text, contrast and motion"),
+        tx("SEO local y mapa de ubicación", "Local SEO and location map"),
+      ],
+      result: tx("Publicado en su propio dominio y atendiendo solicitudes por WhatsApp.", "Live on its own domain, with requests handled through WhatsApp."),
+    },
+  },
+  {
+    id: "marie",
     title: "MARIE Clothing",
-    client: "Tienda de ropa de marca · Aguascalientes",
-    description:
-      "Tienda en línea de ropa y bolsas de marca originales para mujer y hombre. Identidad en vino y dorado, catálogo por categorías con vista rápida, envíos a todo México, entrega local y atención por WhatsApp.",
+    client: tx("Tienda de ropa de marca · Aguascalientes", "Brand-name clothing store · Aguascalientes"),
+    description: tx(
+      "Tienda en línea de ropa y bolsas de marca originales para mujer y hombre, con identidad en vino y dorado y envíos a todo México.",
+      "Online store for original brand-name clothing and bags for women and men, with a burgundy and gold identity and shipping across Mexico."
+    ),
     stack: ["Shopify", "Liquid", "JavaScript", "CSS"],
     category: "tienda",
     demo: "https://marie.com.mx/",
     image: "/images/projects/marie.webp",
     status: "live",
     isNew: true,
+    study: {
+      problem: tx("La marca necesitaba un canal propio para mostrar su catálogo y vender fuera de su ciudad.", "The brand needed its own channel to show its catalog and sell beyond its city."),
+      built: tx("La tienda en Shopify con un diseño a la medida de la marca y la organización del catálogo.", "The Shopify store with a design tailored to the brand, plus the catalog structure."),
+      features: [
+        tx("Catálogo por categorías con vista rápida", "Catalog by category with quick view"),
+        tx("Envíos nacionales y entrega local", "Nationwide shipping and local delivery"),
+        tx("Atención por WhatsApp", "WhatsApp support"),
+        tx("Diseño pensado primero para celular", "Mobile-first design"),
+      ],
+      result: tx("Tienda en producción con su propio dominio.", "Store in production on its own domain."),
+    },
   },
   {
-    title: "ACO Consultores",
-    client: "Consultoría empresarial · Xalapa, Veracruz",
-    description:
-      "Sitio de una firma de consultoría empresarial: servicios, metodología por etapas y solicitud de asesoría. Bilingüe español e inglés, instalable como app, con panel de accesibilidad y SEO local.",
-    stack: ["Astro", "Tailwind CSS", "JavaScript", "Vercel"],
-    category: "web",
-    demo: "https://www.acoconsultor.com.mx/",
-    image: "/images/projects/aco.webp",
-    status: "live",
-    isNew: true,
-  },
-  {
-    title: "Sistema de control de escrituras",
-    client: "Notaría Pública No. 32 · Aguascalientes",
-    description:
-      "Sistema interno a la medida para el control de escrituras, trámites y registro de la notaría. Acceso exclusivo para el personal con usuarios administrados, conexión cifrada y modo claro/oscuro. Sustituyó el control en papel por un flujo digital con historial de cambios.",
-    stack: ["Astro", "TypeScript", "Supabase", "PostgreSQL"],
-    category: "web",
-    demo: "https://sistema.notaria32ags.com.mx/",
-    image: "/images/projects/notaria32-sistema.webp",
-    status: "live",
-  },
-  {
-    title: "Sitio web institucional",
-    client: "Notaría Pública No. 32 · Aguascalientes",
-    description:
-      "Sitio oficial de una notaría con más de 20 años en Aguascalientes: catálogo de servicios notariales, sección de nosotros, blog, contacto directo por WhatsApp y diseño responsivo.",
-    stack: ["Angular", "TypeScript", "CSS"],
-    category: "web",
-    demo: "https://notaria32ags.com.mx/home",
-    github: "https://github.com/ARL150/Notaria-32",
-    image: "/images/projects/notaria32-sitio.webp",
-    status: "live",
-  },
-  {
+    id: "new-project",
     title: "New Project Store",
-    client: "Tienda de moda urbana · Aguascalientes",
-    description:
-      "Tienda en línea de gorras, ropa, skin care y suplementos con envíos a todo México. Tema personalizado, catálogo por colecciones, pagos con tarjeta y Apple Pay, popup de suscripción con cupón de bienvenida y atención por WhatsApp.",
+    client: tx("Tienda de moda urbana · Aguascalientes", "Streetwear store · Aguascalientes"),
+    description: tx(
+      "Tienda en línea de gorras, ropa, skin care y suplementos con envíos a todo México y pagos con tarjeta y Apple Pay.",
+      "Online store for caps, clothing, skin care and supplements, with shipping across Mexico and card and Apple Pay payments."
+    ),
     stack: ["Shopify", "Liquid", "JavaScript", "CSS"],
     category: "tienda",
     demo: "https://newprojectstore.com.mx/",
     image: "/images/projects/newprojectstore.webp",
     status: "live",
+    study: {
+      problem: tx("Vender varias líneas de producto muy distintas en una sola tienda sin que el cliente se pierda.", "Selling several very different product lines in one store without confusing the customer."),
+      built: tx("Un tema de Shopify personalizado, las colecciones y la configuración de pagos.", "A customized Shopify theme, the collections and the payment setup."),
+      features: [
+        tx("Catálogo por colecciones", "Catalog organized by collections"),
+        tx("Pagos con tarjeta y Apple Pay", "Card and Apple Pay payments"),
+        tx("Suscripción con cupón de bienvenida", "Sign-up with a welcome coupon"),
+        tx("Atención por WhatsApp", "WhatsApp support"),
+      ],
+      result: tx("Tienda en producción con envíos a todo el país.", "Store in production, shipping nationwide."),
+    },
   },
   {
-    title: "Valenne Jewelry",
-    client: "Joyería · Xalapa, Veracruz",
-    description:
-      "Tienda en línea de joyería femenina con envíos a todo México. Identidad visual elegante en tonos dorados, catálogo por categorías (anillos, collares, aretes y pulseras), pago seguro y atención directa por WhatsApp.",
+    id: "valenne",
+    title: "VALENNE Jewelry",
+    client: tx("Joyería · Xalapa, Veracruz", "Jewelry · Xalapa, Veracruz"),
+    description: tx(
+      "Tienda en línea de joyería femenina con envíos a todo México e identidad visual elegante en tonos dorados.",
+      "Online women's jewelry store with shipping across Mexico and an elegant visual identity in gold tones."
+    ),
     stack: ["Shopify", "Liquid", "JavaScript", "CSS"],
     category: "tienda",
     demo: "https://valenne.com.mx/",
     image: "/images/projects/valenne.webp",
     status: "live",
+    study: {
+      problem: tx("La joyería necesitaba una tienda que transmitiera confianza y dejara ver el detalle de cada pieza.", "The jeweler needed a store that builds trust and shows the detail of each piece."),
+      built: tx("La tienda en Shopify, su identidad visual en línea y la estructura del catálogo.", "The Shopify store, its online visual identity and the catalog structure."),
+      features: [
+        tx("Categorías de anillos, collares, aretes y pulseras", "Categories for rings, necklaces, earrings and bracelets"),
+        tx("Pago seguro en línea", "Secure online checkout"),
+        tx("Atención directa por WhatsApp", "Direct WhatsApp support"),
+      ],
+      result: tx("Tienda en producción con su propio dominio.", "Store in production on its own domain."),
+    },
   },
   {
+    id: "padrinos",
+    title: "Padrinos Barber Shop",
+    client: tx("Barbería · Aguascalientes", "Barbershop · Aguascalientes"),
+    description: tx(
+      "Sitio con solicitud de citas para una barbería: el cliente elige servicio, barbero y horario, y la solicitud llega lista por WhatsApp.",
+      "Website with appointment requests for a barbershop: customers pick a service, barber and time, and the request arrives ready on WhatsApp."
+    ),
+    stack: ["Astro", "TypeScript", "Tailwind CSS", "Vercel"],
+    category: "web",
+    demo: "https://www.padrinosbarbershop.com.mx/",
+    image: "/images/projects/padrinos.webp",
+    status: "live",
+    isNew: true,
+    study: {
+      problem: tx("Pedir una cita por mensaje tomaba varias idas y vueltas para definir servicio, barbero y horario.", "Booking by message took several back-and-forths to settle the service, barber and time."),
+      built: tx("El sitio y un flujo de solicitud de citas que se abre desde cualquier parte de la página.", "The website and a booking request flow that opens from anywhere on the page."),
+      features: [
+        tx("Solicitud de cita con servicio, barbero, día y hora", "Appointment request with service, barber, day and time"),
+        tx("Horarios, descansos y días festivos configurables", "Configurable hours, breaks and holidays"),
+        tx("Mensaje de WhatsApp con todos los datos", "WhatsApp message with all the details"),
+        tx("Galería, chatbot e instalación como app", "Gallery, chatbot and app install"),
+      ],
+      result: tx("En producción. El equipo confirma cada cita por WhatsApp.", "In production. The team confirms each appointment through WhatsApp."),
+    },
+  },
+  {
+    id: "notaria-sitio",
+    title: tx("Sitio web institucional", "Institutional website"),
+    client: "Notaría Pública No. 32 · Aguascalientes",
+    description: tx(
+      "Sitio oficial de una notaría con más de 20 años en Aguascalientes: servicios notariales, sección de nosotros, blog y contacto por WhatsApp.",
+      "Official website of a notary office with more than 20 years in Aguascalientes: notary services, about section, blog and WhatsApp contact."
+    ),
+    stack: ["Angular", "TypeScript", "CSS"],
+    category: "web",
+    demo: "https://notaria32ags.com.mx/",
+    github: "https://github.com/ARL150/Notaria-32",
+    image: "/images/projects/notaria32-sitio.webp",
+    status: "live",
+    study: {
+      problem: tx("La notaría necesitaba informar sus servicios y facilitar el primer contacto.", "The notary office needed to present its services and make first contact easier."),
+      built: tx("El sitio en Angular con sus secciones y diseño responsivo.", "The Angular website, its sections and responsive design."),
+      features: [tx("Catálogo de servicios notariales", "Notary services catalog"), "Blog", tx("Contacto directo por WhatsApp", "Direct WhatsApp contact")],
+      result: tx("Publicado como sitio oficial de la notaría.", "Live as the notary's official website."),
+    },
+  },
+  {
+    id: "softnext",
     title: "Softnext",
-    description:
-      "Mi propio estudio de desarrollo: sistemas web, paneles administrativos, automatización de procesos e integraciones a la medida para negocios. Desde aquí desarrollé los proyectos para Notaría 32, New Project Store, Valenne, MARIE y ACO Consultores.",
-    stack: ["React", "Next.js", "Node.js", "TypeScript", "PostgreSQL", "AWS"],
+    client: tx("Mi estudio de desarrollo · Fundador", "My development studio · Founder"),
+    description: tx(
+      "Mi iniciativa de desarrollo: sistemas web, paneles administrativos, automatización e integraciones a la medida para negocios.",
+      "My development venture: web systems, admin panels, automation and custom integrations for businesses."
+    ),
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
     category: "propio",
-    client: "Mi estudio de desarrollo · Fundador",
     demo: "https://www.softnext.tech/",
     image: "/images/projects/softnext.webp",
     status: "live",
+    study: {
+      problem: tx("Muchos negocios trabajan con hojas de cálculo, papel o programas que no se adaptan a su forma de operar.", "Many businesses rely on spreadsheets, paper or software that doesn't fit how they work."),
+      built: tx("La marca, el sitio y la forma de trabajo: descubrimiento, diseño, desarrollo, pruebas, entrega y soporte.", "The brand, the website and the process: discovery, design, development, testing, delivery and support."),
+      features: [
+        tx("Catálogo de servicios con su proceso", "Service catalog with its process"),
+        tx("Casos de clientes reales", "Real client case studies"),
+        tx("Asistente con respuestas automáticas", "Assistant with automatic answers"),
+      ],
+      result: tx("Desde aquí desarrollé los proyectos de clientes de este portafolio.", "The client projects in this portfolio were built from here."),
+    },
   },
   {
+    id: "novapos",
     title: "NovaPOS",
-    description:
-      "Proyecto de bases de datos distribuidas: simula una cadena de tiendas con 10 sucursales en 3 nodos primarios más un nodo de recuperación global, replicación automática y control de acceso por roles.",
+    client: tx("Proyecto académico · UAA 2026", "Academic project · UAA 2026"),
+    enterprise: true,
+    description: tx(
+      "Punto de venta distribuido que simula una cadena de tiendas con 10 sucursales y 4 nodos de MongoDB con replicación automática.",
+      "Distributed point of sale that simulates a chain of 10 stores running on 4 MongoDB nodes with automatic replication."
+    ),
     stack: ["FastAPI", "Python", "React", "TypeScript", "MongoDB", "Docker"],
     category: "propio",
     github: "https://github.com/ARL150/NovaPOS",
+    study: {
+      problem: tx("Una cadena de tiendas debe seguir vendiendo aunque falle uno de sus servidores.", "A store chain has to keep selling even when one of its servers fails."),
+      built: tx("El sistema de ventas sobre una base de datos distribuida: 3 nodos primarios y uno de recuperación global.", "The sales system on top of a distributed database: 3 primary nodes and one for global recovery."),
+      features: [
+        tx("Fragmentación de datos por sucursal", "Data fragmentation by store"),
+        tx("Replicación automática y operación desde respaldos", "Automatic replication and failover to backups"),
+        tx("Ventas con descuento de inventario", "Sales with inventory updates"),
+        tx("Reportes de ventas e inventario bajo", "Sales and low-stock reports"),
+        tx("Acceso por roles: administrador, supervisor, gerente y cajero", "Role-based access: admin, supervisor, manager and cashier"),
+      ],
+      result: tx("Proyecto final de Bases de Datos Distribuidas, con el código publicado en GitHub.", "Final project for Distributed Databases, with the code published on GitHub."),
+    },
   },
   {
-    title: "Plataforma de gestión para tienda en línea",
-    description:
-      "Catálogo de productos, control de inventario y panel de administración de pedidos para un negocio del sector comercial. Integración de pagos con Stripe y optimización SEO con Google Search Console.",
+    id: "gestion-tienda",
+    title: tx("Plataforma de gestión para tienda en línea", "Online store management platform"),
+    client: tx("Negocio del sector comercial", "Retail business"),
+    enterprise: true,
+    description: tx(
+      "Catálogo de productos, control de inventario y panel de pedidos para un negocio del sector comercial, con pagos en línea.",
+      "Product catalog, inventory control and order dashboard for a retail business, with online payments."
+    ),
     stack: ["React", "Node.js", "Firebase", "Stripe"],
     category: "tienda",
+    study: {
+      problem: tx("El negocio necesitaba manejar productos, existencias y pedidos en un solo lugar.", "The business needed to manage products, stock and orders in one place."),
+      built: tx("El catálogo, el control de inventario y el panel de administración de pedidos.", "The catalog, the inventory control and the order management dashboard."),
+      features: [
+        tx("Catálogo e inventario", "Catalog and inventory"),
+        tx("Administración de pedidos", "Order management"),
+        tx("Pagos en línea con Stripe", "Online payments with Stripe"),
+        tx("Catálogo optimizado con Google Search Console", "Catalog optimized with Google Search Console"),
+      ],
+      result: tx("Centralizó catálogo, existencias y pedidos en un panel.", "Brought catalog, stock and orders together in one dashboard."),
+    },
   },
 ];
 
@@ -122,5 +305,5 @@ export const liveCount = live.length;
 
 /** Clientes distintos con al menos un proyecto publicado (sin contar los propios). */
 export const clientCount = new Set(
-  live.filter((p) => p.category !== "propio").map((p) => p.client)
+  live.filter((p) => p.category !== "propio").map((p) => (typeof p.client === "string" ? p.client : p.client?.es))
 ).size;

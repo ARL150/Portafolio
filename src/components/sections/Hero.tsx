@@ -7,6 +7,8 @@ import Button from "@/components/ui/Button";
 import Typewriter from "@/components/ui/Typewriter";
 import StatusBadge from "@/components/ui/StatusBadge";
 import Magnetic from "@/components/ui/Magnetic";
+import { tx } from "@/lib/lang";
+import { useLang } from "@/lib/i18n";
 
 const container = {
   hidden: {},
@@ -22,8 +24,14 @@ const item = {
 const socialLinks = [
   { href: "https://github.com/ARL150",                        label: "GitHub",             icon: <GitHubIcon size={20} /> },
   { href: "https://linkedin.com/in/abraham-robledo-82a750271", label: "LinkedIn",           icon: <LinkedInIcon size={20} /> },
-  { href: "mailto:abrahamrobledo0402@gmail.com",              label: "Correo electrónico",  icon: <Mail size={20} /> },
+  { href: "mailto:abrahamrobledo0402@gmail.com",              label: tx("Correo electrónico", "Email"),  icon: <Mail size={20} /> },
 ];
+
+// Fuera del componente: el efecto de escritura necesita la misma lista en cada render
+const typed = {
+  es: ["sistemas empresariales", "tiendas en línea", "automatización de procesos", "software a medida"],
+  en: ["business systems", "online stores", "process automation", "custom software"],
+};
 
 /* Partículas con posiciones fijas (sin Math.random para evitar mismatch SSR) */
 const particles = [
@@ -38,6 +46,7 @@ const particles = [
 ];
 
 export default function Hero() {
+  const { lang, t } = useLang();
   const mx = useMotionValue(-500);
   const my = useMotionValue(-500);
   const glow = useMotionTemplate`radial-gradient(420px circle at ${mx}px ${my}px, rgba(129,140,248,0.16), transparent 70%)`;
@@ -50,7 +59,7 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      aria-label="Presentación"
+      aria-label={t("Presentación", "Introduction")}
       onMouseMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         mx.set(e.clientX - r.left);
@@ -98,7 +107,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.p variants={item} className="mb-3 text-sm font-medium tracking-widest text-indigo-500 uppercase dark:text-indigo-400">
-            Hola, soy
+            {t("Hola, soy", "Hi, I'm")}
           </motion.p>
 
           {/* Nombre con gradiente animado */}
@@ -118,21 +127,26 @@ export default function Hero() {
             variants={item}
             className="mb-5 text-base font-semibold text-gray-500 dark:text-gray-400 sm:text-lg"
           >
-            Desarrollador de Software · Egresado de Ingeniería en Sistemas Computacionales
+            {t(
+              "Software Developer · Full Stack Developer · Ingeniería en Sistemas Computacionales",
+              "Software Developer · Full Stack Developer · Computer Systems Engineering"
+            )}
           </motion.h2>
 
           <motion.p variants={item} className="mb-5 min-h-8 text-lg font-semibold text-indigo-600 dark:text-indigo-400 sm:text-xl">
-            Construyo{" "}
-            <Typewriter words={["sistemas web", "automatización de procesos", "integraciones de pago", "software a medida"]} />
+            {t("Construyo", "I build")}{" "}
+            <Typewriter words={typed[lang]} />
           </motion.p>
 
           <motion.p
             variants={item}
             className="mx-auto mb-10 max-w-2xl text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg"
           >
-            Egresado de la UAA con más de dos años desarrollando software a medida
-            para clientes en México. Sistemas web, automatización de procesos e integración de pagos.{" "}
-            <span className="font-semibold text-indigo-600 dark:text-indigo-400">Promedio: 9.65.</span>
+            {t(
+              "Egresado de la UAA con más de dos años desarrollando software a medida para clientes en México: sistemas empresariales, tiendas en línea, integraciones y despliegue en la nube.",
+              "UAA graduate with more than two years building custom software for clients in Mexico: business systems, online stores, integrations and cloud deployment."
+            )}{" "}
+            <span className="font-semibold text-indigo-600 dark:text-indigo-400">{t("Promedio: 9.65.", "GPA: 9.65/10.")}</span>
           </motion.p>
 
           {/* CTAs */}
@@ -141,7 +155,7 @@ export default function Hero() {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Magnetic>
                 <Button href="#proyectos" size="lg">
-                  Ver proyectos
+                  {t("Ver proyectos", "View projects")}
                 </Button>
               </Magnetic>
 
@@ -150,11 +164,11 @@ export default function Hero() {
               <a
                 href="/cv.pdf"
                 download
-                aria-label="Descargar CV en PDF"
+                aria-label={t("Descargar CV en PDF", "Download résumé as PDF (in Spanish)")}
                 className="group inline-flex items-center gap-2 rounded-lg border-2 border-indigo-600 px-5 py-2.5 text-sm font-semibold text-indigo-600 transition-all hover:bg-indigo-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:border-indigo-400 dark:text-indigo-400 dark:hover:bg-indigo-500 dark:hover:text-white"
               >
                 <Download size={15} className="transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />
-                Descargar CV
+                {t("Descargar CV", "Download résumé")}
               </a>
               </Magnetic>
             </div>
@@ -164,7 +178,7 @@ export default function Hero() {
               href="#contacto"
               className="group inline-flex items-center gap-1.5 text-sm font-medium text-gray-400 transition-colors hover:text-indigo-600 dark:text-gray-500 dark:hover:text-indigo-400"
             >
-              o escríbeme directamente
+              {t("o escríbeme directamente", "or write to me directly")}
               <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </a>
           </motion.div>
@@ -174,7 +188,7 @@ export default function Hero() {
             variants={item}
             className="mt-10 flex items-center justify-center gap-6"
             role="list"
-            aria-label="Redes sociales"
+            aria-label={t("Redes sociales", "Social links")}
           >
             {socialLinks.map(({ href, label, icon }) => (
               <motion.a
@@ -182,7 +196,7 @@ export default function Hero() {
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                aria-label={label}
+                aria-label={t(label)}
                 role="listitem"
                 whileHover={{ scale: 1.25, y: -3 }}
                 whileTap={{ scale: 0.9 }}

@@ -1,61 +1,93 @@
+import { tx, type Text } from "@/lib/lang";
+
+export type CertGroup = "professional" | "academic" | "course";
+
+export const certGroups: { id: CertGroup; label: Text; note: Text }[] = [
+  { id: "professional", label: tx("Certificación profesional", "Professional certification"), note: tx("Obtenida con examen", "Earned by exam") },
+  {
+    id: "academic",
+    label: tx("Formación académica en la nube", "Academic cloud training"),
+    note: tx("Insignias de AWS Academy, distintas de las certificaciones profesionales de AWS", "AWS Academy training badges, which are different from AWS professional certifications"),
+  },
+  { id: "course", label: tx("Cursos y mentorías técnicas", "Technical courses and mentoring"), note: tx("Programas de la industria", "Industry programs") },
+];
+
 export interface Certification {
   title: string;
   issuer: string;
-  program?: string;
-  date: string;
+  group: CertGroup;
+  program?: Text;
+  date: Text;
   hours?: number;
+  credentialId?: string;
   credentialUrl?: string;
   color: "orange" | "red" | "blue" | "green";
-  description: string;
+  description: Text;
 }
 
 export const certifications: Certification[] = [
   {
-    title: "AWS Academy Graduate — Cloud Foundations",
+    title: "Scrum Fundamentals Certified (SFC™)",
+    issuer: "SCRUMstudy",
+    group: "professional",
+    date: tx("Octubre 2026", "October 2026"),
+    credentialId: "1198597",
+    credentialUrl: "/certificados/scrum-fundamentals-certified.pdf",
+    color: "blue",
+    description: tx(
+      "Fundamentos de Scrum: roles, eventos y artefactos del marco ágil, aplicados a proyectos de software por etapas.",
+      "Scrum fundamentals: roles, events and artifacts of the agile framework, applied to phased software projects."
+    ),
+  },
+  {
+    title: "AWS Academy Graduate – Cloud Foundations – Training Badge",
     issuer: "Amazon Web Services (AWS Academy)",
-    date: "Junio 2026",
+    group: "academic",
+    date: tx("Abril 2026", "April 2026"),
     hours: 20,
     credentialUrl: "https://www.credly.com/go/CkYnn8TN",
     color: "orange",
-    description:
-      "Formación oficial de AWS en fundamentos de cómputo en la nube: infraestructura global, servicios core (EC2, S3, RDS, IAM), arquitectura, seguridad y modelos de precios.",
+    description: tx(
+      "Fundamentos de cómputo en la nube: infraestructura global, servicios principales (EC2, S3, RDS, IAM), arquitectura, seguridad y modelos de precios.",
+      "Cloud computing fundamentals: global infrastructure, core services (EC2, S3, RDS, IAM), architecture, security and pricing models."
+    ),
   },
   {
-    title: "AWS Academy Graduate — Cloud Operations",
+    title: "AWS Academy Graduate – Cloud Operations – Training Badge",
     issuer: "Amazon Web Services (AWS Academy)",
-    date: "Noviembre 2026",
+    group: "academic",
+    date: tx("Noviembre 2026", "November 2026"),
     hours: 40,
     credentialUrl: "https://www.credly.com/go/sS10KkTq",
     color: "orange",
-    description:
-      "Operación de cargas de trabajo en AWS: automatización e infraestructura como código, monitoreo con CloudWatch, gestión de recursos, alta disponibilidad, escalado y administración de costos.",
+    description: tx(
+      "Operación de cargas de trabajo en AWS: automatización, infraestructura como código, monitoreo con CloudWatch, alta disponibilidad, escalado y costos.",
+      "Running workloads on AWS: automation, infrastructure as code, CloudWatch monitoring, high availability, scaling and costs."
+    ),
   },
   {
-    title: "AWS Academy Graduate — Cloud Security Foundations",
+    title: "AWS Academy Graduate – Cloud Security Foundations – Training Badge",
     issuer: "Amazon Web Services (AWS Academy)",
-    date: "Noviembre 2026",
+    group: "academic",
+    date: tx("Noviembre 2026", "November 2026"),
     hours: 20,
     credentialUrl: "https://www.credly.com/go/qt5OgbkG",
     color: "green",
-    description:
-      "Fundamentos de seguridad en la nube de AWS: modelo de responsabilidad compartida, IAM, protección de datos y cifrado, seguridad de redes, monitoreo, detección de incidentes y cumplimiento.",
+    description: tx(
+      "Seguridad en AWS: responsabilidad compartida, IAM, cifrado, seguridad de redes, monitoreo, detección de incidentes y cumplimiento.",
+      "Security on AWS: shared responsibility, IAM, encryption, network security, monitoring, incident detection and compliance."
+    ),
   },
   {
     title: "Oracle Cloud Foundations",
     issuer: "Oracle",
-    program: "Programa de Mentorías Oracle",
+    group: "course",
+    program: tx("Programa de Mentorías Oracle", "Oracle Mentoring Program"),
     date: "2025",
     color: "red",
-    description:
-      "Participación en el programa de mentorías de Oracle con enfoque en fundamentos de Oracle Cloud Infrastructure (OCI): conceptos de nube, servicios de cómputo, almacenamiento y redes.",
-  },
-  {
-    title: "Scrum Fundamentals Certified (SFC™)",
-    issuer: "SCRUMstudy",
-    date: "Octubre 2026",
-    credentialUrl: "/certificados/scrum-fundamentals-certified.pdf",
-    color: "blue",
-    description:
-      "Certificación en los fundamentos de Scrum: roles, eventos y artefactos del marco ágil, aplicados a la gestión de proyectos de desarrollo de software por etapas. Certificado ID 1198597.",
+    description: tx(
+      "Participación en el programa de mentorías de Oracle sobre Oracle Cloud Infrastructure: conceptos de nube, cómputo, almacenamiento y redes.",
+      "Participation in Oracle's mentoring program on Oracle Cloud Infrastructure: cloud concepts, compute, storage and networking."
+    ),
   },
 ];

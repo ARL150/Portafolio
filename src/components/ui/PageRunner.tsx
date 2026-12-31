@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Runner from "@/components/ui/Runner";
+import { tx } from "@/lib/lang";
+import { useLang } from "@/lib/i18n";
 
-const phrases = ["¡Contrátame!", "npm run hire-me", "Sin bugs... casi", "¡Espérame!", "Café + código"];
+const phrases = [tx("¡Contrátame!", "Hire me!"), "npm run hire-me", tx("Sin bugs... casi", "Bug-free... almost"), tx("¡Espérame!", "Wait for me!"), tx("Café + código", "Coffee + code")];
 const SIZE = 30;
 
 /**
@@ -12,6 +14,7 @@ const SIZE = 30;
  * y te sigue cuando haces scroll.
  */
 export default function PageRunner() {
+  const { t } = useLang();
   const reduce = useReducedMotion();
   const boxRef = useRef<HTMLDivElement>(null);
   const [running, setRunning] = useState(false);
@@ -117,7 +120,7 @@ export default function PageRunner() {
 
   const onClick = () => {
     setHop((h) => h + 1);
-    setSay(phrases[phraseIdx.current++ % phrases.length]);
+    setSay(t(phrases[phraseIdx.current++ % phrases.length]));
     clearTimeout(sayTimer.current);
     sayTimer.current = setTimeout(() => setSay(null), 2200);
   };
@@ -145,7 +148,7 @@ export default function PageRunner() {
         key={hop}
         type="button"
         tabIndex={-1}
-        aria-label="Mascota: haz clic para que salte"
+        aria-label={t("Mascota: haz clic para que salte", "Mascot: click to make it jump")}
         onClick={onClick}
         animate={hop ? { y: [0, -20, 0] } : undefined}
         transition={{ duration: 0.45, ease: "easeOut" }}

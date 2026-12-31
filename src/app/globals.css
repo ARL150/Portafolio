@@ -151,3 +151,25 @@ html.theme-transition *::after {
 .runner-arm-a, .runner-arm-b { transform-origin: 16px 15px; }
 .runner-leg-b { animation-direction: alternate-reverse; }
 .runner-arm-a { animation-direction: alternate-reverse; }
+
+/* ── Ventana de caso completo ── */
+.case-dialog::backdrop {
+  background: rgb(3 7 18 / 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.case-dialog[open] {
+  animation: case-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes case-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+
+html:has(.case-dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-dialog[open] { animation: none; }
+}

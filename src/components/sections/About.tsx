@@ -5,12 +5,14 @@ import { motion, useInView, animate } from "framer-motion";
 import Image from "next/image";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { clientCount, liveCount } from "@/data/projects";
+import { tx } from "@/lib/lang";
+import { useLang } from "@/lib/i18n";
 
 const stats = [
-  { end: liveCount,   suffix: "",  label: "Sitios en producción", decimals: 0 },
-  { end: clientCount, suffix: "",  label: "Clientes",             decimals: 0 },
-  { end: 2,           suffix: "+", label: "Años como freelance",  decimals: 0 },
-  { end: 9.65,        suffix: "",  label: "Promedio UAA",         decimals: 2 },
+  { end: liveCount,   suffix: "",  label: tx("Proyectos en producción", "Projects in production"), decimals: 0 },
+  { end: clientCount, suffix: "",  label: tx("Clientes", "Clients"),             decimals: 0 },
+  { end: 2,           suffix: "+", label: tx("Años como freelance", "Years freelancing"),  decimals: 0 },
+  { end: 9.65,        suffix: "",  label: tx("Promedio UAA", "GPA at UAA (out of 10)"),         decimals: 2 },
 ];
 
 function CountUp({ end, suffix, decimals }: { end: number; suffix: string; decimals: number }) {
@@ -36,12 +38,13 @@ function CountUp({ end, suffix, decimals }: { end: number; suffix: string; decim
 }
 
 export default function About() {
+  const { t } = useLang();
   return (
-    <section id="sobre-mi" aria-label="Sobre mí" className="px-4 py-24 sm:px-6">
+    <section id="sobre-mi" aria-label={t("Sobre mí", "About me")} className="px-4 py-24 sm:px-6">
       <div className="mx-auto max-w-5xl">
         <SectionTitle
-          title="Sobre mí"
-          subtitle="Un poco de contexto sobre quién soy y qué me mueve"
+          title={t("Sobre mí", "About me")}
+          subtitle={t("Un poco de contexto sobre quién soy y qué me mueve", "A bit of context on who I am and what drives me")}
         />
 
         <div className="grid gap-12 md:grid-cols-2 md:items-center">
@@ -60,7 +63,7 @@ export default function About() {
             >
               <Image
                 src="/images/profile.jpg"
-                alt="Abraham Robledo — Foto de perfil"
+                alt={t("Foto de Abraham Robledo", "Photo of Abraham Robledo")}
                 fill
                 className="object-cover object-top"
                 sizes="(min-width: 768px) 384px, 288px"
@@ -79,22 +82,29 @@ export default function About() {
             className="space-y-5"
           >
             <p className="text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg">
-              En diciembre de 2026 terminé Ingeniería en Sistemas Computacionales en la
-              Universidad Autónoma de Aguascalientes, con promedio de 9.65 y Desempeño
-              Sobresaliente en el EGEL-CENEVAL. Llevo más de dos años desarrollando software a medida para clientes del sector comercial en México,
-              cubriendo el ciclo completo: requerimientos, desarrollo, despliegue y mantenimiento.
+              {t(
+                "Soy desarrollador de software full stack. A través de Softnext y de proyectos independientes construyo sistemas empresariales, tiendas en línea e integraciones para clientes reales, desde los requerimientos hasta el despliegue y el mantenimiento.",
+                "I'm a full stack software developer. Through Softnext and independent projects I build business systems, online stores and integrations for real clients, from requirements to deployment and maintenance."
+              )}
             </p>
             <p className="text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg">
-              En 2025 realicé un intercambio académico en la Universidad de Granada, España.
-              Me apasiona automatizar procesos, construir sistemas útiles y traducir necesidades
-              reales en soluciones digitales concretas.
+              {t(
+                "En diciembre de 2026 terminé Ingeniería en Sistemas Computacionales en la Universidad Autónoma de Aguascalientes, con promedio de 9.65 y Desempeño Sobresaliente en el EGEL-CENEVAL. En 2025 hice un intercambio en la Universidad de Granada, España.",
+                "In December 2026 I completed my degree in Computer Systems Engineering at Universidad Autónoma de Aguascalientes, with a 9.65/10 GPA and Outstanding Performance in Mexico's national graduation exam (EGEL-CENEVAL). In 2025 I did an exchange at the University of Granada, Spain."
+              )}
+            </p>
+            <p className="text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg">
+              {t(
+                "Me interesan la arquitectura web, las bases de datos, la nube y automatizar lo que todavía se hace a mano.",
+                "I'm interested in web architecture, databases, the cloud and automating what is still done by hand."
+              )}
             </p>
 
             {/* Stats con count-up */}
-            <div className="grid grid-cols-2 gap-3 pt-4 sm:gap-4" role="list" aria-label="Estadísticas">
+            <div className="grid grid-cols-2 gap-3 pt-4 sm:gap-4" role="list" aria-label={t("Estadísticas", "Stats")}>
               {stats.map((stat, i) => (
                 <motion.div
-                  key={stat.label}
+                  key={stat.end}
                   role="listitem"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -106,7 +116,7 @@ export default function About() {
                   <p className="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">
                     <CountUp end={stat.end} suffix={stat.suffix} decimals={stat.decimals} />
                   </p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">{stat.label}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">{t(stat.label)}</p>
                 </motion.div>
               ))}
             </div>

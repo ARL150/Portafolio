@@ -9,17 +9,19 @@ import Wordmark from "@/components/ui/Wordmark";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import { githubUrl, linkedinUrl, whatsappUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/lang";
+import { useLang } from "@/lib/i18n";
 
 const links = [
-  { label: "Inicio",      href: "#inicio", mobileOnly: true },
-  { label: "Sobre mí",    href: "#sobre-mi" },
-  { label: "Qué aporto",  href: "#servicios" },
-  { label: "Habilidades", href: "#habilidades" },
-  { label: "Proyectos",   href: "#proyectos" },
-  { label: "Experiencia", href: "#experiencia" },
-  { label: "Educación",        href: "#educacion" },
-  { label: "Certificaciones", href: "#certificaciones", wideOnly: true },
-  { label: "Contacto",        href: "#contacto" },
+  { label: tx("Inicio", "Home"),      href: "#inicio", mobileOnly: true },
+  { label: tx("Sobre mí", "About"),    href: "#sobre-mi" },
+  { label: tx("Qué aporto", "What I bring"),  href: "#servicios" },
+  { label: tx("Habilidades", "Skills"), href: "#habilidades" },
+  { label: tx("Proyectos", "Projects"),   href: "#proyectos" },
+  { label: tx("Experiencia", "Experience"), href: "#experiencia" },
+  { label: tx("Educación", "Education"),        href: "#educacion" },
+  { label: tx("Certificaciones", "Certifications"), href: "#certificaciones", wideOnly: true },
+  { label: tx("Contacto", "Contact"),        href: "#contacto" },
 ];
 
 const socials = [
@@ -29,17 +31,20 @@ const socials = [
 ];
 
 export default function Navbar() {
+  const { lang, t } = useLang();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [active, setActive] = useState("#inicio");
-  const [hovered, setHovered] = useState<string | null>(null);
+  // Pastilla de hover: una sola que se mueve entre enlaces; "jump" evita que se deslice desde lejos al entrar
+  const [hover, setHover] = useState({ href: "", x: 0, width: 0, jump: true });
   const closeMenu = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     setMounted(true);
     const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll(); // la página puede abrirse ya en una sección (#proyectos)
     window.addEventListener("scroll", onScroll);
 
     // Scroll-spy: resalta el link de la sección visible
@@ -71,7 +76,7 @@ export default function Navbar() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-white focus:outline-none"
       >
-        Ir al contenido principal
+        {t("Ir al contenido principal", "Skip to main content")}
       </a>
 
       <header
@@ -82,11 +87,11 @@ export default function Navbar() {
         )}
       >
         <nav
-          aria-label="Navegación principal"
+          aria-label={t("Navegación principal", "Main navigation")}
           className={cn(
             "relative mx-auto flex items-center justify-between rounded-2xl border py-2 pl-4 pr-2 transition-all duration-500 ease-out",
             scrolled && !open
-              ? "max-w-6xl border-gray-200 bg-white/85 shadow-lg shadow-indigo-950/10 backdrop-blur-xl dark:border-white/10 dark:bg-gray-900/85 dark:shadow-black/40"
+              ? "max-w-[76rem] border-gray-200 bg-white/85 shadow-lg shadow-indigo-950/10 backdrop-blur-xl dark:border-white/10 dark:bg-gray-900/85 dark:shadow-black/40"
               : "max-w-7xl border-transparent"
           )}
         >
@@ -107,7 +112,7 @@ export default function Navbar() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             className="flex items-center text-gray-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded"
-            aria-label="Abraham Robledo — Inicio"
+            aria-label={t("Abraham Robledo, inicio", "Abraham Robledo, home")}
           >
             <Wordmark className="h-6 w-auto" />
           </motion.a>
@@ -117,43 +122,46 @@ export default function Navbar() {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            onMouseLeave={() => setHovered(null)}
-            className="hidden items-center gap-0.5 lg:flex"
+            onMouseLeave={() => setHover((h) => ({ ...h, href: "" }))}
+            className="relative hidden items-center gap-0.5 lg:flex"
             role="list"
           >
+            <motion.li
+              aria-hidden="true"
+              initial={false}
+              animate={{ x: hover.x, width: hover.width, opacity: hover.href && hover.href !== active ? 1 : 0 }}
+              transition={{
+                default: hover.jump ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 38 },
+                opacity: { duration: 0.18 },
+              }}
+              className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-indigo-100 dark:bg-indigo-500/25"
+            />
             {links.filter((l) => !l.mobileOnly).map((link, i) => (
               <motion.li
                 key={link.href}
-                className={link.wideOnly ? "hidden min-[1160px]:block" : undefined}
+                className={link.wideOnly ? "hidden min-[1180px]:block" : undefined}
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1 + i * 0.06 }}
               >
                 <a
                   href={link.href}
-                  onMouseEnter={() => setHovered(link.href)}
+                  onMouseEnter={(e) => {
+                    const { offsetWidth: width, offsetParent } = e.currentTarget;
+                    const x = e.currentTarget.getBoundingClientRect().left - (offsetParent?.closest("ul")?.getBoundingClientRect().left ?? 0);
+                    setHover((h) => ({ href: link.href, x, width, jump: !h.href }));
+                  }}
                   aria-current={active === link.href ? "true" : undefined}
                   className={cn(
-                    "group relative block rounded-full px-2.5 py-2 text-sm font-medium transition-colors hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:hover:text-white",
+                    "group relative block rounded-full px-2 py-2 text-sm xl:px-2.5 font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
+                    // Las palabras en inglés son más cortas: más aire para que la barra se vea igual de llena
+                    lang === "en" && "min-[1180px]:px-[0.9rem] xl:px-4",
                     active === link.href
-                      ? "text-white hover:text-white"
-                      : "text-gray-600 dark:text-gray-300"
+                      ? "text-white"
+                      : "text-gray-600 hover:text-indigo-700 dark:text-gray-300 dark:hover:text-white"
                   )}
                 >
-                  <AnimatePresence>
-                    {hovered === link.href && active !== link.href && (
-                      <motion.span
-                        layoutId="nav-hover"
-                        aria-hidden="true"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="absolute inset-0 rounded-full bg-gray-900/[0.07] dark:bg-white/10"
-                      />
-                    )}
-                  </AnimatePresence>
-                  <span className="relative z-10">{link.label}</span>
+                  <span className="relative z-10">{t(link.label)}</span>
                   {active === link.href && (
                     <motion.span
                       layoutId="nav-active"
@@ -174,7 +182,7 @@ export default function Navbar() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="flex items-center gap-1.5"
           >
-            <ul role="list" aria-label="Redes sociales" className="mr-1 hidden items-center gap-0.5 border-r border-gray-200 pr-2 dark:border-white/15 min-[1160px]:flex">
+            <ul role="list" aria-label={t("Redes sociales", "Social links")} className="mr-1 hidden items-center gap-0.5 border-r border-gray-200 pr-2 dark:border-white/15 min-[1180px]:flex">
               {socials.map((s) => (
                 <li key={s.label}>
                   <a
@@ -184,7 +192,7 @@ export default function Navbar() {
                     aria-label={s.label}
                     title={s.label}
                     className={cn(
-                      "flex h-9 w-9 items-center justify-center rounded-xl text-gray-600 transition-all duration-200 hover:-translate-y-0.5 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-gray-300",
+                      "flex h-9 w-9 items-center justify-center rounded-xl text-gray-600 transition-all duration-200 hover:-translate-y-0.5 hover:text-white hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-gray-300",
                       s.hover
                     )}
                   >
@@ -194,6 +202,18 @@ export default function Navbar() {
               ))}
             </ul>
 
+            {/* Selector de idioma: conserva la sección en la que está la persona */}
+            <a
+              href={`${lang === "es" ? "/en" : "/"}${active && active !== "#inicio" ? active : ""}`}
+              hrefLang={lang === "es" ? "en" : "es"}
+              lang={lang === "es" ? "en" : "es"}
+              aria-label={lang === "es" ? "Switch to English" : "Cambiar a español"}
+              title={lang === "es" ? "English" : "Español"}
+              className="flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold text-gray-600 transition-all duration-200 hover:bg-indigo-100 hover:text-indigo-700 active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-gray-300 dark:hover:bg-indigo-500/25 dark:hover:text-white"
+            >
+              {lang === "es" ? "EN" : "ES"}
+            </a>
+
             {mounted && (
               <button
                 onClick={() => {
@@ -202,8 +222,8 @@ export default function Navbar() {
                   setTheme(resolvedTheme === "dark" ? "light" : "dark");
                   setTimeout(() => root.classList.remove("theme-transition"), 600);
                 }}
-                className="flex h-10 w-10 items-center justify-center rounded-xl text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
-                aria-label={resolvedTheme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+                className="flex h-10 w-10 items-center justify-center rounded-xl text-gray-600 transition-all duration-200 hover:bg-indigo-100 hover:text-indigo-700 active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-gray-400 dark:hover:bg-indigo-500/25 dark:hover:text-white"
+                aria-label={resolvedTheme === "dark" ? t("Cambiar a modo claro", "Switch to light mode") : t("Cambiar a modo oscuro", "Switch to dark mode")}
               >
                 {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
               </button>
@@ -211,10 +231,10 @@ export default function Navbar() {
 
             <a
               href="/cv.pdf"
-              className="hidden h-10 items-center gap-2 rounded-xl bg-gray-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:bg-white dark:text-gray-900 dark:hover:bg-indigo-400 lg:inline-flex"
-              aria-label="Descargar CV en PDF"
+              className="group hidden h-10 items-center gap-2 rounded-xl bg-gray-900 px-4 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-600 hover:shadow-lg hover:shadow-indigo-600/40 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:bg-white dark:text-gray-900 dark:hover:bg-indigo-500 dark:hover:text-white lg:inline-flex"
+              aria-label={t("Descargar CV en PDF", "Download résumé as PDF (in Spanish)")}
             >
-              <Download size={15} aria-hidden="true" />
+              <Download size={15} className="transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
               CV
             </a>
 
@@ -223,7 +243,7 @@ export default function Navbar() {
               className="flex h-11 w-11 items-center justify-center rounded-lg text-gray-900 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-white dark:hover:bg-gray-800 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label={open ? "Cerrar menú" : "Abrir menú"}
+              aria-label={open ? t("Cerrar menú", "Close menu") : t("Abrir menú", "Open menu")}
             >
               {/* Las dos líneas se cruzan para formar la X */}
               <span aria-hidden="true" className="relative block h-3 w-6">

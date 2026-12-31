@@ -7,35 +7,37 @@ import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import SectionTitle from "@/components/ui/SectionTitle";
 import Button from "@/components/ui/Button";
 import { phoneDisplay, phoneUrl, whatsappUrl } from "@/lib/site";
+import { tx } from "@/lib/lang";
+import { useLang } from "@/lib/i18n";
 
 const socialLinks = [
   {
     href: whatsappUrl,
-    label: "Escribir por WhatsApp",
-    display: "Escríbeme por WhatsApp",
+    label: tx("Escribir por WhatsApp", "Message on WhatsApp"),
+    display: tx("Escríbeme por WhatsApp", "Message me on WhatsApp"),
     icon: <MessageCircle size={18} aria-hidden="true" />,
   },
   {
     href: phoneUrl,
-    label: `Llamar al ${phoneDisplay}`,
+    label: tx(`Llamar al ${phoneDisplay}`, `Call ${phoneDisplay}`),
     display: phoneDisplay,
     icon: <Phone size={18} aria-hidden="true" />,
   },
   {
     href: "mailto:abrahamrobledo0402@gmail.com",
-    label: "Enviar correo",
+    label: tx("Enviar correo", "Send email"),
     display: "abrahamrobledo0402@gmail.com",
     icon: <Mail size={18} aria-hidden="true" />,
   },
   {
     href: "https://github.com/ARL150",
-    label: "Perfil de GitHub",
+    label: tx("Perfil de GitHub", "GitHub profile"),
     display: "github.com/ARL150",
     icon: <GitHubIcon size={18} />,
   },
   {
     href: "https://linkedin.com/in/abraham-robledo-82a750271",
-    label: "Perfil de LinkedIn",
+    label: tx("Perfil de LinkedIn", "LinkedIn profile"),
     display: "linkedin.com/in/abraham-robledo",
     icon: <LinkedInIcon size={18} />,
   },
@@ -45,6 +47,7 @@ const inputClass =
   "w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-500";
 
 export default function Contact() {
+  const { t } = useLang();
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -73,11 +76,11 @@ export default function Contact() {
   };
 
   return (
-    <section id="contacto" aria-label="Contacto" className="px-6 py-24">
+    <section id="contacto" aria-label={t("Contacto", "Contact")} className="px-6 py-24">
       <div className="mx-auto max-w-3xl">
         <SectionTitle
-          title="Contacto"
-          subtitle="¿Buscas un desarrollador para tu equipo? Escríbeme."
+          title={t("Contacto", "Contact")}
+          subtitle={t("¿Buscas un desarrollador para tu equipo? Escríbeme.", "Looking for a developer for your team? Write to me.")}
         />
 
         <motion.div
@@ -90,11 +93,13 @@ export default function Contact() {
           {/* Info */}
           <div className="space-y-6">
             <p className="text-gray-600 dark:text-gray-400">
-              Busco un puesto de desarrollador en home office. Si tienes una vacante, cuéntame
-              del equipo y las tecnologías que usan.
+              {t(
+                "Busco un puesto de desarrollador en home office. Si tienes una vacante, cuéntame del equipo y las tecnologías que usan.",
+                "I'm looking for a remote developer position. If you have an opening, tell me about the team and the technologies you use."
+              )}
             </p>
 
-            <nav aria-label="Links de contacto">
+            <nav aria-label={t("Enlaces de contacto", "Contact links")}>
               <ul className="space-y-4">
                 {socialLinks.map(({ href, label, display, icon }) => (
                   <li key={href}>
@@ -102,13 +107,13 @@ export default function Contact() {
                       href={href}
                       target={href.startsWith("http") ? "_blank" : undefined}
                       rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                      aria-label={label}
+                      aria-label={t(label)}
                       whileHover={{ x: 5 }}
                       transition={{ type: "spring", stiffness: 300 }}
                       className="flex items-center gap-3 text-gray-600 transition-colors hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded dark:text-gray-400 dark:hover:text-indigo-400"
                     >
                       {icon}
-                      <span className="text-sm">{display}</span>
+                      <span className="text-sm">{t(display)}</span>
                     </motion.a>
                   </li>
                 ))}
@@ -120,11 +125,11 @@ export default function Contact() {
           <form
             onSubmit={handleSubmit}
             className="space-y-4"
-            aria-label="Formulario de contacto"
+            aria-label={t("Formulario de contacto", "Contact form")}
           >
             <div>
               <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Nombre <span aria-hidden="true" className="text-red-500">*</span>
+                {t("Nombre", "Name")} <span aria-hidden="true" className="text-red-500">*</span>
               </label>
               <input
                 id="contact-name"
@@ -132,14 +137,14 @@ export default function Contact() {
                 type="text"
                 required
                 autoComplete="name"
-                placeholder="Tu nombre"
+                placeholder={t("Tu nombre", "Your name")}
                 className={inputClass}
               />
             </div>
 
             <div>
               <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Email <span aria-hidden="true" className="text-red-500">*</span>
+                {t("Correo", "Email")} <span aria-hidden="true" className="text-red-500">*</span>
               </label>
               <input
                 id="contact-email"
@@ -147,21 +152,21 @@ export default function Contact() {
                 type="email"
                 required
                 autoComplete="email"
-                placeholder="tu@email.com"
+                placeholder={t("tu@correo.com", "you@email.com")}
                 className={inputClass}
               />
             </div>
 
             <div>
               <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Mensaje <span aria-hidden="true" className="text-red-500">*</span>
+                {t("Mensaje", "Message")} <span aria-hidden="true" className="text-red-500">*</span>
               </label>
               <textarea
                 id="contact-message"
                 name="message"
                 required
                 rows={4}
-                placeholder="Cuéntame sobre la vacante"
+                placeholder={t("Cuéntame sobre la vacante", "Tell me about the position")}
                 className={inputClass}
               />
             </div>
@@ -172,7 +177,6 @@ export default function Contact() {
                 size="lg"
                 className="w-full"
                 disabled={status === "sending"}
-                aria-label="Enviar mensaje de contacto"
               >
                 {status === "sending" && (
                   <>
@@ -182,37 +186,37 @@ export default function Contact() {
                       className="inline-block h-4 w-4 rounded-full border-2 border-white/30 border-t-white"
                       aria-hidden="true"
                     />
-                    Enviando…
+                    {t("Enviando…", "Sending…")}
                   </>
                 )}
                 {status === "sent" && (
                   <>
                     <CheckCircle size={16} aria-hidden="true" />
-                    ¡Mensaje enviado!
+                    {t("¡Mensaje enviado!", "Message sent!")}
                   </>
                 )}
                 {status === "error" && (
                   <>
                     <Send size={16} aria-hidden="true" />
-                    Error — intenta de nuevo
+                    {t("No se envió, intenta de nuevo", "Not sent, please try again")}
                   </>
                 )}
                 {status === "idle" && (
                   <>
                     <Send size={16} aria-hidden="true" />
-                    Enviar mensaje
+                    {t("Enviar mensaje", "Send message")}
                   </>
                 )}
               </Button>
             </motion.div>
             {status === "sent" && (
               <p role="status" className="text-center text-sm text-green-600 dark:text-green-400">
-                Gracias por escribirme, te respondo pronto.
+                {t("Gracias por escribirme, te respondo pronto.", "Thanks for writing, I'll reply soon.")}
               </p>
             )}
             {status === "error" && (
               <p role="alert" className="text-center text-sm text-red-600 dark:text-red-400">
-                Algo salió mal. Puedes escribirme directo a abrahamrobledo0402@gmail.com
+                {t("Algo salió mal. Puedes escribirme directo a", "Something went wrong. You can email me directly at")} abrahamrobledo0402@gmail.com
               </p>
             )}
           </form>

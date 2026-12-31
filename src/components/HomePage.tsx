@@ -3,6 +3,9 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
+import Ecosystem from "@/components/sections/Ecosystem";
+import Softnext from "@/components/sections/Softnext";
+import Engineering from "@/components/sections/Engineering";
 import Projects from "@/components/sections/Projects";
 import Experience from "@/components/sections/Experience";
 import Education from "@/components/sections/Education";
@@ -30,9 +33,12 @@ export default function Home() {
         <About />
         <Services />
         <Skills />
+        <Ecosystem />
+        <Softnext />
         <Projects />
         <Experience />
         <Education />
+        <Engineering />
         <Certifications />
         <InteractiveCV />
         <Contact />

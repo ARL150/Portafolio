@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Necesario para una página 404 propia: hay un layout raíz por idioma
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

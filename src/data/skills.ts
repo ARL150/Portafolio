@@ -1,87 +1,197 @@
-export interface SkillCategory {
-  category: string;
-  skills: string[];
+import { tx, type Text } from "@/lib/lang";
+
+/** Qué tan respaldada está cada tecnología. No se usan porcentajes. */
+export type Level = "core" | "pro" | "academic" | "tool";
+
+export const levels: { id: Level; label: Text; hint: Text; dot: string }[] = [
+  { id: "core", label: "Core stack", hint: tx("Lo que uso con más frecuencia", "What I use most often"), dot: "bg-indigo-500" },
+  { id: "pro", label: tx("Experiencia profesional", "Professional experience"), hint: tx("Usado en proyectos reales", "Used in real projects"), dot: "bg-emerald-500" },
+  { id: "academic", label: tx("Formación académica", "Academic knowledge"), hint: tx("Visto en la universidad y en cursos", "Learned at university and in courses"), dot: "bg-amber-500" },
+  { id: "tool", label: tx("Herramientas", "Additional tools"), hint: tx("Apoyo en el trabajo diario", "Everyday support tools"), dot: "bg-gray-400" },
+];
+
+export type SkillIcon = "code" | "monitor" | "server" | "database" | "cloud" | "devops" | "shop" | "seo" | "tools";
+
+export interface Skill {
+  name: Text;
+  level: Level;
 }
 
-export const technicalSkills: SkillCategory[] = [
+export interface TechCategory {
+  category: Text;
+  icon: SkillIcon;
+  /** Degradado del ícono. */
+  color: string;
+  skills: Skill[];
+}
+
+const core = (...names: Text[]): Skill[] => names.map((name) => ({ name, level: "core" }));
+const pro = (...names: Text[]): Skill[] => names.map((name) => ({ name, level: "pro" }));
+const academic = (...names: Text[]): Skill[] => names.map((name) => ({ name, level: "academic" }));
+const tool = (...names: Text[]): Skill[] => names.map((name) => ({ name, level: "tool" }));
+
+export const technicalSkills: TechCategory[] = [
   {
-    category: "Lenguajes",
-    skills: ["JavaScript", "TypeScript", "Python", "C++", "HTML5", "CSS3"],
+    category: tx("Lenguajes", "Languages"),
+    icon: "code",
+    color: "from-blue-500 to-cyan-500",
+    skills: [...core("JavaScript", "TypeScript", "SQL"), ...academic("Python", "C++", "C", "C#", "Java", tx("Ensamblador", "Assembly"))],
   },
   {
     category: "Frontend",
-    skills: ["React", "Angular", "React Native", "Next.js", "Tailwind CSS"],
+    icon: "monitor",
+    color: "from-violet-500 to-purple-500",
+    skills: [
+      ...core("React", "Next.js", "Astro", "Tailwind CSS", "HTML5", "CSS3", tx("Diseño responsivo", "Responsive design")),
+      ...pro("Angular"),
+      ...academic("React Native"),
+    ],
   },
   {
-    category: "Backend & Bases de datos",
-    skills: ["Node.js", "Express", "SQL", "Supabase", "Firebase", "PostgreSQL", "REST APIs"],
+    category: "Backend",
+    icon: "server",
+    color: "from-sky-500 to-indigo-500",
+    skills: [
+      ...core("Node.js", "REST APIs"),
+      ...pro("Express.js", tx("Integración de APIs", "API integrations"), tx("Autenticación", "Authentication"), tx("Desarrollo del lado del servidor", "Server-side development")),
+      ...academic("FastAPI", ".NET"),
+    ],
   },
   {
-    category: "E-commerce & CRM",
-    skills: ["Shopify", "Odoo", "Stripe", "Integración de pagos en línea"],
+    category: tx("Bases de datos y BaaS", "Databases & BaaS"),
+    icon: "database",
+    color: "from-emerald-500 to-teal-500",
+    skills: [
+      ...core("Supabase", "PostgreSQL", tx("Consultas SQL", "SQL queries")),
+      ...pro("Firebase", tx("Diseño de bases de datos", "Database design"), tx("Modelado de datos", "Data modeling"), tx("Permisos por rol (RLS)", "Role-based access (RLS)")),
+      ...academic("MongoDB", "MySQL", "Microsoft SQL Server", tx("Bases de datos en tiempo real", "Real-time databases")),
+    ],
   },
   {
-    category: "Cloud & Infraestructura",
-    skills: ["AWS (Cloud Foundations, Operations y Security)", "Oracle Cloud Infrastructure", "Vercel", "Servidores VPS", "cPanel", "Dominios y hosting", "Linux", "Git", "GitHub"],
+    category: tx("Cloud y hosting", "Cloud & hosting"),
+    icon: "cloud",
+    color: "from-orange-500 to-amber-500",
+    skills: [
+      ...core("Vercel", tx("Despliegue en la nube", "Cloud deployment"), tx("Dominios y DNS", "Domains & DNS")),
+      ...pro("Supabase Cloud", "Firebase Hosting", tx("Servidores VPS", "VPS servers"), "cPanel"),
+      ...academic("AWS (AWS Academy)", "Oracle Cloud"),
+      ...tool("Cloudflare"),
+    ],
   },
   {
-    category: "Marketing Digital & SEO",
-    skills: ["Meta Ads", "Google Search Console", "SEO técnico", "Optimización de catálogos"],
+    category: tx("DevOps e infraestructura", "DevOps & infrastructure"),
+    icon: "devops",
+    color: "from-indigo-500 to-blue-500",
+    skills: [
+      ...core("Git", "GitHub"),
+      ...pro(tx("Despliegue continuo", "Continuous deployment"), tx("Variables de entorno", "Environment variables"), tx("Configuración de servidores", "Server configuration")),
+      ...academic("Docker", "GitHub Actions (CI)", "Linux", tx("Virtualización", "Virtualization")),
+    ],
+  },
+  {
+    category: tx("E-commerce y negocio", "E-commerce & business"),
+    icon: "shop",
+    color: "from-green-500 to-emerald-500",
+    skills: pro(
+      "Shopify",
+      "Liquid",
+      "Odoo",
+      "Stripe",
+      tx("Pagos en línea", "Online payments"),
+      tx("Control de inventario", "Inventory management"),
+      tx("Automatización de procesos", "Business process automation"),
+      tx("Sistemas administrativos", "Administrative systems")
+    ),
+  },
+  {
+    category: tx("Marketing digital y SEO", "Digital marketing & SEO"),
+    icon: "seo",
+    color: "from-rose-500 to-pink-500",
+    skills: pro(tx("SEO técnico", "Technical SEO"), "Google Search Console", "Meta Ads", tx("Optimización de catálogos", "Catalog optimization")),
+  },
+  {
+    category: tx("Herramientas de desarrollo", "Development tools"),
+    icon: "tools",
+    color: "from-slate-500 to-gray-600",
+    skills: tool("Visual Studio Code", "Visual Studio", "Postman", "npm", tx("Terminal y CLI de Linux", "Terminal & Linux CLI"), "Figma", "Supabase Dashboard", "Firebase Console", "Vercel Dashboard", "Cloudflare Dashboard"),
   },
 ];
 
-export const softSkills: SkillCategory[] = [
+export interface SoftSkill {
+  title: Text;
+  icon: "chat" | "compass" | "puzzle" | "layers" | "globe" | "book";
+  color: string;
+  text: Text;
+  /** Hecho concreto que lo respalda. */
+  proof: Text;
+}
+
+export const softSkills: SoftSkill[] = [
   {
-    category: "Comunicación & Clientes",
-    skills: [
-      "Comunicación con clientes sin perfil técnico",
-      "Traducción de requerimientos a especificaciones funcionales",
-      "Gestión de expectativas y entregas por etapas",
-      "Escucha activa",
-      "Empatía con el cliente",
-      "Comunicación asertiva",
-      "Documentación clara de lo que construyo",
-    ],
+    title: tx("Comunicación con clientes", "Client communication"),
+    icon: "chat",
+    color: "from-pink-500 to-fuchsia-500",
+    text: tx("Escucho a personas sin perfil técnico y convierto lo que necesitan en especificaciones claras.", "I listen to non-technical people and turn what they need into clear specifications."),
+    proof: tx("Trato directo con cada cliente de Softnext", "Direct contact with every Softnext client"),
   },
   {
-    category: "Trabajo & Gestión",
-    skills: [
-      "Trabajo autónomo y gestión del ciclo completo de proyectos",
-      "Resolución de problemas técnicos complejos",
-      "Aprendizaje autodidacta continuo",
-      "Iniciativa propia",
-      "Atención al detalle",
-      "Orientado a resultados",
-      "Trabajo bajo presión",
-      "Adaptabilidad",
-      "Pensamiento crítico",
-      "Gestión del tiempo y priorización",
-      "Organización",
-    ],
+    title: tx("Autonomía", "Autonomy"),
+    icon: "compass",
+    color: "from-indigo-500 to-blue-500",
+    text: tx("Llevo un proyecto de principio a fin sin que tengan que estar detrás de mí.", "I take a project from start to finish without needing to be chased."),
+    proof: tx("Freelance desde 2024, a la par de la carrera", "Freelancing since 2024, alongside my degree"),
   },
   {
-    category: "Colaboración & Crecimiento",
-    skills: [
-      "Trabajo en equipo",
-      "Colaboración con equipos multidisciplinarios",
-      "Apertura a la retroalimentación",
-      "Creatividad para resolver problemas",
-      "Responsabilidad y compromiso",
-      "Curiosidad por nuevas tecnologías",
-    ],
+    title: tx("Resolución de problemas", "Problem solving"),
+    icon: "puzzle",
+    color: "from-emerald-500 to-teal-500",
+    text: tx("Busco la causa antes de programar y elijo la solución más simple que funcione.", "I look for the cause before coding and choose the simplest solution that works."),
+    proof: tx("Pasé el control en papel de una notaría a un sistema digital", "Moved a notary's paper tracking to a digital system"),
+  },
+  {
+    title: tx("Organización y entregas", "Organization and delivery"),
+    icon: "layers",
+    color: "from-amber-500 to-orange-500",
+    text: tx("Divido el trabajo en etapas, priorizo y dejo claro qué se entrega en cada una.", "I split work into stages, prioritize and make clear what each one delivers."),
+    proof: tx("Certificado en fundamentos de Scrum", "Certified in Scrum fundamentals"),
+  },
+  {
+    title: tx("Adaptabilidad", "Adaptability"),
+    icon: "globe",
+    color: "from-sky-500 to-indigo-500",
+    text: tx("Me acomodo rápido a otros equipos, formas de trabajo y lugares.", "I adjust quickly to other teams, ways of working and places."),
+    proof: tx("Intercambio en la Universidad de Granada, España", "Exchange at the University of Granada, Spain"),
+  },
+  {
+    title: tx("Aprendizaje continuo", "Continuous learning"),
+    icon: "book",
+    color: "from-purple-500 to-violet-500",
+    text: tx("Aprendo por mi cuenta lo que el proyecto pide y lo llevo a la práctica.", "I teach myself what the project needs and put it into practice."),
+    proof: tx("Cuatro credenciales obtenidas en 2026", "Four credentials earned in 2026"),
   },
 ];
 
-export const languages: { lang: string; level: string; native?: boolean; fact: string }[] = [
+/** Otras cualidades, sin tarjeta propia. */
+export const moreSoftSkills: Text[] = [
+  tx("Trabajo en equipo", "Teamwork"),
+  tx("Atención al detalle", "Attention to detail"),
+  tx("Pensamiento crítico", "Critical thinking"),
+  tx("Apertura a la retroalimentación", "Openness to feedback"),
+  tx("Gestión del tiempo", "Time management"),
+  tx("Trabajo bajo presión", "Working under pressure"),
+  tx("Creatividad", "Creativity"),
+  tx("Empatía", "Empathy"),
+  tx("Iniciativa", "Initiative"),
+  tx("Responsabilidad", "Responsibility"),
+  tx("Documentación clara", "Clear documentation"),
+];
+
+export const languages: { lang: Text; level: Text; percent: number; native?: boolean; fact: Text }[] = [
+  { lang: tx("Español", "Spanish"), level: tx("Nativo", "Native"), percent: 100, native: true, fact: tx("Mi lengua materna.", "My mother tongue.") },
   {
-    lang: "Español",
-    level: "Nativo",
-    native: true,
-    fact: "Nativo, incluyendo el dialecto de mandar audios de 5 minutos.",
-  },
-  {
-    lang: "Inglés",
-    level: "Intermedio (B1 / B2)",
-    fact: "Fluent in reading error messages and panicking in English.",
+    lang: tx("Inglés", "English"),
+    level: tx("Intermedio (B1 / B2)", "Intermediate (B1 / B2)"),
+    percent: 62,
+    fact: tx("Comprensión y comunicación a nivel intermedio.", "Intermediate comprehension and communication."),
   },
 ];

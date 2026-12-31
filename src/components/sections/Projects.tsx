@@ -8,7 +8,10 @@ import { GitHubIcon } from "@/components/ui/Icons";
 import SectionTitle from "@/components/ui/SectionTitle";
 import Badge from "@/components/ui/Badge";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import CaseDialog, { openCase } from "@/components/ui/CaseDialog";
+import { tx, type Text } from "@/lib/lang";
 import { projects, type ProjectCategory } from "@/data/projects";
+import { useLang } from "@/lib/i18n";
 
 const container = {
   hidden: {},
@@ -20,26 +23,27 @@ const cardVariant = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
 };
 
-const filters: { id: ProjectCategory | "todos"; label: string }[] = [
-  { id: "todos", label: "Todos" },
-  { id: "tienda", label: "Tiendas en línea" },
-  { id: "web", label: "Sitios y sistemas" },
-  { id: "propio", label: "Propios y académicos" },
+const filters: { id: ProjectCategory | "todos"; label: Text }[] = [
+  { id: "todos", label: tx("Todos", "All") },
+  { id: "tienda", label: tx("Tiendas en línea", "Online stores") },
+  { id: "web", label: tx("Sitios y sistemas", "Sites and systems") },
+  { id: "propio", label: tx("Propios y académicos", "Own and academic") },
 ];
 
 export default function Projects() {
+  const { t } = useLang();
   const [filter, setFilter] = useState<ProjectCategory | "todos">("todos");
   const shown = projects.filter((p) => filter === "todos" || p.category === filter);
 
   return (
-    <section id="proyectos" aria-label="Proyectos" className="px-6 py-24">
+    <section id="proyectos" aria-label={t("Proyectos", "Projects")} className="px-6 py-24">
       <div className="mx-auto max-w-6xl">
         <SectionTitle
-          title="Proyectos"
-          subtitle="Sistemas y tiendas en línea en producción para clientes reales, más proyectos académicos"
+          title={t("Proyectos", "Projects")}
+          subtitle={t("Sistemas empresariales y tiendas en producción para clientes reales, más proyectos académicos", "Business systems and stores in production for real clients, plus academic projects")}
         />
 
-        <div className="mb-10 flex flex-wrap justify-center gap-2" role="group" aria-label="Filtrar proyectos">
+        <div className="mb-10 flex flex-wrap justify-center gap-2" role="group" aria-label={t("Filtrar proyectos", "Filter projects")}>
           {filters.map((f) => (
             <button
               key={f.id}
@@ -52,7 +56,7 @@ export default function Projects() {
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
               }`}
             >
-              {f.label}
+              {t(f.label)}
             </button>
           ))}
         </div>
@@ -67,12 +71,12 @@ export default function Projects() {
         >
           {shown.map((project) => (
             <SpotlightCard
-              key={project.title}
+              key={project.id}
               variants={cardVariant}
               whileHover={{ y: -6, scale: 1.015 }}
               transition={{ type: "spring", stiffness: 280 }}
               className="group flex flex-col rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800 overflow-hidden"
-              aria-label={`Proyecto: ${project.title}`}
+              aria-label={`${t("Proyecto", "Project")}: ${t(project.title)}`}
             >
               {/* Preview */}
               {project.image ? (
@@ -91,7 +95,7 @@ export default function Projects() {
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image
                       src={project.image}
-                      alt={`Captura de ${project.title}${project.client ? " para " + project.client : ""}`}
+                      alt={`${t("Captura de", "Screenshot of")} ${t(project.title)}`}
                       fill
                       sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
@@ -99,7 +103,7 @@ export default function Projects() {
                   </div>
                   {project.isNew && (
                     <span className="absolute left-3 top-11 rounded-full bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">
-                      Nuevo
+                      {t("Nuevo", "New")}
                     </span>
                   )}
                   {project.status && (
@@ -120,7 +124,7 @@ export default function Projects() {
                           }`}
                         />
                       </span>
-                      {project.status === "live" ? "En producción" : "Próximo lanzamiento"}
+                      {project.status === "live" ? t("En producción", "Live") : t("Próximo lanzamiento", "Coming soon")}
                     </span>
                   )}
                 </div>
@@ -136,25 +140,30 @@ export default function Projects() {
 
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                  {project.title}
+                  {t(project.title)}
                 </h3>
                 {project.client ? (
                   <p className="mb-2 mt-0.5 flex items-center gap-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400">
                     <Briefcase size={12} aria-hidden="true" />
-                    {project.client}
+                    {t(project.client)}
                   </p>
                 ) : (
                   <div className="mb-2" />
                 )}
+                {project.enterprise && (
+                  <p className="mb-3 w-fit rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                    {t("Sistema empresarial", "Business system")}
+                  </p>
+                )}
                 <p className="mb-4 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-                  {project.description}
+                  {t(project.description)}
                 </p>
 
                 {/* Stack */}
                 <div
                   className="mb-4 flex flex-wrap gap-1.5"
                   role="list"
-                  aria-label={`Tecnologías usadas en ${project.title}`}
+                  aria-label={`${t("Tecnologías usadas en", "Technologies used in")} ${t(project.title)}`}
                 >
                   {project.stack.map((tech) => (
                     <span key={tech} role="listitem">
@@ -164,19 +173,27 @@ export default function Projects() {
                 </div>
 
                 {/* Links */}
-                <div className="flex gap-4" role="list" aria-label="Links del proyecto">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <button
+                    type="button"
+                    onClick={() => openCase(project.id)}
+                    aria-haspopup="dialog"
+                    aria-label={`${t("Ver caso completo de", "View full case for")} ${t(project.title)}`}
+                    className="rounded text-sm font-semibold text-indigo-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-indigo-400"
+                  >
+                    {t("Ver caso completo", "View full case")}
+                  </button>
                   {project.github && (
                     <motion.a
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      role="listitem"
-                      aria-label={`Ver código de ${project.title} en GitHub`}
+                      aria-label={`${t("Código en GitHub de", "GitHub code for")} ${t(project.title)}`}
                       whileHover={{ x: 3 }}
                       className="flex items-center gap-1.5 text-sm text-gray-500 transition-colors hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded dark:text-gray-400 dark:hover:text-indigo-400"
                     >
                       <GitHubIcon size={15} />
-                      Código
+                      {t("Código", "Code")}
                     </motion.a>
                   )}
                   {project.demo && (
@@ -184,13 +201,12 @@ export default function Projects() {
                       href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      role="listitem"
-                      aria-label={`${project.image ? "Visitar sitio" : "Ver demo"} de ${project.title}`}
+                      aria-label={`${t("Visitar sitio de", "Visit site of")} ${t(project.title)}`}
                       whileHover={{ x: 3 }}
                       className="flex items-center gap-1.5 text-sm text-gray-500 transition-colors hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded dark:text-gray-400 dark:hover:text-indigo-400"
                     >
                       <ExternalLink size={15} />
-                      {project.image ? "Visitar sitio" : "Demo"}
+                      {t("Visitar sitio", "Visit site")}
                     </motion.a>
                   )}
                 </div>
@@ -198,6 +214,10 @@ export default function Projects() {
             </SpotlightCard>
           ))}
         </motion.div>
+
+        {projects.map((project) => (
+          <CaseDialog key={project.id} project={project} />
+        ))}
       </div>
     </section>
   );

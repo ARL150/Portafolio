@@ -6,9 +6,11 @@ import { ArrowRight, Download, MessageCircle } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import { githubUrl, linkedinUrl, whatsappUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import type { Text } from "@/lib/lang";
+import { useLang } from "@/lib/i18n";
 
 interface Props {
-  links: { label: string; href: string }[];
+  links: { label: Text; href: string }[];
   active: string;
   onClose: () => void;
 }
@@ -17,6 +19,7 @@ const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
 /** Menú móvil a pantalla completa. Se monta solo mientras está abierto. */
 export default function MobileMenu({ links, active, onClose }: Props) {
+  const { t } = useLang();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -53,7 +56,7 @@ export default function MobileMenu({ links, active, onClose }: Props) {
       transition={{ duration: 0.2 }}
       className="fixed inset-0 z-[70] flex flex-col overflow-y-auto overscroll-contain bg-white px-6 pb-6 pt-20 dark:bg-gray-950 lg:hidden"
     >
-      <nav aria-label="Menú móvil" className="flex flex-1 flex-col justify-center">
+      <nav aria-label={t("Menú móvil", "Mobile menu")} className="flex flex-1 flex-col justify-center">
         <ul role="list">
           {links.map((link, i) => {
             const current = active === link.href;
@@ -75,7 +78,7 @@ export default function MobileMenu({ links, active, onClose }: Props) {
                       : "text-gray-900 active:bg-gray-100 dark:text-white dark:active:bg-gray-900"
                   )}
                 >
-                  {link.label}
+                  {t(link.label)}
                   {current && <ArrowRight size={20} aria-hidden="true" />}
                 </a>
               </motion.li>
@@ -96,7 +99,7 @@ export default function MobileMenu({ links, active, onClose }: Props) {
           className="flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-indigo-600 font-semibold text-indigo-600 dark:border-indigo-400 dark:text-indigo-400"
         >
           <Download size={17} aria-hidden="true" />
-          Mi CV
+          {t("Mi CV", "Résumé")}
         </a>
         <a
           href={whatsappUrl}

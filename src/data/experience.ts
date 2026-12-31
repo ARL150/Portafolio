@@ -1,88 +1,124 @@
+import { tx, type Text } from "@/lib/lang";
+
 export interface ExperienceItem {
-  type: "work" | "education";
-  title: string;
-  organization: string;
-  location: string;
-  period: string;
-  description: string;
-  bullets?: string[];
+  title: Text;
+  organization: Text;
+  location: Text;
+  period: Text;
+  url?: string;
+  bullets: Text[];
 }
+
+const ags = tx("Aguascalientes, México", "Aguascalientes, Mexico");
 
 export const workExperience: ExperienceItem[] = [
   {
-    type: "work",
-    title: "Desarrollador Freelance",
-    organization: "Clientes del sector comercial",
-    location: "Aguascalientes, México",
-    period: "2024 – Actualidad",
-    description: "Desarrollo de sistemas web a medida cubriendo el ciclo completo.",
+    title: tx("Desarrollador de software freelance", "Freelance software developer"),
+    organization: tx("Softnext y clientes independientes", "Softnext and independent clients"),
+    location: ags,
+    period: tx("2024 – Actualidad", "2024 – Present"),
+    url: "https://www.softnext.tech",
     bullets: [
-      "Sistemas web desde levantamiento de requerimientos hasta despliegue en producción.",
-      "Interfaces en React y Angular sobre servicios Node.js con Supabase y Firebase.",
-      "Configuración de servidores, dominios y hosting para cada proyecto.",
-      "Traducción de necesidades de clientes sin perfil técnico en entregas por etapas.",
+      tx("Sistemas empresariales, tiendas en línea y sitios web, desde los requerimientos hasta producción.", "Business systems, online stores and websites, from requirements to production."),
+      tx("Interfaces en React, Astro y Angular sobre servicios Node.js con Supabase y Firebase.", "React, Astro and Angular interfaces on Node.js services with Supabase and Firebase."),
+      tx("Tiendas en Shopify con catálogo, pagos y envíos para tres marcas.", "Shopify stores with catalog, payments and shipping for three brands."),
+      tx("Configuración de servidores, dominios y hosting, y mantenimiento después de la entrega.", "Server, domain and hosting setup, plus maintenance after delivery."),
+      tx("Trato directo con clientes sin perfil técnico y entregas por etapas.", "Direct work with non-technical clients and phased deliveries."),
     ],
   },
   {
-    type: "work",
-    title: "Apoyo en Área Tecnológica",
+    title: tx("Apoyo en área tecnológica", "Technology support"),
     organization: "Notaría 32",
-    location: "Aguascalientes, México",
-    period: "2021 – Actualidad",
-    description: "Automatización y mejoras tecnológicas en procesos administrativos.",
+    location: ags,
+    period: tx("2021 – Actualidad", "2021 – Present"),
     bullets: [
-      "Automatizó tareas repetitivas del proceso documental, reduciendo tiempos operativos.",
-      "Implementó flujos digitales sustituyendo controles manuales en papel.",
-      "Soporte y mantenimiento de sistemas internos y equipo de cómputo.",
+      tx("Automatización de tareas repetitivas del proceso documental, con menos tiempo para armar y consultar expedientes.", "Automated repetitive document tasks, cutting the time needed to assemble and look up case files."),
+      tx("Flujos digitales en lugar de controles manuales en papel.", "Digital workflows in place of manual paper controls."),
+      tx("Soporte y mantenimiento de sistemas internos y equipo de cómputo.", "Support and maintenance of internal systems and computer equipment."),
     ],
   },
   {
-    type: "work",
-    title: "Asistente de Oficina",
+    title: tx("Asistente de oficina", "Office assistant"),
     organization: "Despacho Lic. José de Jesús Robledo Muñoz",
-    location: "Aguascalientes, México",
+    location: ags,
     period: "2019 – 2021",
-    description: "Atención al público y apoyo operativo.",
     bullets: [
-      "Atención al público y gestión de trámites ante instancias gubernamentales.",
-      "Soporte en paquetería Office para la operación diaria del despacho.",
+      tx("Atención al público y gestión de trámites ante instancias gubernamentales.", "Customer service and filings with government agencies."),
+      tx("Soporte en paquetería Office para la operación diaria del despacho.", "Microsoft Office support for the firm's daily work."),
     ],
   },
 ];
 
-export const education: ExperienceItem[] = [
+/** Etapas del ciclo de desarrollo en las que participa. */
+export const lifecycle: { step: Text; text: Text }[] = [
+  { step: tx("Requerimientos", "Requirements"), text: tx("Hablo con el cliente y lo convierto en especificaciones.", "I talk with the client and turn it into specifications.") },
+  { step: tx("Arquitectura", "Architecture"), text: tx("Defino datos, roles y tecnologías antes de programar.", "I define data, roles and technologies before coding.") },
+  { step: tx("Desarrollo", "Development"), text: tx("Construyo interfaz, servidor y base de datos.", "I build the interface, server and database.") },
+  { step: tx("Pruebas", "Testing"), text: tx("Reviso tipos, compilación y uso en celular y computadora.", "I check types, builds and use on phone and desktop.") },
+  { step: tx("Despliegue", "Deployment"), text: tx("Publico con dominio, DNS y variables de entorno.", "I publish with domain, DNS and environment variables.") },
+  { step: tx("Mantenimiento", "Maintenance"), text: tx("Doy soporte y sigo mejorando después de la entrega.", "I support it and keep improving it after delivery.") },
+];
+
+export interface EducationItem extends ExperienceItem {
+  completed?: Text;
+  badges?: { text: Text; kind: "grade" | "award" | "rank" }[];
+}
+
+export const education: EducationItem[] = [
   {
-    type: "education",
-    title: "Ingeniería en Sistemas Computacionales",
+    title: tx("Ingeniería en Sistemas Computacionales", "B.Eng. in Computer Systems Engineering"),
     organization: "Universidad Autónoma de Aguascalientes",
-    location: "Aguascalientes, México",
+    location: ags,
     period: "2022 – 2026",
-    description: "Carrera concluida en diciembre de 2026. Promedio general: 9.65 / 10.",
+    url: "https://www.uaa.mx/portal/",
+    completed: tx("Carrera concluida", "Degree program completed"),
+    badges: [
+      { text: tx("Promedio: 9.65 / 10", "GPA: 9.65 / 10"), kind: "grade" },
+      { text: tx("EGEL-CENEVAL: Desempeño Sobresaliente", "EGEL-CENEVAL: Outstanding Performance"), kind: "award" },
+    ],
     bullets: [
-      "Carrera concluida en diciembre de 2026.",
-      "Promedio general: 9.65 / 10.",
-      "Testimonio de Desempeño Sobresaliente en el EGEL-CENEVAL de Ingeniería Computacional (2026), el nivel más alto del examen nacional de egreso.",
-      "Enfoque en desarrollo de software, bases de datos y redes.",
+      tx("Carrera concluida en diciembre de 2026.", "Completed in December 2026."),
+      tx(
+        "Desempeño Sobresaliente en el EGEL-CENEVAL (septiembre de 2026), el nivel más alto del examen nacional de egreso.",
+        "Outstanding Performance in the EGEL-CENEVAL (September 2026), the highest level of Mexico's national graduation exam."
+      ),
+      tx("Proyecto de bases de datos distribuidas: NovaPOS, con 4 nodos de MongoDB.", "Distributed databases project: NovaPOS, with 4 MongoDB nodes."),
     ],
   },
   {
-    type: "education",
-    title: "Intercambio Académico",
-    organization: "Universidad de Granada — E.T.S. de Ingenierías Informática y de Telecomunicación",
-    location: "Granada, España",
+    title: tx("Intercambio académico", "Academic exchange"),
+    organization: tx("Universidad de Granada — E.T.S. de Ingenierías Informática y de Telecomunicación", "University of Granada — School of Computer Science and Telecommunications Engineering"),
+    location: tx("Granada, España", "Granada, Spain"),
     period: "2025",
-    description: "Intercambio académico internacional.",
+    url: "https://etsiit.ugr.es/",
+    badges: [{ text: tx("Top 300 mundial — QS Rankings", "Top 300 worldwide — QS Rankings"), kind: "rank" }],
     bullets: [
-      "Intercambio en la E.T.S. de Ingenierías Informática y de Telecomunicación.",
+      tx("Seguridad en sistemas operativos, con prácticas en Linux.", "Operating systems security, with hands-on Linux labs."),
+      tx("Gestión de recursos digitales.", "Digital resource management."),
+      tx("Compresión y recuperación de información multimedia.", "Multimedia information compression and retrieval."),
     ],
   },
   {
-    type: "education",
-    title: "Educación Media Superior",
+    title: tx("Educación media superior", "High school"),
     organization: "Colegio Cristóbal Colón",
-    location: "Aguascalientes, México",
+    location: ags,
     period: "2019 – 2022",
-    description: "",
     bullets: [],
   },
+];
+
+/** Áreas de la carrera. Son temas de formación, no una lista de materias. */
+export const studyAreas: Text[] = [
+  tx("Ingeniería de software", "Software engineering"),
+  tx("Programación", "Programming"),
+  tx("Algoritmos", "Algorithms"),
+  tx("Estructuras de datos", "Data structures"),
+  tx("Bases de datos", "Databases"),
+  tx("Redes", "Networks"),
+  tx("Sistemas operativos", "Operating systems"),
+  tx("Arquitectura de computadoras", "Computer architecture"),
+  tx("Ingeniería de requerimientos", "Requirements engineering"),
+  tx("Calidad de software", "Software quality"),
+  tx("Seguridad informática", "Information security"),
+  tx("Computación en la nube", "Cloud computing"),
 ];
