@@ -47,31 +47,27 @@ const inputClass =
   "w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-base text-gray-900 placeholder-gray-400 transition-colors focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:border-gray-700 dark:bg-gray-950 dark:text-white dark:placeholder-gray-500";
 
 export default function Contact() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const data = { ...Object.fromEntries(new FormData(form)), lang };
+    const post = (url: string) =>
+      fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
     setStatus("sending");
 
     try {
-      const res = await fetch("https://formspree.io/f/xwlpvvgl", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(e.currentTarget))),
-      });
-
-      if (res.ok) {
-        setStatus("sent");
-        (e.target as HTMLFormElement).reset();
-        setTimeout(() => setStatus("idle"), 5000);
-      } else {
-        setStatus("error");
-        setTimeout(() => setStatus("idle"), 4000);
-      }
+      let res = await post("/api/contact");
+      // Respaldo: si el envío propio no está disponible, el mensaje sale por Formspree y no se pierde
+      if (res.status >= 500) res = await post("https://formspree.io/f/xwlpvvgl");
+      if (!res.ok) throw new Error();
+      setStatus("sent");
+      form.reset();
     } catch {
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 4000);
+      setTimeout(() => setStatus("idle"), 6000);
     }
   };
 
@@ -126,9 +122,14 @@ export default function Contact() {
           {/* Formulario */}
           <form
             onSubmit={handleSubmit}
-            className="space-y-4 p-5 sm:space-y-5 sm:p-8"
+            className="space-y-4 p-5 sm:space-y-5 sm:p-8 relative"
             aria-label={t("Formulario de contacto", "Contact form")}
           >
+            {/* Trampa para bots: fuera de la vista, del teclado y de los lectores de pantalla */}
+            <div aria-hidden="true" className="absolute -left-[9999px]">
+              <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-label="Website" />
+            </div>
+
             <fieldset>
               <legend className="mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">{t("¿Sobre qué es?", "What is it about?")}</legend>
               <div className="flex flex-wrap gap-2">
@@ -151,6 +152,7 @@ export default function Contact() {
               <input
                 id="contact-name"
                 name="name"
+                maxLength={80}
                 type="text"
                 required
                 autoComplete="name"
@@ -183,6 +185,7 @@ export default function Contact() {
               <textarea
                 id="contact-message"
                 name="message"
+                maxLength={4000}
                 required
                 rows={4}
                 placeholder={t("Cuéntame del equipo, el puesto o la idea", "Tell me about the team, the position or the idea")}
@@ -230,7 +233,7 @@ export default function Contact() {
             </motion.div>
             {status === "sent" && (
               <p role="status" className="text-center text-sm text-green-600 dark:text-green-400">
-                {t("Gracias por escribirme, te respondo pronto.", "Thanks for writing, I'll reply soon.")}
+                {t("Gracias por escribirme, te respondo pronto a tu correo.", "Thanks for writing, I'll reply to your email soon.")}
               </p>
             )}
             {status === "error" && (

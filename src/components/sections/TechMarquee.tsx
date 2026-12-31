@@ -1,7 +1,7 @@
 "use client";
 
 import TechLogo, { techIconId } from "@/components/ui/TechLogo";
-import { techRows, type Tech } from "@/data/tech";
+import { allTech, techRows, type Tech } from "@/data/tech";
 import { useLang } from "@/lib/i18n";
 
 function Row({ items, reverse }: { items: Tech[]; reverse?: boolean }) {
@@ -44,7 +44,7 @@ export default function TechMarquee() {
     <section aria-label={t("Tecnologías con las que trabajo", "Technologies I work with")} className="py-5 sm:py-12">
       {/* Cada trazo se define una sola vez y las copias lo reutilizan */}
       <svg aria-hidden="true" className="absolute h-0 w-0">
-        {techRows.flat().map((tech) => (
+        {allTech.map((tech) => (
           <symbol key={tech.name} id={techIconId(tech.name)} viewBox="0 0 24 24">
             <path d={tech.path} />
           </symbol>

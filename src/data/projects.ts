@@ -396,13 +396,3 @@ export const projects: Project[] = [
     },
   },
 ];
-
-const live = projects.filter((p) => p.status === "live");
-
-/** Sitios y sistemas publicados hoy. */
-export const liveCount = live.length;
-
-/** Clientes distintos con al menos un proyecto publicado (sin contar los propios). */
-export const clientCount = new Set(
-  live.filter((p) => p.category !== "propio").map((p) => (typeof p.client === "string" ? p.client : p.client?.es))
-).size;

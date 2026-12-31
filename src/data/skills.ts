@@ -7,7 +7,7 @@ export const levels: { id: Level; label: Text; hint: Text; dot: string }[] = [
   { id: "core", label: "Core stack", hint: tx("Lo que uso con más frecuencia", "What I use most often"), dot: "bg-indigo-500" },
   { id: "pro", label: tx("Experiencia profesional", "Professional experience"), hint: tx("Usado en proyectos reales", "Used in real projects"), dot: "bg-emerald-500" },
   { id: "academic", label: tx("Formación académica", "Academic knowledge"), hint: tx("Visto en la universidad y en cursos", "Learned at university and in courses"), dot: "bg-amber-500" },
-  { id: "tool", label: tx("Herramientas", "Additional tools"), hint: tx("Apoyo en el trabajo diario", "Everyday support tools"), dot: "bg-gray-400" },
+  { id: "tool", label: tx("Herramientas", "Additional tools"), hint: tx("También las sé usar", "I also know how to use them"), dot: "bg-gray-400" },
 ];
 
 export type SkillIcon = "plug" | "code" | "monitor" | "server" | "database" | "cloud" | "devops" | "shop" | "seo" | "tools";
@@ -55,6 +55,7 @@ export const technicalSkills: TechCategory[] = [
       ...core("Node.js", "REST APIs"),
       ...pro("Express.js", tx("Integración de APIs", "API integrations"), tx("Autenticación", "Authentication"), "OAuth 2.0", tx("Tareas programadas (cron)", "Scheduled jobs (cron)"), tx("Desarrollo del lado del servidor", "Server-side development"), "WebSockets", tx("Generación de PDF y Word", "PDF and Word generation")),
       ...academic("FastAPI", ".NET"),
+      ...tool("GraphQL", "Strapi"),
     ],
   },
   {
@@ -73,9 +74,9 @@ export const technicalSkills: TechCategory[] = [
     color: "from-orange-500 to-amber-500",
     skills: [
       ...core("Vercel", tx("Despliegue en la nube", "Cloud deployment"), tx("Dominios y DNS", "Domains & DNS")),
-      ...pro("Firebase Hosting", "Vercel Blob", tx("Servidores VPS", "VPS servers"), "cPanel"),
+      ...pro("Hostinger", "GoDaddy", tx("HTTPS y Let's Encrypt", "HTTPS & Let's Encrypt"), "Firebase Hosting", "Vercel Blob", tx("Servidores VPS", "VPS servers"), "cPanel"),
       ...academic("AWS (AWS Academy)", "Oracle Cloud"),
-      ...tool("Cloudflare"),
+      ...tool("Cloudflare", "Google Cloud", "Railway", "Render"),
     ],
   },
   {
@@ -85,7 +86,7 @@ export const technicalSkills: TechCategory[] = [
     skills: [
       ...core("Git", "GitHub"),
       ...pro(tx("Despliegue continuo", "Continuous deployment"), tx("Variables de entorno", "Environment variables"), tx("Configuración de servidores", "Server configuration")),
-      ...academic("Docker", "GitHub Actions (CI)", "Linux", tx("Virtualización", "Virtualization"), "Cisco Packet Tracer", tx("Pruebas con pytest y Vitest", "Testing with pytest and Vitest")),
+      ...academic("Docker", "GitHub Actions (CI/CD)", "Linux", tx("Virtualización", "Virtualization"), "Cisco Packet Tracer", tx("Pruebas con pytest y Vitest", "Testing with pytest and Vitest")),
     ],
   },
   {
@@ -113,7 +114,7 @@ export const technicalSkills: TechCategory[] = [
     category: tx("Marketing digital y SEO", "Digital marketing & SEO"),
     icon: "seo",
     color: "from-rose-500 to-red-500",
-    skills: pro(tx("SEO técnico", "Technical SEO"), tx("Datos estructurados (Schema.org)", "Structured data (Schema.org)"), "Google Search Console", "Meta Ads", tx("Optimización de catálogos", "Catalog optimization")),
+    skills: pro(tx("SEO técnico", "Technical SEO"), tx("Datos estructurados (Schema.org)", "Structured data (Schema.org)"), "Google Search Console", "Google Business", "PageSpeed Insights", "Meta Business Suite", "Meta Ads", tx("Optimización de catálogos", "Catalog optimization")),
   },
   {
     category: tx("Herramientas de desarrollo", "Development tools"),

@@ -1,46 +1,19 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
-import { motion, useInView, animate } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
+import LitPhrase from "@/components/ui/LitPhrase";
 import SectionTitle from "@/components/ui/SectionTitle";
-import { clientCount, liveCount } from "@/data/projects";
-import { tx } from "@/lib/lang";
 import { useLang } from "@/lib/i18n";
 
-const stats = [
-  { end: liveCount,   suffix: "",  label: tx("Proyectos en producción", "Projects in production"), decimals: 0 },
-  { end: clientCount, suffix: "",  label: tx("Clientes", "Clients"),             decimals: 0 },
-  { end: 2,           suffix: "+", label: tx("Años como freelance", "Years freelancing"),  decimals: 0 },
-  { end: 9.65,        suffix: "",  label: tx("Promedio UAA", "GPA at UAA (out of 10)"),         decimals: 2 },
-];
-
-function CountUp({ end, suffix, decimals }: { end: number; suffix: string; decimals: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const format = (v: number) => v.toFixed(decimals);
-  // Parte del valor real: sin JavaScript, en buscadores y con movimiento reducido nunca se lee un cero
-  const [display, setDisplay] = useState(format(end));
-
-  useEffect(() => {
-    if (!inView || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const controls = animate(0, end, {
-      duration: 1.6,
-      ease: "easeOut",
-      onUpdate: (v) => setDisplay(v.toFixed(decimals)),
-    });
-    return controls.stop;
-  }, [inView, end, decimals]);
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {display}{suffix}
-    </span>
-  );
-}
+/** Cada paso del trabajo con su color */
+const accents = {
+  es: { diseño: "text-indigo-600 dark:text-indigo-400", programo: "text-cyan-600 dark:text-cyan-400", publico: "text-emerald-600 dark:text-emerald-400", cuidando: "text-orange-600 dark:text-orange-400" },
+  en: { design: "text-indigo-600 dark:text-indigo-400", build: "text-cyan-600 dark:text-cyan-400", ship: "text-emerald-600 dark:text-emerald-400", care: "text-orange-600 dark:text-orange-400" },
+};
 
 export default function About() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   return (
     <section id="sobre-mi" aria-label={t("Sobre mí", "About me")} className="px-4 py-12 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-5xl">
@@ -101,28 +74,17 @@ export default function About() {
                 "I'm interested in web architecture, databases, the cloud and automating what is still done by hand."
               )}
             </p>
-
-            {/* Stats con count-up */}
-            <div className="grid grid-cols-4 gap-2 pt-2 sm:grid-cols-2 sm:gap-4 sm:pt-4" role="list" aria-label={t("Estadísticas", "Stats")}>
-              {stats.map((stat, i) => (
-                <motion.div
-                  key={i}
-                  role="listitem"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
-                  whileHover={{ scale: 1.06 }}
-                  className="text-center rounded-xl bg-gray-50 px-1 py-3 dark:bg-gray-800/60 sm:p-4"
-                >
-                  <p className="text-xl font-extrabold text-indigo-600 sm:text-3xl dark:text-indigo-400">
-                    <CountUp end={stat.end} suffix={stat.suffix} decimals={stat.decimals} />
-                  </p>
-                  <p className="text-[11px] leading-tight text-gray-600 dark:text-gray-400 sm:text-sm">{t(stat.label)}</p>
-                </motion.div>
-              ))}
-            </div>
           </motion.div>
+        </div>
+
+        <div className="mt-14 sm:mt-28">
+          <LitPhrase
+            text={t(
+              "Convierto trabajo hecho a mano en software que la gente usa de verdad. Lo diseño, lo programo, lo publico y lo sigo cuidando.",
+              "I turn work done by hand into software people actually use. I design it, build it, ship it and keep taking care of it."
+            )}
+            accents={accents[lang]}
+          />
         </div>
       </div>
     </section>

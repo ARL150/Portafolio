@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Cloud, Code2, Database, GitBranch, Megaphone, Monitor, Plug, Server, ShoppingBag, Wrench } from "lucide-react";
 import TechLogo from "@/components/ui/TechLogo";
 import { levels, technicalSkills, type SkillIcon } from "@/data/skills";
-import { techRows } from "@/data/tech";
+import { allTech } from "@/data/tech";
 import { useLang } from "@/lib/i18n";
 
 const icons: Record<SkillIcon, typeof Code2> = {
@@ -14,11 +14,12 @@ const icons: Record<SkillIcon, typeof Code2> = {
 };
 
 const daily = ["React", "Next.js", "Astro", "TypeScript", "JavaScript", "Tailwind CSS", "Node.js", "Supabase", "PostgreSQL", "Vercel", "Git", "GitHub"];
-const colors = new Map(techRows.flat().map((x) => [x.name, x.color]));
+const colors = new Map(allTech.map((x) => [x.name, x.color]));
 
 /** Nombres de la lista que no coinciden tal cual con el nombre del logo */
 const alias: Record<string, string> = {
-  "Express.js": "Express", "AWS (AWS Academy)": "AWS", "GitHub Actions (CI)": "GitHub", "Google Calendar API": "Google Calendar",
+  "Apps instalables (PWA)": "PWA", "Installable apps (PWA)": "PWA", "React Native": "React", "HTTPS y Let's Encrypt": "Let's Encrypt", "HTTPS & Let's Encrypt": "Let's Encrypt", "PageSpeed Insights": "PageSpeed", "Meta Business Suite": "Meta Ads",
+  "Express.js": "Express", "AWS (AWS Academy)": "AWS", "GitHub Actions (CI/CD)": "GitHub", "Google Calendar API": "Google Calendar",
   "Google Search Console": "Search Console", "Cisco Packet Tracer": "Cisco", "Firebase Hosting": "Firebase", "Vercel Blob": "Vercel", "Vercel Analytics": "Vercel",
 };
 

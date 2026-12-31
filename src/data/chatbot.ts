@@ -1,5 +1,5 @@
 import { certifications } from "./certifications";
-import { clientCount, liveCount, projects } from "./projects";
+import { projects } from "./projects";
 import { technicalSkills } from "./skills";
 import { cvFiles, githubUrl, linkedinUrl, phoneDisplay, whatsappUrl } from "@/lib/site";
 import { translate, type Lang, type Translate } from "@/lib/lang";
@@ -91,8 +91,8 @@ const intents: Intent[] = [
     keys: ["proyecto", "proyectos", "portafolio", "trabajos", "cliente", "clientes", "marie", "aco", "notaria", "valenne", "padrinos", "novapos", "ejemplos", "project", "projects", "portfolio", "client", "clients", "examples"],
     reply: (t) => ({
       text: t(
-        `Tiene ${liveCount} sitios y sistemas en producción, contando los de ${clientCount} clientes y su propio estudio. Los más recientes:`,
-        `He has ${liveCount} sites and systems in production, including work for ${clientCount} clients and his own studio. The most recent:`
+        "Tiene sitios y sistemas en producción para clientes de distintos giros y para su propio estudio. Los más recientes:",
+        "He has sites and systems in production for clients in different industries and for his own studio. The most recent:"
       ),
       links: [
         ...projects.filter((p) => p.isNew && p.demo).map((p) => ({ label: t(p.title), href: p.demo! })),
