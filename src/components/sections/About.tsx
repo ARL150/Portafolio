@@ -2,11 +2,19 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { GraduationCap, MapPin, Plane, Rocket } from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { useLang } from "@/lib/i18n";
 
 export default function About() {
   const { t } = useLang();
+  // `at`: dónde flota cada uno sobre la orilla de la foto en pantallas grandes, sin tapar la cara
+  const highlights = [
+    { icon: GraduationCap, color: "from-indigo-500 to-blue-600", title: t("Ingeniería terminada", "Engineering degree"), text: "UAA", at: "md:-left-3 md:top-5 lg:-left-10" },
+    { icon: Plane, color: "from-emerald-500 to-teal-600", title: t("Intercambio en España", "Exchange in Spain"), text: t("U. de Granada", "U. of Granada"), at: "md:-right-3 md:bottom-28 lg:-right-10" },
+    { icon: Rocket, color: "from-amber-500 to-orange-600", title: t("Fundador", "Founder"), text: "Softnext", at: "md:-left-3 md:bottom-12 lg:-left-10" },
+    { icon: MapPin, color: "from-cyan-500 to-sky-600", title: "Aguascalientes", text: "México", at: "md:-right-3 md:bottom-4 lg:-right-10 lg:bottom-auto lg:top-5" },
+  ];
   return (
     <section id="sobre-mi" aria-label={t("Sobre mí", "About me")} className="px-4 py-12 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-5xl">
@@ -15,19 +23,19 @@ export default function About() {
           subtitle={t("Un poco de contexto sobre quién soy y qué me mueve", "A bit of context on who I am and what drives me")}
         />
 
-        <div className="grid gap-6 md:grid-cols-2 md:gap-12 md:items-center">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-12 md:items-center">
           {/* Avatar */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
-            className="flex justify-center"
+            className="relative mx-auto flex w-full items-center gap-4 min-[375px]:gap-5 md:max-w-sm"
           >
             <motion.div
               whileHover={{ scale: 1.04, rotate: 1 }}
               transition={{ type: "spring", stiffness: 280 }}
-              className="relative aspect-square w-40 overflow-hidden rounded-3xl md:aspect-[4/5] md:w-full bg-gradient-to-b from-indigo-100 to-cyan-200 shadow-2xl shadow-indigo-950/15 ring-1 ring-gray-200 dark:ring-white/10 md:max-w-sm"
+              className="relative aspect-square w-28 shrink-0 min-[375px]:w-36 overflow-hidden rounded-3xl md:aspect-[4/5] md:w-full bg-gradient-to-b from-indigo-100 to-cyan-200 shadow-2xl shadow-indigo-950/15 ring-1 ring-gray-200 dark:ring-white/10 md:max-w-sm"
             >
               <Image
                 src="/images/profile.jpg"
@@ -39,6 +47,24 @@ export default function About() {
               {/* Degradado sutil en la base */}
               <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/20 to-transparent" />
             </motion.div>
+            <ul className="min-w-0 space-y-3 md:contents">
+              {highlights.map(({ icon: Icon, color, title, text, at }, i) => (
+                <motion.li
+                  key={title}
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.25 + i * 0.12, type: "spring", stiffness: 260, damping: 20 }}
+                  className={`flex items-center gap-2.5 md:absolute md:rounded-2xl md:bg-white md:py-2 md:pl-2 md:pr-4 md:shadow-xl md:shadow-indigo-950/15 md:ring-1 md:ring-gray-200 dark:md:bg-gray-900 dark:md:ring-white/10 ${at}`}
+                >
+                  <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white ${color}`}><Icon size={18} /></span>
+                  <span className="min-w-0 text-[13px] leading-tight text-gray-600 dark:text-gray-400">
+                    <span className="block font-bold text-gray-900 dark:text-white">{title}</span>
+                    {text}
+                  </span>
+                </motion.li>
+              ))}
+            </ul>
           </motion.div>
 
           {/* Texto */}
