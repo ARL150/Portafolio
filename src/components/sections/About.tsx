@@ -2,18 +2,11 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import LitPhrase from "@/components/ui/LitPhrase";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { useLang } from "@/lib/i18n";
 
-/** Cada paso del trabajo con su color */
-const accents = {
-  es: { diseño: "text-indigo-600 dark:text-indigo-400", programo: "text-cyan-600 dark:text-cyan-400", publico: "text-emerald-600 dark:text-emerald-400", cuidando: "text-orange-600 dark:text-orange-400" },
-  en: { design: "text-indigo-600 dark:text-indigo-400", build: "text-cyan-600 dark:text-cyan-400", ship: "text-emerald-600 dark:text-emerald-400", care: "text-orange-600 dark:text-orange-400" },
-};
-
 export default function About() {
-  const { lang, t } = useLang();
+  const { t } = useLang();
   return (
     <section id="sobre-mi" aria-label={t("Sobre mí", "About me")} className="px-4 py-12 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-5xl">
@@ -56,17 +49,10 @@ export default function About() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
             className="space-y-4 sm:space-y-5"
           >
-            <LitPhrase
-              text={t(
-                "Convierto trabajo hecho a mano en software que la gente usa de verdad. Lo diseño, lo programo, lo publico y lo sigo cuidando.",
-                "I turn work done by hand into software people actually use. I design it, build it, ship it and keep taking care of it."
-              )}
-              accents={accents[lang]}
-            />
             <p className="text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg">
               {t(
-                "Soy desarrollador de software full stack. A través de Softnext y de proyectos independientes construyo sistemas empresariales, tiendas en línea e integraciones para clientes reales, desde los requerimientos hasta el despliegue y el mantenimiento.",
-                "I'm a full stack software developer. Through Softnext and independent projects I build business systems, online stores and integrations for real clients, from requirements to deployment and maintenance."
+                "Soy Abraham Robledo, desarrollador de software full stack de Aguascalientes, México. A través de Softnext y de proyectos independientes construyo sistemas empresariales, tiendas en línea e integraciones para clientes reales, desde los requerimientos hasta el despliegue y el mantenimiento.",
+                "I'm Abraham Robledo, a full stack software developer from Aguascalientes, Mexico. Through Softnext and independent projects I build business systems, online stores and integrations for real clients, from requirements to deployment and maintenance."
               )}
             </p>
             <p className="text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg">
