@@ -175,8 +175,8 @@ export default function Education() {
 
         {/* Áreas de formación */}
         <div className="mt-12 text-center sm:mt-20">
-          <h3 className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl">{t("Áreas de formación", "Areas of study")}</h3>
-          <p className="mt-2 text-base text-gray-600 sm:text-lg dark:text-gray-400">{t("Lo que estudié y dónde lo llevé a la práctica", "What I studied and where I put it into practice")}</p>
+          <h3 className="bg-gradient-to-r from-indigo-600 to-cyan-600 bg-clip-text pb-1 text-3xl font-extrabold tracking-tight text-transparent sm:text-5xl">{t("Áreas de formación", "Areas of study")}</h3>
+          <p className="mt-2 text-base text-gray-600 sm:text-lg dark:text-gray-400">{t("Seis áreas de la carrera y dónde apliqué cada una", "Six areas of my degree and where I applied each one")}</p>
         </div>
         <StudyAreas />
       </div>

@@ -40,6 +40,26 @@
 /* Línea fina entre secciones: se nota dónde empieza cada una */
 main > section[id]:not(#inicio) { border-top: 1px solid rgb(148 163 184 / 0.16); }
 
+/* Flecha que invita a deslizar, hasta que la persona lo hace */
+@keyframes swipe-nudge { 0%, 60%, 100% { transform: none; } 20% { transform: translateX(-5px); } 40% { transform: translateX(6px); } }
+.swipe-nudge { animation: swipe-nudge 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .swipe-nudge { animation: none; } }
+
+/* Orilla que se desvanece: se nota que la fila sigue hacia la derecha */
+@media (max-width: 639px) {
+  .scroll-fade { padding-right: 3.5rem !important; mask-image: linear-gradient(90deg, black calc(100% - 3.5rem), transparent); }
+}
+
+/* Barra que se llena mientras algo rota solo */
+@keyframes rotate-fill { from { transform: scaleX(0); } }
+
+/* Los logos de uso diario se encienden en ola, cada uno con su color */
+.stack-glow { background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--tech) 34%, transparent), transparent 68%); }
+@keyframes stack-wave { 0%, 22%, 100% { opacity: 0.3; } 10% { opacity: 1; } }
+.stack-glow { opacity: 0.3; animation: stack-wave 6s ease-in-out infinite; }
+.group:hover > .stack-glow { opacity: 1; animation: none; }
+@media (prefers-reduced-motion: reduce) { .stack-glow { animation: none; opacity: 0.6; } }
+
 /* ── Íconos flotantes del inicio ── */
 @keyframes float-slow { 50% { translate: 0 -12px; } }
 .float-slow { animation: float-slow 6s ease-in-out infinite; }

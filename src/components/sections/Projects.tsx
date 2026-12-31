@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ChevronDown, ExternalLink, Briefcase } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/Icons";
+import RailHint from "@/components/ui/RailHint";
 import SectionTitle from "@/components/ui/SectionTitle";
 import Badge from "@/components/ui/Badge";
 import SpotlightCard from "@/components/ui/SpotlightCard";
@@ -44,7 +45,7 @@ export default function Projects() {
           subtitle={t("Sistemas empresariales y tiendas en producción para clientes reales, más proyectos académicos", "Business systems and stores in production for real clients, plus academic projects")}
         />
 
-        <div className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:mb-10 sm:flex-wrap sm:justify-center sm:px-0" role="group" aria-label={t("Filtrar proyectos", "Filter projects")}>
+        <div className="scroll-fade -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:mb-10 sm:flex-wrap sm:justify-center sm:px-0" role="group" aria-label={t("Filtrar proyectos", "Filter projects")}>
           {filters.map((f) => (
             <button
               key={f.id}
@@ -68,7 +69,8 @@ export default function Projects() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-40px" }}
-          className="rail grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
+          id="rail-proyectos"
+          className="rail relative grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
         >
           {matching.map((project, i) => (
             <SpotlightCard
@@ -215,6 +217,7 @@ export default function Projects() {
             </SpotlightCard>
           ))}
         </motion.div>
+        <RailHint key={`rail-${filter}-${all}`} railId="rail-proyectos" />
 
         {!all && matching.length > 6 && (
           <div className="mt-10 hidden text-center sm:block">

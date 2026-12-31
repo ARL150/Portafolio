@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { BadgeCheck, BookOpen, Brain, Code2, Compass, Globe, Layers, MessageSquare, Puzzle, type LucideIcon } from "lucide-react";
+import RailHint from "@/components/ui/RailHint";
 import SectionTitle from "@/components/ui/SectionTitle";
 import TechStack from "@/components/sections/TechStack";
 import SpotlightCard from "@/components/ui/SpotlightCard";
@@ -41,10 +42,10 @@ export default function Skills() {
 
   return (
     <section id="habilidades" aria-label={t("Habilidades", "Skills")} className="bg-gray-50 px-4 py-12 sm:px-6 sm:py-24 dark:bg-gray-900/50">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-6xl">
         <SectionTitle
           title={t("Habilidades", "Skills")}
-          subtitle={t("Tecnologías clasificadas según mi experiencia real", "Technologies grouped by my actual experience")}
+          subtitle={t("Con qué trabajo, cómo trabajo y en qué idiomas", "What I work with, how I work and in which languages")}
         />
 
         {/* Tabs */}
@@ -160,7 +161,7 @@ export default function Skills() {
               transition={{ duration: 0.3 }}
               className="mx-auto max-w-4xl"
             >
-              <motion.div variants={container} initial="hidden" animate="show" className="rail grid gap-5 md:grid-cols-2 lg:gap-6">
+              <motion.div variants={container} initial="hidden" animate="show" id="rail-idiomas" className="rail relative grid gap-5 md:grid-cols-2 lg:gap-6">
                 {languages.map((l, i) => (
                   <SpotlightCard
                     key={i}
@@ -216,6 +217,7 @@ export default function Skills() {
                   </SpotlightCard>
                 ))}
               </motion.div>
+              <RailHint railId="rail-idiomas" />
             </motion.div>
           )}
         </AnimatePresence>
