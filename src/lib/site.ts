@@ -1,4 +1,4 @@
-export const siteUrl = "https://portafolio-arl11.vercel.app";
+export const siteUrl = "https://www.abrahamrobledo.dev";
 
 export const phoneDisplay = "+52 449 898 6547";
 export const phoneUrl = "tel:+524498986547";
