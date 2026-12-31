@@ -177,7 +177,7 @@ export default function Hero() {
             {/* Contacto sutil debajo */}
             <a
               href="#contacto"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-gray-400 transition-colors hover:text-indigo-600 dark:text-gray-500 dark:hover:text-indigo-400"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 transition-colors hover:text-indigo-600 dark:text-gray-400 dark:hover:text-indigo-400"
             >
               {t("o escríbeme directamente", "or write to me directly")}
               <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -188,7 +188,7 @@ export default function Hero() {
           <motion.div
             variants={item}
             className="mt-10 flex items-center justify-center gap-6"
-            role="list"
+            role="group"
             aria-label={t("Redes sociales", "Social links")}
           >
             {socialLinks.map(({ href, label, icon }) => (
@@ -198,7 +198,6 @@ export default function Hero() {
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                 aria-label={t(label)}
-                role="listitem"
                 whileHover={{ scale: 1.25, y: -3 }}
                 whileTap={{ scale: 0.9 }}
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-700 shadow-sm transition-colors hover:border-indigo-500 hover:bg-indigo-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:border-indigo-400 dark:hover:bg-indigo-500"

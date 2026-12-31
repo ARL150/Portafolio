@@ -62,7 +62,7 @@ export const technicalSkills: TechCategory[] = [
     icon: "database",
     color: "from-emerald-500 to-teal-500",
     skills: [
-      ...core("Supabase", "PostgreSQL", tx("Consultas SQL", "SQL queries")),
+      ...core("Supabase", "PostgreSQL"),
       ...pro("Firebase", tx("Diseño de bases de datos", "Database design"), tx("Modelado de datos", "Data modeling"), tx("Permisos por rol (RLS)", "Role-based access (RLS)")),
       ...academic("MongoDB", "MySQL", "Microsoft SQL Server", tx("Bases de datos en tiempo real", "Real-time databases")),
     ],
@@ -73,7 +73,7 @@ export const technicalSkills: TechCategory[] = [
     color: "from-orange-500 to-amber-500",
     skills: [
       ...core("Vercel", tx("Despliegue en la nube", "Cloud deployment"), tx("Dominios y DNS", "Domains & DNS")),
-      ...pro("Supabase Cloud", "Firebase Hosting", "Vercel Blob", tx("Servidores VPS", "VPS servers"), "cPanel"),
+      ...pro("Firebase Hosting", "Vercel Blob", tx("Servidores VPS", "VPS servers"), "cPanel"),
       ...academic("AWS (AWS Academy)", "Oracle Cloud"),
       ...tool("Cloudflare"),
     ],
@@ -119,7 +119,7 @@ export const technicalSkills: TechCategory[] = [
     category: tx("Herramientas de desarrollo", "Development tools"),
     icon: "tools",
     color: "from-slate-500 to-gray-600",
-    skills: tool("Visual Studio Code", "Visual Studio", "Postman", "npm", "ESLint", "Selenium", "MATLAB", tx("Terminal y CLI de Linux", "Terminal & Linux CLI"), "Figma", "Supabase Dashboard", "Firebase Console", "Vercel Dashboard", "Cloudflare Dashboard"),
+    skills: tool("Visual Studio Code", "Visual Studio", "Postman", "npm", "ESLint", "Selenium", "MATLAB", "Figma"),
   },
 ];
 

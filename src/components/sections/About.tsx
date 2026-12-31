@@ -18,14 +18,16 @@ const stats = [
 function CountUp({ end, suffix, decimals }: { end: number; suffix: string; decimals: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [display, setDisplay] = useState("0");
+  const format = (v: number) => v.toFixed(decimals);
+  // Parte del valor real: sin JavaScript, en buscadores y con movimiento reducido nunca se lee un cero
+  const [display, setDisplay] = useState(format(end));
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const controls = animate(0, end, {
       duration: 1.6,
       ease: "easeOut",
-      onUpdate: (v) => setDisplay(decimals > 0 ? v.toFixed(decimals) : Math.round(v).toString()),
+      onUpdate: (v) => setDisplay(v.toFixed(decimals)),
     });
     return controls.stop;
   }, [inView, end, decimals]);
@@ -104,7 +106,7 @@ export default function About() {
             <div className="grid grid-cols-2 gap-3 pt-4 sm:gap-4" role="list" aria-label={t("Estadísticas", "Stats")}>
               {stats.map((stat, i) => (
                 <motion.div
-                  key={stat.end}
+                  key={i}
                   role="listitem"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}

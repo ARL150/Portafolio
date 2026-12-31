@@ -88,7 +88,7 @@ export default function Experience() {
                       <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300">
                         {t(item.period)}
                       </span>
-                      <span className="flex items-center gap-1 text-xs text-gray-400">
+                      <span className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
                         <MapPin size={11} aria-hidden="true" />
                         {t(item.location)}
                       </span>

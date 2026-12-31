@@ -13,7 +13,7 @@ const ags = tx("Aguascalientes, México", "Aguascalientes, Mexico");
 
 export const workExperience: ExperienceItem[] = [
   {
-    title: tx("Desarrollador de software freelance", "Freelance software developer"),
+    title: tx("Fundador y desarrollador de software freelance", "Founder and freelance software developer"),
     organization: tx("Softnext y clientes independientes", "Softnext and independent clients"),
     location: ags,
     period: tx("2024 – Actualidad", "2024 – Present"),

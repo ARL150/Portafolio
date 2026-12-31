@@ -23,7 +23,13 @@ function Row({ items, reverse }: { items: Tech[]; reverse?: boolean }) {
               <span className="tech-icon flex h-12 w-12 items-center justify-center rounded-xl">
                 <TechLogo name={t.name} className="h-7 w-7 text-gray-900 dark:text-white" />
               </span>
-              <span className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">{t.name}</span>
+              {/* En las copias el nombre se pinta con CSS: se ve igual, pero en el texto de la página aparece una sola vez */}
+              <span
+                data-name={n > 0 ? t.name : undefined}
+                className={`text-lg font-semibold tracking-tight text-gray-900 dark:text-white ${n > 0 ? "before:content-[attr(data-name)]" : ""}`}
+              >
+                {n === 0 && t.name}
+              </span>
             </li>
           ))}
         </ul>

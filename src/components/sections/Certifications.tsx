@@ -103,7 +103,7 @@ export default function Certifications() {
                         {cert.issuer}
                       </p>
                       {cert.program && (
-                        <p className="mt-0.5 text-xs text-gray-400 dark:text-gray-500 italic">
+                        <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400 italic">
                           {t(cert.program)}
                         </p>
                       )}

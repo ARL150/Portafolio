@@ -70,6 +70,32 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "softnext",
+    title: "Softnext",
+    client: tx("Mi estudio de desarrollo · Fundador", "My development studio · Founder"),
+    description: tx(
+      "Mi iniciativa de desarrollo: sistemas web, paneles administrativos, automatización e integraciones a la medida para negocios.",
+      "My development venture: web systems, admin panels, automation and custom integrations for businesses."
+    ),
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Brevo"],
+    category: "propio",
+    demo: "https://www.softnext.tech/",
+    image: "/images/projects/softnext.webp",
+    status: "live",
+    study: {
+      problem: tx("Muchos negocios trabajan con hojas de cálculo, papel o programas que no se adaptan a su forma de operar.", "Many businesses rely on spreadsheets, paper or software that doesn't fit how they work."),
+      built: tx("La marca, el sitio y la forma de trabajo: descubrimiento, diseño, desarrollo, pruebas, entrega y soporte.", "The brand, the website and the process: discovery, design, development, testing, delivery and support."),
+      features: [
+        tx("Catálogo de servicios con su proceso", "Service catalog with its process"),
+        tx("Citas conectadas con Google Calendar", "Appointments connected to Google Calendar"),
+        tx("Confirmaciones y recordatorios por correo con Brevo", "Email confirmations and reminders with Brevo"),
+        tx("Casos de clientes reales", "Real client case studies"),
+        tx("Asistente con respuestas automáticas", "Assistant with automatic answers"),
+      ],
+      result: tx("Desde aquí desarrollé los proyectos de clientes de este portafolio.", "The client projects in this portfolio were built from here."),
+    },
+  },
+  {
     id: "aco",
     title: "ACO Consultores",
     client: tx("Consultoría empresarial · Xalapa, Veracruz", "Business consulting · Xalapa, Veracruz"),
@@ -100,6 +126,31 @@ export const projects: Project[] = [
         tx("SEO local y mapa de ubicación", "Local SEO and location map"),
       ],
       result: tx("Publicado en su propio dominio y atendiendo solicitudes por WhatsApp.", "Live on its own domain, with requests handled through WhatsApp."),
+    },
+  },
+  {
+    id: "novapos",
+    title: "NovaPOS",
+    client: tx("Proyecto académico · UAA 2026", "Academic project · UAA 2026"),
+    enterprise: true,
+    description: tx(
+      "Punto de venta distribuido que simula una cadena de tiendas con 10 sucursales y 4 nodos de MongoDB con replicación automática.",
+      "Distributed point of sale that simulates a chain of 10 stores running on 4 MongoDB nodes with automatic replication."
+    ),
+    stack: ["FastAPI", "Python", "React", "TypeScript", "MongoDB", "Docker"],
+    category: "propio",
+    github: "https://github.com/ARL150/NovaPOS",
+    study: {
+      problem: tx("Una cadena de tiendas debe seguir vendiendo aunque falle uno de sus servidores.", "A store chain has to keep selling even when one of its servers fails."),
+      built: tx("El sistema de ventas sobre una base de datos distribuida: 3 nodos primarios y uno de recuperación global.", "The sales system on top of a distributed database: 3 primary nodes and one for global recovery."),
+      features: [
+        tx("Fragmentación de datos por sucursal", "Data fragmentation by store"),
+        tx("Replicación automática y operación desde respaldos", "Automatic replication and failover to backups"),
+        tx("Ventas con descuento de inventario", "Sales with inventory updates"),
+        tx("Reportes de ventas e inventario bajo", "Sales and low-stock reports"),
+        tx("Acceso por roles: administrador, supervisor, gerente y cajero", "Role-based access: admin, supervisor, manager and cashier"),
+      ],
+      result: tx("Proyecto final de Bases de Datos Distribuidas, con el código publicado en GitHub.", "Final project for Distributed Databases, with the code published on GitHub."),
     },
   },
   {
@@ -222,57 +273,6 @@ export const projects: Project[] = [
       built: tx("El sitio en Angular con sus secciones y diseño responsivo.", "The Angular website, its sections and responsive design."),
       features: [tx("Catálogo de servicios notariales", "Notary services catalog"), "Blog", tx("Contacto directo por WhatsApp", "Direct WhatsApp contact")],
       result: tx("Publicado como sitio oficial de la notaría.", "Live as the notary's official website."),
-    },
-  },
-  {
-    id: "softnext",
-    title: "Softnext",
-    client: tx("Mi estudio de desarrollo · Fundador", "My development studio · Founder"),
-    description: tx(
-      "Mi iniciativa de desarrollo: sistemas web, paneles administrativos, automatización e integraciones a la medida para negocios.",
-      "My development venture: web systems, admin panels, automation and custom integrations for businesses."
-    ),
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Brevo"],
-    category: "propio",
-    demo: "https://www.softnext.tech/",
-    image: "/images/projects/softnext.webp",
-    status: "live",
-    study: {
-      problem: tx("Muchos negocios trabajan con hojas de cálculo, papel o programas que no se adaptan a su forma de operar.", "Many businesses rely on spreadsheets, paper or software that doesn't fit how they work."),
-      built: tx("La marca, el sitio y la forma de trabajo: descubrimiento, diseño, desarrollo, pruebas, entrega y soporte.", "The brand, the website and the process: discovery, design, development, testing, delivery and support."),
-      features: [
-        tx("Catálogo de servicios con su proceso", "Service catalog with its process"),
-        tx("Citas conectadas con Google Calendar", "Appointments connected to Google Calendar"),
-        tx("Confirmaciones y recordatorios por correo con Brevo", "Email confirmations and reminders with Brevo"),
-        tx("Casos de clientes reales", "Real client case studies"),
-        tx("Asistente con respuestas automáticas", "Assistant with automatic answers"),
-      ],
-      result: tx("Desde aquí desarrollé los proyectos de clientes de este portafolio.", "The client projects in this portfolio were built from here."),
-    },
-  },
-  {
-    id: "novapos",
-    title: "NovaPOS",
-    client: tx("Proyecto académico · UAA 2026", "Academic project · UAA 2026"),
-    enterprise: true,
-    description: tx(
-      "Punto de venta distribuido que simula una cadena de tiendas con 10 sucursales y 4 nodos de MongoDB con replicación automática.",
-      "Distributed point of sale that simulates a chain of 10 stores running on 4 MongoDB nodes with automatic replication."
-    ),
-    stack: ["FastAPI", "Python", "React", "TypeScript", "MongoDB", "Docker"],
-    category: "propio",
-    github: "https://github.com/ARL150/NovaPOS",
-    study: {
-      problem: tx("Una cadena de tiendas debe seguir vendiendo aunque falle uno de sus servidores.", "A store chain has to keep selling even when one of its servers fails."),
-      built: tx("El sistema de ventas sobre una base de datos distribuida: 3 nodos primarios y uno de recuperación global.", "The sales system on top of a distributed database: 3 primary nodes and one for global recovery."),
-      features: [
-        tx("Fragmentación de datos por sucursal", "Data fragmentation by store"),
-        tx("Replicación automática y operación desde respaldos", "Automatic replication and failover to backups"),
-        tx("Ventas con descuento de inventario", "Sales with inventory updates"),
-        tx("Reportes de ventas e inventario bajo", "Sales and low-stock reports"),
-        tx("Acceso por roles: administrador, supervisor, gerente y cajero", "Role-based access: admin, supervisor, manager and cashier"),
-      ],
-      result: tx("Proyecto final de Bases de Datos Distribuidas, con el código publicado en GitHub.", "Final project for Distributed Databases, with the code published on GitHub."),
     },
   },
   {

@@ -11,6 +11,7 @@ import { cvFiles, githubUrl, linkedinUrl, whatsappUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { tx } from "@/lib/lang";
 import { useLang } from "@/lib/i18n";
+import { useMounted } from "@/lib/useMounted";
 
 const links = [
   { label: tx("Inicio", "Home"),      href: "#inicio", mobileOnly: true },
@@ -35,14 +36,13 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const [active, setActive] = useState("#inicio");
   // Pastilla de hover: una sola que se mueve entre enlaces; "jump" evita que se deslice desde lejos al entrar
   const [hover, setHover] = useState({ href: "", x: 0, width: 0, jump: true });
   const closeMenu = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
-    setMounted(true);
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll(); // la página puede abrirse ya en una sección (#proyectos)
     window.addEventListener("scroll", onScroll);
@@ -207,7 +207,7 @@ export default function Navbar() {
               href={`${lang === "es" ? "/en" : "/"}${active && active !== "#inicio" ? active : ""}`}
               hrefLang={lang === "es" ? "en" : "es"}
               lang={lang === "es" ? "en" : "es"}
-              aria-label={lang === "es" ? "Switch to English" : "Cambiar a español"}
+              aria-label={lang === "es" ? "EN, switch to English" : "ES, cambiar a español"}
               title={lang === "es" ? "English" : "Español"}
               className="flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold text-gray-600 transition-all duration-200 hover:bg-indigo-100 hover:text-indigo-700 active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-gray-300 dark:hover:bg-indigo-500/25 dark:hover:text-white"
             >

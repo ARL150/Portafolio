@@ -45,7 +45,7 @@ export const certifications: Certification[] = [
     group: "academic",
     date: tx("Abril 2026", "April 2026"),
     hours: 20,
-    credentialUrl: "https://www.credly.com/go/CkYnn8TN",
+    credentialUrl: "https://www.credly.com/badges/68247b0a-7dd4-44d5-a0a9-deed194e7e21/public_url",
     color: "orange",
     description: tx(
       "Fundamentos de cómputo en la nube: infraestructura global, servicios principales (EC2, S3, RDS, IAM), arquitectura, seguridad y modelos de precios.",
@@ -58,7 +58,7 @@ export const certifications: Certification[] = [
     group: "academic",
     date: tx("Noviembre 2026", "November 2026"),
     hours: 40,
-    credentialUrl: "https://www.credly.com/go/sS10KkTq",
+    credentialUrl: "https://www.credly.com/badges/08f80d7a-cd67-4fbe-a649-ab5b588ea4d2/public_url",
     color: "orange",
     description: tx(
       "Operación de cargas de trabajo en AWS: automatización, infraestructura como código, monitoreo con CloudWatch, alta disponibilidad, escalado y costos.",
@@ -71,7 +71,7 @@ export const certifications: Certification[] = [
     group: "academic",
     date: tx("Noviembre 2026", "November 2026"),
     hours: 20,
-    credentialUrl: "https://www.credly.com/go/qt5OgbkG",
+    credentialUrl: "https://www.credly.com/badges/7c624bcf-6cb2-4fb2-a2bb-d44ffdec61c7/public_url",
     color: "green",
     description: tx(
       "Seguridad en AWS: responsabilidad compartida, IAM, cifrado, seguridad de redes, monitoreo, detección de incidentes y cumplimiento.",

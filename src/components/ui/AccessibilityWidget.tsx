@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Sun, Zap, RotateCcw, SlidersHorizontal, AlignJustify, Link, Space } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import { useMounted } from "@/lib/useMounted";
 
 type FontSize = "normal" | "large" | "larger";
 
@@ -79,34 +80,34 @@ function Row({ icon, label, checked, onChange }: { icon: React.ReactNode; label:
   );
 }
 
+/** Ajustes guardados. En el servidor no hay localStorage y se usan los de fábrica. */
+function loadSettings(): A11ySettings {
+  if (typeof window === "undefined") return DEFAULTS;
+  try {
+    return { ...DEFAULTS, ...JSON.parse(localStorage.getItem("a11y") ?? "{}") };
+  } catch {
+    return DEFAULTS;
+  }
+}
+
 export default function AccessibilityWidget() {
   const { t } = useLang();
   const [open, setOpen] = useState(false);
-  const [settings, setSettings] = useState<A11ySettings>(DEFAULTS);
-  const [mounted, setMounted] = useState(false);
+  const [settings, setSettings] = useState<A11ySettings>(loadSettings);
+  const mounted = useMounted();
 
   useEffect(() => {
-    setMounted(true);
-    try {
-      const saved = localStorage.getItem("a11y");
-      if (saved) {
-        const parsed = JSON.parse(saved) as A11ySettings;
-        setSettings(parsed);
-        applyToDOM(parsed);
-      }
-    } catch {}
-  }, []);
+    applyToDOM(settings);
+  }, [settings]);
 
   const update = (patch: Partial<A11ySettings>) => {
     const next = { ...settings, ...patch };
     setSettings(next);
-    applyToDOM(next);
     localStorage.setItem("a11y", JSON.stringify(next));
   };
 
   const reset = () => {
     setSettings(DEFAULTS);
-    applyToDOM(DEFAULTS);
     localStorage.removeItem("a11y");
   };
 
