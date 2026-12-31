@@ -229,6 +229,32 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "robledo-legal",
+    title: "Robledo Asesoría Jurídica",
+    client: tx("Despacho jurídico · Aguascalientes", "Law practice · Aguascalientes"),
+    description: tx(
+      "Sitio para un abogado con agenda de citas, asistente guiado y 16 áreas de práctica. Cada consulta llega ordenada por WhatsApp.",
+      "Website for a lawyer with appointment scheduling, a guided assistant and 16 practice areas. Every inquiry arrives organized on WhatsApp."
+    ),
+    stack: ["Astro", "TypeScript", "CSS", "PWA", "Vercel"],
+    category: "web",
+    demo: "https://www.robledolegal.mx/",
+    image: "/images/projects/robledo-legal.webp",
+    status: "live",
+    isNew: true,
+    study: {
+      problem: tx("Quien busca un abogado no siempre sabe qué área necesita ni qué datos compartir en el primer mensaje.", "People looking for a lawyer don't always know which practice area they need or what to share in the first message."),
+      built: tx("El sitio completo, un asistente de preguntas guiadas y una agenda que prepara la solicitud de cita.", "The full website, a guided-question assistant and a scheduler that prepares the appointment request."),
+      features: [
+        tx("Agenda con horarios y días festivos de México", "Scheduler with business hours and Mexican public holidays"),
+        tx("Asistente guiado y buscador por situación", "Guided assistant and search by situation"),
+        tx("Panel de accesibilidad: contraste, tamaño y espaciado de texto", "Accessibility panel: contrast, text size and spacing"),
+        tx("Datos estructurados para Google e instalación como app", "Structured data for Google and app install"),
+      ],
+      result: tx("En producción con su propio dominio. Los formularios no guardan datos en ningún servidor.", "In production on its own domain. Forms don't store data on any server."),
+    },
+  },
+  {
     id: "padrinos",
     title: "Padrinos Barber Shop",
     client: tx("Barbería · Aguascalientes", "Barbershop · Aguascalientes"),
