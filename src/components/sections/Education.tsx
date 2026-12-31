@@ -1,13 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BadgeCheck, Binary, Check, Code2, Cpu, Database, ExternalLink, GraduationCap, MapPin, Network, Plane, School, Sigma, Star, Trophy } from "lucide-react";
+import { Check, ExternalLink, GraduationCap, MapPin, Plane, School, Star, Trophy } from "lucide-react";
+import StudyAreas from "@/components/sections/StudyAreas";
 import SectionTitle from "@/components/ui/SectionTitle";
 import SpotlightCard from "@/components/ui/SpotlightCard";
-import { education, studyAreas, type EducationItem } from "@/data/experience";
+import { education, type EducationItem } from "@/data/experience";
 import { useLang } from "@/lib/i18n";
-
-const areaIcons = { code: Code2, database: Database, network: Network, compiler: Binary, chip: Cpu, math: Sigma };
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } };
 const card = {
@@ -179,24 +178,7 @@ export default function Education() {
           <h3 className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl">{t("Áreas de formación", "Areas of study")}</h3>
           <p className="mt-2 text-base text-gray-600 sm:text-lg dark:text-gray-400">{t("Lo que estudié y dónde lo llevé a la práctica", "What I studied and where I put it into practice")}</p>
         </div>
-        <motion.ul variants={container} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="rail mt-5 grid gap-5 sm:mt-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {studyAreas.map((area, i) => {
-            const Icon = areaIcons[area.icon];
-            return (
-              <motion.li key={i} variants={card} className={`group flex flex-col p-5 sm:p-7 ${box}`}>
-                <span aria-hidden="true" className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 ${area.color}`}>
-                  <Icon size={23} />
-                </span>
-                <h4 className="mt-5 text-xl font-extrabold leading-tight tracking-tight text-gray-900 dark:text-white">{t(area.title)}</h4>
-                <p className="mt-2 flex-1 leading-relaxed text-gray-600 dark:text-gray-400">{area.subjects.map((s) => t(s)).join(" · ")}</p>
-                <p className="mt-5 flex items-start gap-2.5 border-t border-gray-200 pt-4 text-sm font-semibold text-gray-900 dark:border-gray-700 dark:text-white">
-                  <BadgeCheck size={18} className="mt-px shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                  {t(area.applied)}
-                </p>
-              </motion.li>
-            );
-          })}
-        </motion.ul>
+        <StudyAreas />
       </div>
     </section>
   );

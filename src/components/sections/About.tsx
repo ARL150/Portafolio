@@ -56,6 +56,13 @@ export default function About() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
             className="space-y-4 sm:space-y-5"
           >
+            <LitPhrase
+              text={t(
+                "Convierto trabajo hecho a mano en software que la gente usa de verdad. Lo diseño, lo programo, lo publico y lo sigo cuidando.",
+                "I turn work done by hand into software people actually use. I design it, build it, ship it and keep taking care of it."
+              )}
+              accents={accents[lang]}
+            />
             <p className="text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg">
               {t(
                 "Soy desarrollador de software full stack. A través de Softnext y de proyectos independientes construyo sistemas empresariales, tiendas en línea e integraciones para clientes reales, desde los requerimientos hasta el despliegue y el mantenimiento.",
@@ -75,16 +82,6 @@ export default function About() {
               )}
             </p>
           </motion.div>
-        </div>
-
-        <div className="mt-14 sm:mt-28">
-          <LitPhrase
-            text={t(
-              "Convierto trabajo hecho a mano en software que la gente usa de verdad. Lo diseño, lo programo, lo publico y lo sigo cuidando.",
-              "I turn work done by hand into software people actually use. I design it, build it, ship it and keep taking care of it."
-            )}
-            accents={accents[lang]}
-          />
         </div>
       </div>
     </section>

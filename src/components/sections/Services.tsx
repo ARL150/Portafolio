@@ -1,12 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowRight, BellRing, Bot, Check, ClipboardList, Cloud, CreditCard, Database, FileText, Globe, LayoutDashboard,
-  Mail, Network, Plug, Search, ShieldCheck, ShoppingBag, Smartphone, Workflow,
+  ArrowRight, BellRing, Bot, Check, ClipboardList, Cloud, CreditCard, Database, FileText, LayoutDashboard,
+  Mail, Network, Plug, Search, ShieldCheck, Smartphone,
 } from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
-import SpotlightCard from "@/components/ui/SpotlightCard";
 import TechLogo from "@/components/ui/TechLogo";
 import { openCase } from "@/components/ui/CaseDialog";
 import { projects } from "@/data/projects";
@@ -135,7 +135,6 @@ function StoreVisual({ t }: { t: Translate }) {
 
 const services = [
   {
-    icon: Globe,
     visual: StackVisual,
     title: tx("Desarrollo full stack", "Full stack development"),
     text: tx(
@@ -143,13 +142,9 @@ const services = [
       "I build applications end to end: requirements, interface, backend, database and deployment."
     ),
     example: "notaria-sistema",
-    span: "lg:col-span-3",
-    color: "from-indigo-500 to-blue-500",
     stage: "from-indigo-300 to-sky-100 dark:from-indigo-800 dark:to-slate-900",
-    glow: "hover:shadow-indigo-500/20",
   },
   {
-    icon: Workflow,
     visual: FlowVisual,
     title: tx("Automatización de procesos", "Process automation"),
     text: tx(
@@ -157,13 +152,9 @@ const services = [
       "I find manual, repetitive tasks and turn them into automatic workflows that save time."
     ),
     example: "padrinos",
-    span: "lg:col-span-2",
-    color: "from-amber-500 to-orange-500",
     stage: "from-amber-200 to-orange-50 dark:from-amber-900 dark:to-slate-900",
-    glow: "hover:shadow-amber-500/20",
   },
   {
-    icon: CreditCard,
     visual: PaymentVisual,
     title: tx("Integración de pagos", "Payment integration"),
     text: tx(
@@ -171,13 +162,9 @@ const services = [
       "I integrate Stripe and payment gateways into real systems already serving customers."
     ),
     example: "gestion-tienda",
-    span: "lg:col-span-2",
-    color: "from-emerald-500 to-teal-500",
     stage: "from-emerald-300 to-teal-100 dark:from-emerald-800 dark:to-slate-900",
-    glow: "hover:shadow-emerald-500/20",
   },
   {
-    icon: ShoppingBag,
     visual: StoreVisual,
     title: "E-commerce & SEO",
     text: tx(
@@ -185,116 +172,113 @@ const services = [
       "Shopify stores, work with Odoo, technical SEO and catalogs that are easy to find."
     ),
     example: "marie",
-    span: "lg:col-span-3",
-    color: "from-orange-500 to-rose-500",
     stage: "from-orange-300 to-rose-100 dark:from-orange-800 dark:to-slate-900",
-    glow: "hover:shadow-orange-500/20",
   },
 ];
 
 const more = [
-  { icon: LayoutDashboard, color: "from-indigo-500 to-indigo-600", title: tx("Sistemas a la medida", "Custom business systems"), text: tx("Paneles con roles, reportes, agenda y bitácora para la operación diaria.", "Dashboards with roles, reports, scheduling and change logs for daily work."), tags: ["Astro", "Supabase", "PDF"] },
-  { icon: Plug, color: "from-cyan-500 to-blue-500", title: tx("Integraciones y APIs", "Integrations & APIs"), text: tx("Conecto el sistema con las herramientas que el negocio ya usa.", "I connect the system to the tools the business already uses."), tags: ["Google Calendar", "WhatsApp", "REST"] },
-  { icon: Mail, color: "from-emerald-500 to-green-500", title: tx("Correos automáticos", "Automated email"), text: tx("Confirmaciones, avisos y recordatorios que salen solos.", "Confirmations, alerts and reminders that send themselves."), tags: ["Brevo", "Resend", "Formspree"] },
-  { icon: Database, color: "from-teal-500 to-cyan-500", title: tx("Datos bien protegidos", "Well-protected data"), text: tx("Modelo de datos, permisos por rol y respaldos desde el inicio.", "Data model, role-based access and backups from the start."), tags: ["PostgreSQL", "RLS", "MongoDB"] },
-  { icon: Smartphone, color: "from-rose-500 to-red-500", title: tx("Apps instalables", "Installable apps"), text: tx("La web se instala en el celular como app y se adapta a cualquier pantalla.", "The website installs on a phone like an app and fits any screen."), tags: ["PWA", tx("Accesibilidad", "Accessibility")] },
-  { icon: Bot, color: "from-lime-600 to-green-600", title: tx("Asistentes y voz", "Assistants & voice"), text: tx("Chatbots que responden dudas al instante y lectura en voz alta.", "Chatbots that answer questions instantly, plus text to speech."), tags: ["Chatbots", "ElevenLabs"] },
-  { icon: Cloud, color: "from-orange-500 to-amber-500", title: tx("Nube y despliegue", "Cloud & deployment"), text: tx("Publicación, dominios, DNS, servidores y mantenimiento.", "Publishing, domains, DNS, servers and maintenance."), tags: ["Vercel", "DNS", "VPS"] },
-  { icon: Network, color: "from-slate-500 to-indigo-500", title: tx("Redes y seguridad", "Networks & security"), text: tx("Formación en redes, control de acceso y detección de intrusos.", "Training in networks, access control and intrusion detection."), tags: ["Cisco", "Linux", "ACL"] },
+  { icon: LayoutDashboard, color: "from-indigo-500 to-indigo-600", title: tx("Sistemas a la medida", "Custom business systems"), text: tx("Paneles con roles, reportes, agenda y bitácora para la operación diaria.", "Dashboards with roles, reports, scheduling and change logs for daily work.") },
+  { icon: Plug, color: "from-cyan-500 to-blue-500", title: tx("Integraciones y APIs", "Integrations & APIs"), text: tx("Conecto el sistema con las herramientas que el negocio ya usa.", "I connect the system to the tools the business already uses.") },
+  { icon: Mail, color: "from-emerald-500 to-green-500", title: tx("Correos automáticos", "Automated email"), text: tx("Confirmaciones, avisos y recordatorios que salen solos.", "Confirmations, alerts and reminders that send themselves.") },
+  { icon: Database, color: "from-teal-500 to-cyan-500", title: tx("Datos bien protegidos", "Well-protected data"), text: tx("Modelo de datos, permisos por rol y respaldos desde el inicio.", "Data model, role-based access and backups from the start.") },
+  { icon: Smartphone, color: "from-rose-500 to-red-500", title: tx("Apps instalables", "Installable apps"), text: tx("La web se instala en el celular como app y se adapta a cualquier pantalla.", "The website installs on a phone like an app and fits any screen.") },
+  { icon: Bot, color: "from-lime-600 to-green-600", title: tx("Asistentes y voz", "Assistants & voice"), text: tx("Chatbots que responden dudas al instante y lectura en voz alta.", "Chatbots that answer questions instantly, plus text to speech.") },
+  { icon: Cloud, color: "from-orange-500 to-amber-500", title: tx("Nube y despliegue", "Cloud & deployment"), text: tx("Publicación, dominios, DNS, servidores y mantenimiento.", "Publishing, domains, DNS, servers and maintenance.") },
+  { icon: Network, color: "from-slate-500 to-indigo-500", title: tx("Redes y seguridad", "Networks & security"), text: tx("Formación en redes, control de acceso y detección de intrusos.", "Training in networks, access control and intrusion detection.") },
 ];
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } };
-const card = {
-  hidden: { opacity: 0, y: 32 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
-};
+const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
+/** Una sola ilustración grande y una lista: al elegir un punto, la ilustración cambia. */
 export default function Services() {
   const { t } = useLang();
+  const [active, setActive] = useState(0);
+  const { visual: Visual, stage } = services[active];
 
   return (
     <section id="servicios" aria-label={t("Qué puedo aportar", "What I bring")} className="bg-gray-50 px-4 py-12 sm:py-24 dark:bg-gray-900/50 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle title={t("Qué puedo aportar", "What I bring")} subtitle={t("Del requerimiento a producción: interfaz, servidor, datos, integraciones y nube", "From requirements to production: interface, server, data, integrations and cloud")} />
+        <SectionTitle title={t("Qué puedo aportar", "What I bring")} subtitle={t("Del requerimiento a producción", "From requirements to production")} />
 
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-60px" }}
-          className="rail grid gap-5 md:grid-cols-2 lg:grid-cols-5 lg:gap-6"
-        >
-          {services.map(({ icon: Icon, visual: Visual, title, text, example, span, color, stage, glow }) => {
-            const project = projects.find((p) => p.id === example)!;
-            return (
-              <SpotlightCard
-                key={example}
-                variants={card}
-                whileHover={{ y: -6 }}
-                transition={{ type: "spring", stiffness: 260 }}
-                className={`group flex flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-2xl dark:border-gray-700 dark:bg-gray-800 ${glow} ${span}`}
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-16">
+          {/* Ilustración: decorativa, el texto de la lista dice lo mismo */}
+          <div aria-hidden="true" className={`service-stage relative flex h-72 items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br p-5 transition-colors duration-500 sm:h-96 sm:p-10 lg:order-2 lg:h-[27rem] ${stage}`}>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={active}
+                initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -16, scale: 0.98 }}
+                transition={{ duration: 0.3, ease }}
+                className="flex w-full justify-center lg:[zoom:1.15]"
               >
-                {/* Ilustración: decorativa, el texto de abajo dice lo mismo */}
-                <div aria-hidden="true" className={`service-stage relative flex min-h-48 sm:min-h-64 flex-1 items-center justify-center overflow-hidden bg-gradient-to-br p-5 sm:p-6 lg:p-8 ${stage}`}>
-                  <Visual t={t} />
-                </div>
+                <Visual t={t} />
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
-                <div className="p-5 sm:p-7">
-                  <div className="flex items-center gap-3">
-                    <span
-                      aria-hidden="true"
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${color} text-white shadow-md transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110`}
+          <ul>
+            {services.map(({ title, text, example }, i) => {
+              const on = active === i;
+              const project = projects.find((p) => p.id === example)!;
+              return (
+                <li key={example} className={`border-l-2 pl-5 transition-colors duration-300 sm:pl-7 ${on ? "border-indigo-600 dark:border-indigo-400" : "border-gray-200 dark:border-gray-700"}`}>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={on}
+                      aria-controls={`aporte-${example}`}
+                      onClick={() => setActive(i)}
+                      className={`w-full rounded py-3 text-left text-xl font-extrabold tracking-tight transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:py-4 sm:text-3xl ${
+                        on ? "text-gray-900 dark:text-white" : "text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                      }`}
                     >
-                      <Icon size={21} />
-                    </span>
-                    <h3 className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-white">{t(title)}</h3>
-                  </div>
-                  <p className="mt-3 leading-relaxed text-gray-600 dark:text-gray-400">{t(text)}</p>
-                  <button
-                    type="button"
-                    onClick={() => openCase(example)}
-                    aria-haspopup="dialog"
-                    className="relative z-20 mt-4 inline-flex items-center gap-1.5 rounded text-left text-sm font-semibold text-indigo-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-indigo-400"
+                      {t(title)}
+                    </button>
+                  </h3>
+                  <motion.div
+                    id={`aporte-${example}`}
+                    initial={false}
+                    animate={on ? { height: "auto", opacity: 1, visibility: "visible" } : { height: 0, opacity: 0, transitionEnd: { visibility: "hidden" } }}
+                    transition={{ duration: 0.35, ease }}
+                    className="overflow-hidden"
                   >
-                    {t("Lo hice en:", "See it in:")} {t(project.title)}
-                    <ArrowRight size={15} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-1" />
-                  </button>
-                </div>
-              </SpotlightCard>
-            );
-          })}
-        </motion.div>
+                    <p className="leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg">{t(text)}</p>
+                    <button
+                      type="button"
+                      onClick={() => openCase(example)}
+                      aria-haspopup="dialog"
+                      className="group mb-4 mt-3 inline-flex items-center gap-1.5 rounded text-left text-sm font-semibold text-indigo-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500 dark:text-indigo-400"
+                    >
+                      {t("Lo hice en:", "See it in:")} {t(project.title)}
+                      <ArrowRight size={15} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-1" />
+                    </button>
+                  </motion.div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
 
-        <motion.ul
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-60px" }}
-          className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-4 lg:grid-cols-4"
-        >
-          {more.map(({ icon: Icon, color, title, text, tags }, i) => (
+        {/* Lo demás, sin cuadros: ícono, nombre y una línea */}
+        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 sm:mt-20 sm:gap-x-10 sm:gap-y-10 lg:grid-cols-4">
+          {more.map(({ icon: Icon, color, title, text }, i) => (
             <motion.li
               key={i}
-              variants={card}
-              whileHover={{ y: -5 }}
-              className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 sm:flex-col sm:items-stretch sm:gap-0 sm:p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl dark:border-gray-700 dark:bg-gray-800"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.45, delay: (i % 4) * 0.06, ease }}
+              className="group flex items-center gap-3 sm:block"
             >
-              <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r transition-transform duration-500 group-hover:scale-x-100 ${color}`} />
-              <span
-                aria-hidden="true"
-                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 ${color}`}
-              >
-                <Icon size={21} />
+              <span aria-hidden="true" className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 sm:h-11 sm:w-11 ${color}`}>
+                <Icon size={20} />
               </span>
-              <div className="flex min-w-0 flex-1 flex-col">
-                <h3 className="text-[13px] font-bold leading-tight tracking-tight sm:mt-4 sm:text-base text-gray-900 dark:text-white">{t(title)}</h3>
-              <p className="mt-1.5 hidden flex-1 text-sm sm:block leading-relaxed text-gray-600 dark:text-gray-400">{t(text)}</p>
-              <p className="hidden text-xs font-semibold text-indigo-700 dark:text-indigo-300 sm:mt-4 sm:block">{tags.map((x) => t(x)).join(" · ")}</p>
-              </div>
+              <h3 className="text-sm font-bold leading-tight tracking-tight text-gray-900 dark:text-white sm:mt-4 sm:text-lg">{t(title)}</h3>
+              <p className="mt-1.5 hidden leading-relaxed text-gray-600 dark:text-gray-400 sm:block">{t(text)}</p>
             </motion.li>
           ))}
-        </motion.ul>
-
+        </ul>
       </div>
     </section>
   );

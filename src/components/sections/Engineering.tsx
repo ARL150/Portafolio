@@ -14,7 +14,7 @@ const icons: Record<EngineeringArea["icon"], LucideIcon> = {
 /** Renglones que se abren: se leen los cinco temas de un vistazo y el detalle sale al tocar. */
 export default function Engineering() {
   const { t } = useLang();
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(null);
 
   return (
     <section id="ingenieria" aria-label={t("Ingeniería de software", "Software engineering")} className="px-4 py-12 sm:px-6 sm:py-24">
