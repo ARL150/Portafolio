@@ -50,19 +50,19 @@ export default function About() {
           <motion.div {...rise(0.16)} className="col-span-2 space-y-4 text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg md:col-span-1 md:self-start">
             <p className="text-pretty text-xl font-semibold leading-snug tracking-tight text-gray-900 dark:text-white sm:text-2xl">
               {t(
-                "Desarrollador full stack de Aguascalientes, México. Me gusta tomar una idea desde cero y no soltarla hasta verla funcionando.",
-                "Full stack developer from Aguascalientes, Mexico. I like taking an idea from scratch and sticking with it until it works."
+                "Desarrollador full stack de Aguascalientes, México. Me gusta transformar ideas en software y llevar cada proyecto desde el concepto inicial hasta verlo funcionando en producción.",
+                "Full stack developer from Aguascalientes, Mexico. I like turning ideas into software and taking each project from the initial concept to running in production."
               )}
             </p>
             {lang === "en" ? (
               <>
-                <p>I founded <Key>Softnext</Key>, where I build <Key>business systems, online stores and integrations</Key> for real clients. I&apos;m there for the whole process, from the first conversation to maintenance.</p>
-                <p>In December 2026 I completed my degree in <Key>Computer Systems Engineering</Key> at Universidad Autónoma de Aguascalientes, with a 9.65/10 GPA and Outstanding Performance in the EGEL-CENEVAL national exam. In 2025 I did an exchange at the <Key>University of Granada, Spain</Key>.</p>
+                <p>I founded <Key>Softnext</Key>, a development studio where I build <Key>business systems, online stores and integrations</Key> for real clients. I take part in the whole process: understanding what the business needs, designing the solution, and developing, deploying and maintaining the software.</p>
+                <p>In December 2026 I completed my degree in <Key>Computer Systems Engineering</Key> at Universidad Autónoma de Aguascalientes, with a 9.65/10 GPA and <Key>Outstanding Performance in the EGEL-CENEVAL</Key> national exam. In 2025 I did an academic exchange at the <Key>University of Granada, Spain</Key>.</p>
               </>
             ) : (
               <>
-                <p>Fundé <Key>Softnext</Key>, donde hago <Key>sistemas empresariales, tiendas en línea e integraciones</Key> para clientes reales. Estoy en todo el proceso, desde la primera plática hasta el mantenimiento.</p>
-                <p>En diciembre de 2026 terminé <Key>Ingeniería en Sistemas Computacionales</Key> en la Universidad Autónoma de Aguascalientes, con promedio de 9.65 y Desempeño Sobresaliente en el EGEL-CENEVAL. En 2025 hice un intercambio en la <Key>Universidad de Granada, España</Key>.</p>
+                <p>Fundé <Key>Softnext</Key>, un estudio de desarrollo desde el que construyo <Key>sistemas empresariales, tiendas en línea e integraciones</Key> para clientes reales. Participo en todo el proceso: entender lo que necesita el negocio, diseñar la solución, y desarrollar, desplegar y mantener el software.</p>
+                <p>En diciembre de 2026 concluí <Key>Ingeniería en Sistemas Computacionales</Key> en la Universidad Autónoma de Aguascalientes, con promedio de 9.65 y <Key>Desempeño Sobresaliente en el EGEL-CENEVAL</Key>. En 2025 realicé un intercambio académico en la <Key>Universidad de Granada, España</Key>.</p>
               </>
             )}
           </motion.div>

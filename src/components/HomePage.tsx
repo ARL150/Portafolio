@@ -16,7 +16,6 @@ import ScrollProgress from "@/components/ui/ScrollProgress";
 import BackToTop from "@/components/ui/BackToTop";
 import TechMarquee from "@/components/sections/TechMarquee";
 import InteractiveCV from "@/components/sections/InteractiveCV";
-import PageRunner from "@/components/ui/PageRunner";
 import Services from "@/components/sections/Services";
 import ChatBot from "@/components/ui/ChatBot";
 import MotionProvider from "@/components/ui/MotionProvider";
@@ -47,7 +46,6 @@ export default function Home() {
       <AccessibilityWidget />
       <ChatBot />
       <BackToTop />
-      <PageRunner />
     </div>
     </MotionProvider>
   );
