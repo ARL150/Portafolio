@@ -29,9 +29,9 @@ export default function Home() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <Hero />
-        <TechMarquee />
         <About />
         <Projects />
+        <TechMarquee />
         <Experience />
         <Certifications />
         <Skills />
