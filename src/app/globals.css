@@ -145,53 +145,6 @@ html.a11y-reduce-motion *::after {
   }
 }
 
-/* ── Marquee de tecnologías ── */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-100%); }
-}
-
-.marquee-track {
-  animation: marquee 55s linear infinite;
-}
-
-.marquee-reverse {
-  animation-direction: reverse;
-}
-
-.marquee-mask {
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-}
-
-/* La cinta se detiene al pasar el mouse, para poder leerla */
-.marquee-row:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-/* ── Tarjeta de tecnología: usa el color de su marca (--tech) ── */
-.tech-card {
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.tech-icon {
-  background: color-mix(in srgb, var(--tech) 13%, transparent);
-  transition: transform 0.25s ease;
-}
-
-.tech-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--tech);
-  box-shadow: 0 10px 28px -10px var(--tech);
-}
-
-.tech-card:hover .tech-icon {
-  transform: scale(1.1) rotate(-6deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-}
-
 /* ── Transición suave al cambiar de tema ── */
 html.theme-transition,
 html.theme-transition *,

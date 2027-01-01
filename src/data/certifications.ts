@@ -1,18 +1,19 @@
 import { tx, type Text } from "@/lib/lang";
 
-export type CertGroup = "professional" | "academic" | "course";
+export type CertGroup = "professional" | "academic" | "course" | "award";
 
 /** Qué tipo de credencial es. Las insignias de AWS Academy no son certificaciones profesionales de AWS. */
 export const certKinds: Record<CertGroup, Text> = {
   professional: tx("Certificación profesional", "Professional certification"),
   academic: tx("Insignia académica", "Academic badge"),
   course: tx("Mentoría técnica", "Technical mentoring"),
+  award: tx("Examen nacional de egreso", "National graduation exam"),
 };
 
 export interface Certification {
   title: string;
   /** Nombre corto que se lee en la tarjeta */
-  short: string;
+  short: string | Text;
   /** Logo de la cinta de tecnologías */
   logo?: string;
   issuer: string;
@@ -39,6 +40,20 @@ export const certifications: Certification[] = [
     description: tx(
       "Fundamentos de Scrum: roles, eventos y artefactos del marco ágil, aplicados a proyectos de software por etapas.",
       "Scrum fundamentals: roles, events and artifacts of the agile framework, applied to phased software projects."
+    ),
+  },
+  {
+    title: "EGEL-CENEVAL: Testimonio de Desempeño Sobresaliente",
+    short: tx("Desempeño Sobresaliente EGEL", "Outstanding Performance, EGEL"),
+    issuer: "CENEVAL",
+    group: "award",
+    date: tx("Octubre 2026", "October 2026"),
+    // Copia sin folio, QR ni cadena de verificación: son datos personales
+    credentialUrl: "/certificados/ceneval-desempeno-sobresaliente.jpg",
+    color: "blue",
+    description: tx(
+      "Testimonio de Desempeño Sobresaliente en el Examen General para el Egreso de la Licenciatura en Ingeniería Computacional.",
+      "Outstanding Performance award in Mexico's national graduation exam for Computer Engineering."
     ),
   },
   {

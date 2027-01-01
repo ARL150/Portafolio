@@ -14,7 +14,7 @@ import Contact from "@/components/sections/Contact";
 import AccessibilityWidget from "@/components/ui/AccessibilityWidget";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import BackToTop from "@/components/ui/BackToTop";
-import TechMarquee from "@/components/sections/TechMarquee";
+import TechSymbols from "@/components/ui/TechSymbols";
 import InteractiveCV from "@/components/sections/InteractiveCV";
 import Services from "@/components/sections/Services";
 import ChatBot from "@/components/ui/ChatBot";
@@ -25,12 +25,12 @@ export default function Home() {
     <MotionProvider>
     <div className="relative min-h-screen overflow-x-clip bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
       <ScrollProgress />
+      <TechSymbols />
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
         <Projects />
-        <TechMarquee />
         <Experience />
         <Certifications />
         <Skills />

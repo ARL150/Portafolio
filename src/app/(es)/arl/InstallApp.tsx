@@ -37,7 +37,7 @@ export default function InstallApp() {
 
   return (
     <>
-      <Logo size={120} className="mb-8 rounded-[26px] shadow-[0_0_60px_rgba(124,58,237,0.5)]" />
+      <Logo size={120} className="mb-8 rounded-[26px] shadow-[0_0_60px_rgba(37,99,235,0.45)]" />
       <h1 className="text-3xl font-extrabold tracking-tight">Hola, Abraham</h1>
       {installed ? (
         <p role="status" className="mt-3 text-gray-300">Listo, ya tienes la app instalada.</p>

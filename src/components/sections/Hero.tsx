@@ -4,7 +4,6 @@ import { motion, useMotionTemplate, useMotionValue, useScroll, useTransform } fr
 import { ArrowDown, Mail, ArrowRight, Download } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import Button from "@/components/ui/Button";
-import Typewriter from "@/components/ui/Typewriter";
 import StatusBadge from "@/components/ui/StatusBadge";
 import FloatingIcons from "@/components/ui/FloatingIcons";
 import Magnetic from "@/components/ui/Magnetic";
@@ -29,12 +28,6 @@ const socialLinks = [
   { href: "mailto:abrahamrobledo0402@gmail.com",              label: tx("Correo electrónico", "Email"),  icon: <Mail size={20} /> },
 ];
 
-// Fuera del componente: el efecto de escritura necesita la misma lista en cada render
-const typed = {
-  es: ["sistemas empresariales", "tiendas en línea", "automatización de procesos", "software a medida"],
-  en: ["business systems", "online stores", "process automation", "custom software"],
-};
-
 /* Partículas con posiciones fijas (sin Math.random para evitar mismatch SSR) */
 const particles = [
   { top: "18%",  left: "8%",   size: 5,  dur: 6,  delay: 0   },
@@ -48,7 +41,7 @@ const particles = [
 ];
 
 export default function Hero() {
-  const { lang, t } = useLang();
+  const { t } = useLang();
   const mx = useMotionValue(-500);
   const my = useMotionValue(-500);
   const glow = useMotionTemplate`radial-gradient(420px circle at ${mx}px ${my}px, rgba(96,165,250,0.16), transparent 70%)`;
@@ -110,10 +103,6 @@ export default function Hero() {
             <StatusBadge />
           </motion.div>
 
-          <motion.p variants={item} className="mb-3 text-sm font-medium tracking-widest text-indigo-500 uppercase dark:text-indigo-400">
-            {t("Hola, soy", "Hi, I'm")}
-          </motion.p>
-
           {/* Nombre con gradiente animado */}
           <motion.h1
             variants={item}
@@ -129,28 +118,33 @@ export default function Hero() {
 
           <motion.h2
             variants={item}
-            className="mb-5 text-base font-semibold text-gray-500 dark:text-gray-400 sm:text-lg"
+            className="mb-4 text-base font-semibold text-gray-500 dark:text-gray-400 sm:mb-6 sm:text-xl"
           >
-            {t(
-              "Software Developer · Full Stack Developer · Ingeniería en Sistemas Computacionales",
-              "Software Developer · Full Stack Developer · Computer Systems Engineering"
-            )}
+            Software Developer · Full Stack Engineer
           </motion.h2>
 
-          <motion.p variants={item} className="mb-5 min-h-8 text-lg font-semibold text-indigo-600 dark:text-indigo-400 sm:text-xl">
-            {t("Construyo", "I build")}{" "}
-            <Typewriter words={typed[lang]} />
+          <motion.p variants={item} className="mx-auto mb-4 max-w-2xl text-balance text-lg font-semibold leading-snug tracking-tight text-gray-900 dark:text-white sm:text-2xl">
+            {t(
+              "Diseño y desarrollo software a medida, sistemas empresariales y soluciones digitales que transforman procesos de negocio.",
+              "I design and build custom software, business systems and digital solutions that transform business processes."
+            )}
           </motion.p>
 
-          <motion.p
-            variants={item}
-            className="mx-auto mb-10 max-w-2xl text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg"
-          >
+          <motion.p variants={item} className="mx-auto mb-4 max-w-2xl text-pretty text-[15px] leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg">
             {t(
-              "Egresado de la UAA con más de dos años desarrollando software a medida para clientes en México: sistemas empresariales, tiendas en línea, integraciones y despliegue en la nube.",
-              "UAA graduate with more than two years building custom software for clients in Mexico: business systems, online stores, integrations and cloud deployment."
+              "Egresado de Ingeniería en Sistemas Computacionales de la Universidad Autónoma de Aguascalientes, con más de dos años desarrollando soluciones para clientes en México.",
+              "Computer Systems Engineering graduate from Universidad Autónoma de Aguascalientes, with more than two years building solutions for clients in Mexico."
             )}{" "}
-            <span className="font-semibold text-indigo-600 dark:text-indigo-400">{t("Promedio: 9.65.", "GPA: 9.65/10.")}</span>
+            <span className="hidden sm:inline">
+              {t(
+                "Especializado en desarrollo full stack, integraciones, automatización de procesos y despliegues en la nube.",
+                "Specialized in full stack development, integrations, process automation and cloud deployments."
+              )}
+            </span>
+          </motion.p>
+
+          <motion.p variants={item} className="mb-7 text-balance text-sm font-semibold text-indigo-600 dark:text-indigo-400 sm:mb-9 sm:text-base">
+            {t("Promedio académico: 9.65 · Desempeño Sobresaliente EGEL-CENEVAL", "GPA: 9.65/10 · Outstanding Performance, EGEL-CENEVAL")}
           </motion.p>
 
           {/* CTAs */}

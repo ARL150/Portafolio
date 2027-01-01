@@ -1,9 +1,9 @@
 import TechLogo from "@/components/ui/TechLogo";
 
-/* Posiciones fijas y pegadas a las orillas, para no estorbar el texto del centro. Las que no traen "mobile" salen desde 1024 px. */
+/* Posiciones fijas y pegadas a las orillas, para no estorbar el texto del centro. En celular no salen (taparían el nombre); con "tablet" salen desde 768 px y las demás desde 1024 px. */
 const ICONS = [
-  { name: "React", pos: "left-[5%] top-[17.5%] lg:left-[8%] lg:top-[22%]", mobile: true },
-  { name: "TypeScript", pos: "right-[5%] top-[17.5%] lg:right-[9%] lg:top-[20%]", mobile: true },
+  { name: "React", pos: "left-[4%] top-[17.5%] lg:left-[8%] lg:top-[22%]", tablet: true },
+  { name: "TypeScript", pos: "right-[4%] top-[17.5%] lg:right-[9%] lg:top-[20%]", tablet: true },
   { name: "Next.js", pos: "left-[4%] top-[44%]" },
   { name: "PostgreSQL", pos: "right-[4%] top-[46%]" },
   { name: "Supabase", pos: "left-[11%] top-[68%]" },
@@ -23,8 +23,8 @@ const SYMBOLS = [
 export default function FloatingIcons() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 mx-auto max-w-[1500px]">
-      {ICONS.map(({ name, pos, mobile }, i) => (
-        <span key={name} className={`float-slow absolute ${pos} ${mobile ? "" : "hidden lg:block"}`} style={{ animationDelay: `${-i * 1.1}s` }}>
+      {ICONS.map(({ name, pos, tablet }, i) => (
+        <span key={name} className={`float-slow absolute ${pos} ${tablet ? "hidden md:block" : "hidden lg:block"}`} style={{ animationDelay: `${-i * 1.1}s` }}>
           <span className={`flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 bg-white/80 text-gray-900 shadow-sm dark:border-gray-700 dark:bg-gray-800/80 dark:text-white lg:h-14 lg:w-14 md:rounded-2xl ${i % 2 ? "rotate-6" : "-rotate-6"}`}>
             <TechLogo name={name} className="h-5 w-5 lg:h-7 lg:w-7" />
           </span>

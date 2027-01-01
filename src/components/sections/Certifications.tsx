@@ -39,7 +39,7 @@ export default function Certifications() {
           >
             <Award aria-hidden="true" strokeWidth={0.8} className="absolute -bottom-10 -right-10 h-52 w-52 text-white/15 sm:h-64 sm:w-64" />
             <p className="w-fit rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">{t(certKinds[main.group])}</p>
-            <h3 className="mt-5 text-balance text-2xl font-extrabold leading-tight tracking-tight sm:mt-8 sm:text-4xl">{main.short}</h3>
+            <h3 className="mt-5 text-balance text-2xl font-extrabold leading-tight tracking-tight sm:mt-8 sm:text-4xl">{t(main.short)}</h3>
             <p className="mt-2 font-medium text-blue-100">{main.issuer} · {meta(main, t)}</p>
             <p className="relative mt-4 max-w-md leading-relaxed text-blue-50 max-sm:hidden">{t(main.description)}</p>
             <div className="relative mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 lg:mt-auto lg:pt-8">
@@ -61,10 +61,10 @@ export default function Certifications() {
             {rest.map((c, i) => (
               <motion.li key={c.title} {...reveal} transition={{ duration: 0.5, delay: i * 0.07 }} className="group flex items-center gap-4 py-4 first:pt-1 last:pb-1 sm:gap-5 sm:py-5">
                 <span aria-hidden="true" className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 sm:h-16 sm:w-16 ${tone[c.color]}`}>
-                  <TechLogo name={c.logo!} className="h-7 w-7 sm:h-9 sm:w-9" />
+                  {c.logo ? <TechLogo name={c.logo} className="h-7 w-7 sm:h-9 sm:w-9" /> : <Award strokeWidth={1.75} className="h-7 w-7 text-blue-600 dark:text-blue-400 sm:h-9 sm:w-9" />}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-bold leading-snug tracking-tight text-gray-900 dark:text-white sm:text-lg">{c.short}</h3>
+                  <h3 className="font-bold leading-snug tracking-tight text-gray-900 dark:text-white sm:text-lg">{t(c.short)}</h3>
                   <p className="text-[13px] text-gray-600 dark:text-gray-400 sm:text-sm">{t(certKinds[c.group])} · {c.issuer}</p>
                   <p className="mt-0.5 text-[13px] text-gray-600 sm:text-sm dark:text-gray-400">{meta(c, t)}</p>
                   <p className="sr-only">{t(c.description)}</p>
