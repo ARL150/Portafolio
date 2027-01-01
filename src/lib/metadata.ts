@@ -13,6 +13,12 @@ const describe = (lang: Lang) =>
 
 export function buildMetadata(lang: Lang): Metadata {
   const description = describe(lang);
+  const t = translate(lang);
+  // Al compartir el enlace (WhatsApp, LinkedIn) hay poco espacio: título y texto cortos
+  const share = {
+    title: t("Abraham Robledo | Desarrollador Full Stack", "Abraham Robledo | Full Stack Developer"),
+    description: t("Conoce quién soy, mis proyectos en producción y cómo contactarme.", "See who I am, my live projects and how to reach me."),
+  };
   return {
     metadataBase: new URL(siteUrl),
     title,
@@ -21,15 +27,14 @@ export function buildMetadata(lang: Lang): Metadata {
     keywords: ["Abraham Robledo", "Software Developer", "Full Stack Developer", "desarrollador de software", "React", "Next.js", "Astro", "Node.js", "Supabase", "PostgreSQL", "Shopify", "Softnext", "Aguascalientes"],
     authors: [{ name: "Abraham Robledo", url: siteUrl }],
     openGraph: {
-      title,
-      description,
+      ...share,
       type: "website",
       siteName: "Abraham Robledo",
       locale: lang === "en" ? "en_US" : "es_MX",
       alternateLocale: lang === "en" ? "es_MX" : "en_US",
       url: path(lang),
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", ...share },
   };
 }
 
